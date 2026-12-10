@@ -243,7 +243,7 @@ const vaultByHub: Record<HubId, VaultEntity[]> = {
 
 function Icon({ name, size = 18 }: { name: "plane" | "building" | "pin" | "users" | "shield" | "clock" | "search" | "arrow" | "check" | "calendar" | "briefcase" | "file" | "trend" | "download" | "filter" | "plus" | "close"; size?: number }) {
   const paths: Record<typeof name, ReactNode> = {
-    plane: <><path d="M12 2.5 20 5.8v5.1c0 5.2-3.2 8.8-8 10.6-4.8-1.8-8-5.4-8-10.6V5.8l8-3.3Z" /><circle cx="8.6" cy="10" r="1.2" /><circle cx="12" cy="8.8" r="1.2" /><circle cx="15.4" cy="10" r="1.2" /><path d="M7.2 14.1c.7-1.5 1.7-2.2 3-2.2 1.1 0 1.8.5 2.2 1.3M13.2 14.1c.5-1.4 1.5-2.2 3-2.2 1.2 0 2 .5 2.4 1.4" /><circle cx="18.2" cy="18.2" r="3.2" fill="currentColor" stroke="none" /><path d="m16.6 18.2 1 1 2-2" stroke="#0b132b" strokeWidth="1.5" /></>,
+    plane: <><path d="M12 2.5 20 5.8v5.1c0 5.2-3.2 8.8-8 10.6-4.8-1.8-8-5.4-8-10.6V5.8l8-3.3Z" strokeWidth="2.2" /><path d="m7.8 12.1 2.7 2.7 5.7-5.7" strokeWidth="2.2" /></>,
     building: <><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" /><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" /></>,
     pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
     users: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.87" /></>,
