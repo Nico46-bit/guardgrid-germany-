@@ -65,8 +65,13 @@ function Icon({
   const paths: Record<IconName, React.ReactNode> = {
     plane: (
       <>
-        <path d="m3 11 18-8-8 18-2.4-7.6L3 11Z" />
-        <path d="m10.6 13.4 4.1-4.1" />
+        <path d="M12 2.5 20 5.8v5.1c0 5.2-3.2 8.8-8 10.6-4.8-1.8-8-5.4-8-10.6V5.8l8-3.3Z" />
+        <circle cx="8.6" cy="10" r="1.2" />
+        <circle cx="12" cy="8.8" r="1.2" />
+        <circle cx="15.4" cy="10" r="1.2" />
+        <path d="M7.2 14.1c.7-1.5 1.7-2.2 3-2.2 1.1 0 1.8.5 2.2 1.3M13.2 14.1c.5-1.4 1.5-2.2 3-2.2 1.2 0 2 .5 2.4 1.4" />
+        <circle cx="18.2" cy="18.2" r="3.2" fill="currentColor" stroke="none" />
+        <path d="m16.6 18.2 1 1 2-2" stroke="#0b132b" strokeWidth="1.5" />
       </>
     ),
     arrow: (
@@ -959,7 +964,7 @@ export default function Home() {
               <Icon name="plane" size={21} />
             </span>
             <span className="text-xl font-extrabold tracking-tight text-ink">
-              Fly<span className="text-flyin">In</span>
+              GuardGrid
             </span>
           </a>
 
@@ -2912,7 +2917,7 @@ export default function Home() {
               <Icon name="plane" size={17} />
             </span>
             <span className="font-extrabold tracking-tight">
-              Fly<span className="text-flyin">In</span>
+              GuardGrid
             </span>
           </a>
           <p className="text-xs text-white/45">

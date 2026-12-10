@@ -359,7 +359,7 @@ function Icon({
     calendar: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>,
     briefcase: <><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" /></>,
     file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h8" /></>,
-    plane: <><path d="m3 11 18-8-8 18-2.4-7.6L3 11Z" /><path d="m10.6 13.4 4.1-4.1" /></>,
+    plane: <><path d="M12 2.5 20 5.8v5.1c0 5.2-3.2 8.8-8 10.6-4.8-1.8-8-5.4-8-10.6V5.8l8-3.3Z" /><circle cx="8.6" cy="10" r="1.2" /><circle cx="12" cy="8.8" r="1.2" /><circle cx="15.4" cy="10" r="1.2" /><path d="M7.2 14.1c.7-1.5 1.7-2.2 3-2.2 1.1 0 1.8.5 2.2 1.3M13.2 14.1c.5-1.4 1.5-2.2 3-2.2 1.2 0 2 .5 2.4 1.4" /><circle cx="18.2" cy="18.2" r="3.2" fill="currentColor" stroke="none" /><path d="m16.6 18.2 1 1 2-2" stroke="var(--badge-check, #0b132b)" strokeWidth="1.5" /></>,
     trend: <><path d="m3 17 6-6 4 4 8-8" /><path d="M15 7h6v6" /></>,
   };
   return (
@@ -934,9 +934,9 @@ export default function SubcontractorDashboard() {
       </div>
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0b132b]/95 text-white backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a aria-label="FlyIn home" className="flex items-center gap-2.5" href="/#top">
+          <a aria-label="GuardGrid home" className="flex items-center gap-2.5" href="/#top">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-[#fca311]"><Icon name="plane" size={20} /></span>
-            <span className="text-xl font-extrabold tracking-tight text-white">Fly<span className="text-[#fca311]">In</span></span>
+            <span className="text-xl font-extrabold tracking-tight text-white">GuardGrid</span>
           </a>
           <p className="text-xs text-white/50">Signed in as <strong className="font-semibold text-white">Dean Whitfield</strong> · Crew Lead</p>
         </div>
@@ -972,7 +972,7 @@ export default function SubcontractorDashboard() {
           <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <span className="font-medium text-emerald-400">🛡️ 100% API-Verified Network</span>
             <span aria-hidden="true">•</span>
-            <span>FlyIn AI is used exclusively to rank and match your crew&apos;s active tickets with compatible site demands—never to verify compliance.</span>
+            <span>GuardGrid AI is used exclusively to rank and match your crew&apos;s active tickets with compatible site demands—never to verify compliance.</span>
           </p>
           {searchMessage && <p aria-live="polite" className="mt-2 text-xs text-white/50">{searchMessage}</p>}
         </form>
@@ -987,7 +987,7 @@ export default function SubcontractorDashboard() {
       </main>
       <footer className="mt-8 border-t border-white/10 bg-[#0b132b]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <span className="font-extrabold tracking-tight text-white">Fly<span className="text-[#fca311]">In</span> <span className="font-normal text-white/35">Subcontractor workspace</span></span>
+          <span className="font-extrabold tracking-tight text-white">GuardGrid <span className="font-normal text-white/35">Subcontractor workspace</span></span>
           <span>Workforce compliance for Australia&apos;s heavy industry.</span>
           <a className="font-semibold transition hover:text-white" href="#top">Back to top ↑</a>
         </div>
