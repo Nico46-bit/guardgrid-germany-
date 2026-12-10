@@ -163,52 +163,52 @@ function Icon({
 
 const hubs = [
   {
-    name: "Pilbara",
-    state: "WA",
+    name: "Hamburg & North Sea",
+    state: "HH",
     description:
-      "Iron ore, green hydrogen, LNG and natural gas pipelines, and utility-scale solar megaprojects in Western Australia.",
+      "Offshore wind farms, port infrastructure, shipyards & heavy logistics.",
     crews: 140,
-    clans: ["Yindjibarndi", "Wongi"],
-    indigenousOwned: true,
-    supplyNationCertified: true,
-  },
-  {
-    name: "Bowen Basin",
-    state: "QLD",
-    description:
-      "Major metallurgical coal, natural gas, and LNG infrastructure corridors in Queensland.",
-    crews: 120,
-    clans: ["Bidjara"],
-    indigenousOwned: true,
-    supplyNationCertified: false,
-  },
-  {
-    name: "Goldfields",
-    state: "WA",
-    description:
-      "Gold, critical minerals and renewable energy projects across the Goldfields.",
-    crews: 75,
-    clans: ["Noongar"],
-    indigenousOwned: true,
-    supplyNationCertified: false,
-  },
-  {
-    name: "Hunter Valley",
-    state: "NSW",
-    description:
-      "Major energy, resources and infrastructure works in regional New South Wales.",
-    crews: 80,
-    clans: ["Wonnarua"],
+    clans: [],
     indigenousOwned: false,
     supplyNationCertified: false,
   },
   {
-    name: "Whyalla & Eyre",
-    state: "SA",
+    name: "Ruhr Valley",
+    state: "NRW",
     description:
-      "Green steel, hydrogen and clean-energy developments across South Australia.",
+      "Chemical plant turnarounds, steelworks & industrial retrofits.",
+    crews: 120,
+    clans: [],
+    indigenousOwned: false,
+    supplyNationCertified: false,
+  },
+  {
+    name: "Frankfurt & Rhine-Main",
+    state: "HE",
+    description:
+      "Hyperscale data centers, Deutsche Bahn rail corridors & substations.",
+    crews: 80,
+    clans: [],
+    indigenousOwned: false,
+    supplyNationCertified: false,
+  },
+  {
+    name: "Bavaria & Baden-Württemberg",
+    state: "BY/BW",
+    description:
+      "Automotive plant turnarounds & SuedLink high-voltage grids.",
+    crews: 75,
+    clans: [],
+    indigenousOwned: false,
+    supplyNationCertified: false,
+  },
+  {
+    name: "Baltic Coast & Rostock",
+    state: "MV",
+    description:
+      "Offshore wind assembly, maritime engineering & green hydrogen hubs.",
     crews: 40,
-    clans: ["Nukunu"],
+    clans: [],
     indigenousOwned: false,
     supplyNationCertified: false,
   },
@@ -217,47 +217,47 @@ const hubs = [
 const subcontractorTypes = [
   "All Subcontractors",
   "Standard Companies",
-  "Indigenous-Owned",
+  "EU Cross-Border & Regional Mittelstand",
 ] as const;
 
 type SubcontractorType = (typeof subcontractorTypes)[number];
 
 const integrationItems = [
   {
-    title: "WorkSafe verified",
-    label: "STATE WHS REGULATORS",
+    title: "BG / TÜV safety verified",
+    label: "GERMAN SAFETY CERTIFICATIONS",
     description:
-      "High-risk work licences and trade tickets cross-checked against state WorkSafe databases before deployment.",
+      "BG and TÜV safety certifications cross-checked against statutory certificates before deployment.",
   },
   {
-    title: "Visa & Right to Work Validation",
-    label: "NATIONAL VEVO REGISTRY",
+    title: "EU Posted Worker Validation",
+    label: "A1 CERTIFICATE REGISTRY",
     description:
-      "Real-time worker visa and right-to-work verification via the Australian Department of Home Affairs (VEVO API).",
+      "EU Posted Worker A1 Certificates and cross-border work rights verified before mobilisation.",
   },
   {
-    title: "White Card validation",
-    label: "NATIONAL GENERAL INDUCTION",
+    title: "Site Safety Certification",
+    label: "CONTINUOUS DOCUMENT AUDIT",
     description:
-      "Construction induction cards checked and kept current for every crew member on every project.",
+      "Required trade, safety and site-induction certificates are audited and kept current.",
   },
   {
-    title: "Insurance & ABN checks",
+    title: "Insurance & corporate registry checks",
     label: "BUSINESS COMPLIANCE",
     description:
-      "Business registrations and $20M public liability cover validated before any engagement is confirmed.",
+      "Handelsregister, EU VIES VAT data and €10M public & operational liability cover validated before engagement.",
   },
   {
-    title: "Fair Work aligned",
+    title: "German wage compliance",
     label: "INDUSTRIAL RELATIONS",
     description:
-      "Award classifications and rates cross-referenced to help protect workers and project delivery.",
+      "MiLoG, AEntG and applicable Tarifvertrag classifications and rates cross-referenced for compliant project delivery.",
   },
   {
-    title: "Labour Hire Licensing",
-    label: "STATE LICENSING REGULATORS",
+    title: "Tax & social fund clearance",
+    label: "FREISTELLUNGSBESCHEINIGUNG & SOKA-BAU",
     description:
-      "Active state labour hire licences cross-checked via regulatory API pipelines across QLD, VIC, SA, and ACT.",
+      "Freistellungsbescheinigung (§ 48b EStG) and SOKA-BAU social fund clearance monitored through live and document-audit pipelines.",
   },
 ];
 
@@ -273,7 +273,7 @@ type HealthPillarKey = "schedule" | "quality" | "assets" | "site";
 
 const pastProjects: PastProject[] = [
   {
-    name: "Pilbara Iron Ore Expansion",
+    name: "North Sea Offshore Wind Expansion",
     milestones: { deliveredOnTime: 48, total: 52 },
     workPackages: { completed: 34, defectiveClaims: 1, reworks: 1 },
     equipment: [
@@ -284,7 +284,7 @@ const pastProjects: PastProject[] = [
     hseAudits: { compliantChecks: 143, totalChecks: 150 },
   },
   {
-    name: "Pilbara Solar and Storage",
+    name: "Hamburg Port & Energy Transition",
     milestones: { deliveredOnTime: 36, total: 38 },
     workPackages: { completed: 28, defectiveClaims: 0, reworks: 1 },
     equipment: [
@@ -408,16 +408,16 @@ function OperationalHealthScore() {
   const pillars = calculateHealthPillars(pastProjects);
   const statutoryMetrics = [
     {
-      label: "Workforce & Visa Compliance",
+      label: "Posted-Worker & Wage Compliance",
       score: 5,
       detail:
-        "Real-time VEVO and mandatory high-risk license verification across 100% of active personnel.",
+        "A1 certificates, MiLoG/AEntG wage compliance and mandatory safety certifications verified across 100% of active personnel.",
     },
     {
       label: "Industrial Relations & Wage Fidelity",
       score: 5,
       detail:
-        "Fair Work award compliance and verified EBA/Superannuation payment alignment.",
+        "MiLoG, AEntG and Tarifvertrag wage and collective bargaining compliance.",
     },
   ];
   const overallScore = roundScore(
@@ -536,7 +536,7 @@ function OperationalHealthScore() {
           );
         })}
         <p className="sm:col-span-2 mt-2 text-[0.62rem] font-bold tracking-[0.08em] text-emerald-300">
-          LIVE GOVERNMENT API VERIFIED (VEVO · WORKSAFE · FAIR WORK)
+          LIVE CORPORATE &amp; TAX API VERIFIED (HANDELSREGISTER · EU VIES · A1)
         </p>
         {statutoryMetrics.map((metric) => (
           <div className="min-w-0 rounded-lg px-2 pt-2" key={metric.label}>
@@ -619,8 +619,8 @@ function AssetVerificationPassport() {
             </span>
           </div>
           <p className="mt-2 text-[0.68rem] leading-5 text-white/50">
-            Mandatory Plant Risk Assessments and technical certificates
-            required for Australian worksites are attached and active.
+            Plant risk assessments and statutory BG / TÜV technical
+            certificates required for German worksites are attached and active.
           </p>
         </article>
       </div>
@@ -647,8 +647,8 @@ export default function Home() {
     "project" | "subcontractor"
   >("project");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeState, setActiveState] = useState("All States");
-  const [activeClan, setActiveClan] = useState("All Traditional Owners");
+  const [activeState, setActiveState] = useState("All Regions");
+  const [activeClan, setActiveClan] = useState("All Regional Partners");
   const [subcontractorType, setSubcontractorType] =
     useState<SubcontractorType>("All Subcontractors");
   const [crewSearch, setCrewSearch] = useState("");
@@ -692,16 +692,9 @@ export default function Home() {
 
   const filteredHubs = hubs.filter((hub) => {
     const stateMatches =
-      activeState === "All States" || hub.state === activeState;
-    const typeMatches =
-      subcontractorType === "All Subcontractors" ||
-      (subcontractorType === "Indigenous-Owned"
-        ? hub.indigenousOwned
-        : !hub.indigenousOwned);
-    const clanMatches =
-      subcontractorType !== "Indigenous-Owned" ||
-      activeClan === "All Traditional Owners" ||
-      hub.clans.includes(activeClan);
+      activeState === "All Regions" || hub.state === activeState;
+    const typeMatches = true;
+    const clanMatches = true;
     const searchMatches = [
       hub.name,
       hub.state,
@@ -779,21 +772,21 @@ export default function Home() {
       if (validity.valueMissing) {
         if (name === "publicLiability") {
           message =
-            "Please accept the mandatory $20M AUD Public Liability compliance requirement to proceed.";
+            "Please accept the mandatory €10M EUR Public & Operational Liability (Betriebshaftpflicht) compliance requirement to proceed.";
         } else if (name === "labourHireDeclaration") {
           message =
-            "Please confirm the Labour Hire licensing and independent subcontractor declaration to proceed.";
+            "Please confirm the incorporated entity and independent subcontractor declaration to proceed.";
         } else if (name === "tierOneContractor") {
           message = "Please confirm your Tier-1 contractor status to proceed.";
         } else {
           message = "This field is required.";
         }
       } else if (name === "businessId" && !/^\d{11}$/.test(value)) {
-        message = "ABN / Business ID must contain exactly 11 digits.";
+        message = "Enter a valid Handelsregister ID or EU VIES VAT ID.";
       } else if (validity.typeMismatch) {
         message = "Enter a valid email address.";
       } else if (validity.patternMismatch) {
-        message = "Enter a valid 4-digit postcode.";
+        message = "Enter a valid 5-digit German postcode.";
       } else if (validity.tooShort) {
         message = `Enter at least ${field.getAttribute("minlength")} characters.`;
       } else if (validity.rangeUnderflow || validity.rangeOverflow) {
@@ -808,7 +801,7 @@ export default function Home() {
         !registrationDetails.labourHireDeclarationConfirmed
       ) {
         errors.labourHireDeclaration =
-          "Please confirm the Labour Hire licensing and independent subcontractor declaration to proceed.";
+          "Please confirm the incorporated entity and independent subcontractor declaration to proceed.";
       }
       if (
         registrationRole === "Principal" &&
@@ -824,7 +817,7 @@ export default function Home() {
         !registrationDetails.publicLiabilityConfirmed
       ) {
         errors.publicLiability =
-          "Please accept the mandatory $20M AUD Public Liability compliance requirement to proceed.";
+          "Please accept the mandatory €10M EUR Public & Operational Liability (Betriebshaftpflicht) compliance requirement to proceed.";
       }
       if (
         registrationRole === "Principal" &&
@@ -958,7 +951,7 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="page-shell flex h-16 items-center justify-between">
           <a
-            aria-label="FlyIn home"
+            aria-label="GuardGrid home"
             className="flex shrink-0 items-center gap-2.5"
             href="#top"
           >
@@ -1040,7 +1033,7 @@ export default function Home() {
         id="top"
       >
         <img
-          alt="Aerial view of an iron ore open-pit mine in the Pilbara, Western Australia"
+          alt="Offshore wind infrastructure and port operations in northern Germany"
           className="absolute inset-0 -z-20 h-full w-full object-cover opacity-30"
           fetchPriority="high"
           src="/images/pilbara-mine.png"
@@ -1053,17 +1046,17 @@ export default function Home() {
           <div className="max-w-[760px]">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-flyin/40 bg-ink/45 px-3.5 py-1.5 text-[0.69rem] font-bold uppercase tracking-[0.1em] text-flyin backdrop-blur-sm sm:text-xs">
               <Icon name="shield" size={15} />
-              Workforce compliance for Australian heavy industry
+              Workforce compliance for German &amp; European heavy industry
             </div>
             <h1 className="text-balance max-w-[740px] text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl lg:leading-tight">
-              Verified field crews, matched in{" "}
+              Verified industrial crews, matched in{" "}
               <span className="text-flyin">seconds.</span>
             </h1>
             <p className="mt-6 max-w-[680px] text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
-              FlyIn instantly matches verified specialist subcontractors with active principal projects across Australia&apos;s construction, mining, natural gas, LNG, oil, and renewable energy industries. Pre-verified ABN, WorkSafe, VEVO and Fair Work information helps businesses assess compliance before they connect.
+              GuardGrid instantly matches pre-vetted specialist subcontractors with active principal projects across Germany&apos;s offshore wind, port infrastructure, energy transmission, chemical turnarounds, and civil engineering sectors.
             </p>
             <aside
-              aria-label="Labour Hire licence verification"
+              aria-label="German and EU compliance verification"
               className="mt-6 flex max-w-[680px] items-start gap-4 rounded-xl border border-white/10 bg-zinc-900/50 p-4 sm:p-5"
               role="note"
             >
@@ -1071,7 +1064,7 @@ export default function Home() {
                 <Icon name="lock" size={18} />
               </span>
               <p className="text-sm leading-6 text-white/75">
-                FlyIn operates as an advanced, independent software-as-a-service compliance infrastructure. The platform dynamically interfaces with federal and state government registries—including the Australian Business Register (ABR), WorkSafe authorities, Home Affairs VEVO, Fair Work, and state Labour Hire Licensing regulators (QLD, VIC, SA, ACT)—via secure API pipelines to automatically cross-reference and validate credentials across active jurisdictions. This automated verification loop actively safeguards project integrity, mitigates principal risk, and ensures absolute transparency for regional commerce networks.
+                GuardGrid operates as an independent software-as-a-service compliance infrastructure for German and European heavy industry. Live Handelsregister and EU VIES VAT registry APIs are combined with automated OCR and AI document auditing for Freistellungsbescheinigung (§ 48b EStG), SOKA-BAU clearance, EU Posted Worker A1 Certificates, MiLoG, AEntG, Tarifvertrag and BG / TÜV safety certifications. Continuous expiry monitoring suspends non-compliant crews before site access.
               </p>
             </aside>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -1090,11 +1083,11 @@ export default function Home() {
                 "Instant B2B matching",
                 "Pre-verified compliance",
                 "Cross-state coverage",
-                "ABR (Australian Business Register) API",
-                "WorkSafe HRWL & Safety APIs",
-                "Home Affairs VEVO Work Rights API",
-                "Fair Work Compliance Records",
-                "State Labour Hire Licensing APIs (QLD, VIC, SA, ACT)",
+                "Handelsregister + EU VIES VAT APIs",
+                "OCR & AI certificate audits",
+                "A1 Posted Worker verification",
+                "MiLoG / AEntG / Tarifvertrag compliance",
+                "BG / TÜV safety monitoring",
               ].map((benefit) => (
                 <span className="inline-flex items-center gap-2" key={benefit}>
                   <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-400/20 text-emerald-300">
@@ -1119,8 +1112,8 @@ export default function Home() {
             </h2>
             <p className="mt-5 text-sm leading-6 text-slate-400 sm:text-base sm:leading-7">
               In heavy industry, compliance cannot be guessed. Every company
-              and worker on FlyIn is pre-verified through live government
-              registries before entering the network—our AI is dedicated
+              and crew on GuardGrid is pre-vetted through German and EU
+              registries and document audits before entering the network—our AI is dedicated
               strictly to finding your best operational match.
             </p>
           </div>
@@ -1136,14 +1129,16 @@ export default function Home() {
                 </span>
               </div>
               <h3 className="mt-6 text-xl font-bold tracking-tight text-white">
-                100% Live API Verification
+                Live Registry APIs &amp; Document Audits
               </h3>
               <p className="mt-3 text-sm leading-6 text-slate-400">
-                No AI guesswork. Worker tickets, White Cards, medicals, and
-                business credentials are cross-checked directly via live APIs
-                with WorkSafe and Supply Nation registries. If they are on
-                FlyIn, they are already verified. Compliance decisions are
-                based on official API responses—not AI-generated assessments.
+                Real-time corporate and tax registry verification via Handelsregister
+                API and EU VIES VAT API is combined with automated OCR and AI
+                document auditing for Freistellungsbescheinigung (§ 48b EStG),
+                SOKA-BAU clearance, EU Posted Worker A1 Certificates, MiLoG,
+                AEntG, Tarifvertrag and BG / TÜV safety certifications.
+                Continuous expiry monitoring suspends non-compliant crews before
+                site access.
               </p>
             </article>
 
@@ -1161,7 +1156,7 @@ export default function Home() {
               </h3>
               <p className="mt-3 text-sm leading-6 text-slate-400">
                 Once verified, our AI engine works exclusively to connect the
-                right people to the right site. It analyzes Principal project
+                right people to the right site. It analyzes principal project
                 requirements and matches them with pre-vetted Subcontractor
                 crews based on skills, site inductions, and mobilisation
                 readiness. AI only supports matchmaking and ranking; it never
@@ -1188,13 +1183,13 @@ export default function Home() {
       <section className="scroll-mt-16 bg-white py-20 md:py-28" id="how-it-works">
         <div className="page-shell">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow">How FlyIn works</span>
+            <span className="eyebrow">How GuardGrid works</span>
             <h2 className="section-heading mt-4">
               Verified crews and active projects, matched in seconds
             </h2>
             <p className="section-copy">
-              FlyIn is a discovery and compliance-verification marketplace for
-              Australia&apos;s heavy-industry businesses. Find a relevant crew
+              GuardGrid is a discovery and compliance-verification marketplace for
+              Germany&apos;s and Europe&apos;s heavy-industry businesses. Find a relevant crew
               or active project, review its compliance profile, then connect
               directly.
             </p>
@@ -1215,13 +1210,13 @@ export default function Home() {
                   "Instant crew matching",
                   "Pre-verified compliance",
                   "Regional availability",
-                  "Modern Slavery Compliance Audit Trail: Automated verification across the tier-1 supply chain to actively mitigate corporate risk.",
+                  "Generalunternehmerhaftung (Solidary Liability) & Zoll Audit Trail: Automated verification across the tier-1 supply chain to mitigate principal and customs risk.",
                 ],
               },
               {
                 icon: "globe" as const,
                 title: "For Local Communities",
-                copy: "Keep project opportunities close to home. FlyIn gives regional businesses visibility, access and proof of local economic impact.",
+                copy: "Keep project opportunities close to home. GuardGrid gives regional Mittelstand businesses visibility, access and proof of local economic impact.",
                 points: [
                   "Local-first procurement",
                   "Verified local businesses",
@@ -1248,9 +1243,9 @@ export default function Home() {
             ))}
           </div>
           <p className="mx-auto mt-6 max-w-4xl rounded-xl bg-amber-50 px-5 py-4 text-center text-xs leading-5 text-amber-950/80 sm:text-sm">
-            Includes mandatory validation of $20M Public Liability,
-            Professional Indemnity, and state-specific Workers&apos; Compensation
-            insurance policies.
+            Includes mandatory validation of €10M EUR Public &amp; Operational Liability
+            (Betriebshaftpflicht), Professional Indemnity, and statutory German
+            employees&apos; compensation insurance policies.
           </p>
         </div>
       </section>
@@ -1263,8 +1258,8 @@ export default function Home() {
               Crews mobilising across tier-1 hubs
             </h2>
             <p className="section-copy">
-              Real-time field personnel capacity across Australia&apos;s
-              resources, clean energy and infrastructure megaprojects. Figures
+              Real-time field personnel capacity across Germany&apos;s offshore
+              wind, ports, energy transmission, chemical and infrastructure sectors. Figures
               update as crews clear compliance and confirm mobilisation.
             </p>
           </div>
@@ -1282,8 +1277,8 @@ export default function Home() {
                 const query = event.currentTarget.value;
                 setCrewSearch(query);
                 if (!query.trim()) {
-                  setActiveState("All States");
-                  setActiveClan("All Traditional Owners");
+                  setActiveState("All Regions");
+                  setActiveClan("All Regional Partners");
                 }
               }}
               placeholder="Search crews by skill, equipment, or region..."
@@ -1294,11 +1289,12 @@ export default function Home() {
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { label: "All States", number: "42", active: true },
-              { label: "WA", detail: "Western Australia", number: "18" },
-              { label: "QLD", detail: "Queensland", number: "12" },
-              { label: "NSW", detail: "New South Wales", number: "8" },
-              { label: "SA", detail: "South Australia", number: "4" },
+              { label: "All Regions", number: "455", active: true },
+              { label: "HH", detail: "Hamburg & North Sea", number: "140" },
+              { label: "NRW", detail: "Ruhr Valley", number: "120" },
+              { label: "HE", detail: "Frankfurt & Rhine-Main", number: "80" },
+              { label: "BY/BW", detail: "Bavaria & Baden-Württemberg", number: "75" },
+              { label: "MV", detail: "Baltic Coast & Rostock", number: "40" },
             ].map((state) => (
               <button
                 aria-pressed={activeState === state.label}
@@ -1351,8 +1347,8 @@ export default function Home() {
                     key={type}
                     onClick={() => {
                       setSubcontractorType(type);
-                      if (type !== "Indigenous-Owned") {
-                        setActiveClan("All Traditional Owners");
+                      if (type !== "EU Cross-Border & Regional Mittelstand") {
+                        setActiveClan("All Regional Partners");
                       }
                     }}
                     type="button"
@@ -1362,18 +1358,18 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            {subcontractorType === "Indigenous-Owned" && (
+            {subcontractorType === "EU Cross-Border & Regional Mittelstand" && (
               <div className="mt-6 border-t border-slate-100 pt-5">
                 <p className="text-[0.68rem] font-extrabold tracking-[0.12em] text-slate-500">
-                  NATIVE TITLE / LOCAL CLANS
+                  REGIONAL PROCUREMENT PARTNERS
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {[
-                    "All Traditional Owners",
-                    "Yindjibarndi",
-                    "Noongar",
-                    "Wongi",
-                    "Bidjara",
+                    "All Regional Partners",
+                    "IHK Hamburg",
+                    "IHK NRW",
+                    "IHK Frankfurt",
+                    "Bavarian Industry Partners",
                   ].map((clan) => (
                     <button
                       aria-pressed={activeClan === clan}
@@ -1425,18 +1421,18 @@ export default function Home() {
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <span className="rounded bg-slate-100 px-2 py-1 text-[0.63rem] font-semibold text-slate-600">
-                      ABN / ACN Verified
+                      Handelsregister / EU VIES Verified
                     </span>
                     <span className="rounded bg-slate-100 px-2 py-1 text-[0.63rem] font-semibold text-slate-600">
-                      $20M Public Liability
+                      €10M EUR Liability
                     </span>
                     {hub.supplyNationCertified && (
                       <span
-                        aria-label="Supply Nation Certified and Indigenous-Owned, verified by API"
+                        aria-label="A1 Posted Worker and regional Mittelstand verified"
                         className="inline-flex items-center gap-1 rounded bg-emerald-50 px-2 py-1 text-[0.63rem] font-semibold text-emerald-800"
                       >
                         <Icon name="check" size={12} />
-                        Supply Nation Certified / Indigenous-Owned
+                        EU Cross-Border &amp; Regional Mittelstand Verified
                       </span>
                     )}
                   </div>
@@ -1480,13 +1476,13 @@ export default function Home() {
       <section className="bg-white py-20 md:py-28">
         <div className="page-shell">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow">Australian local impact</span>
+            <span className="eyebrow">German &amp; European regional impact</span>
             <h2 className="section-heading mt-4">
               Built for local content and regional retention
             </h2>
             <p className="section-copy">
-              FlyIn measures and reports the metrics that matter to Chambers of
-              Commerce, government partners, and tier-1 principals — keeping
+              GuardGrid measures and reports the metrics that matter to IHKs,
+              government partners, grid operators and tier-1 principals — keeping
               spend and employment inside the communities that host these
               projects.
             </p>
@@ -1495,8 +1491,8 @@ export default function Home() {
             {[
               {
                 metric: "94.2%",
-                title: "State workforce retention rate",
-                copy: "Local crews retained within their home state each quarter.",
+                title: "Regional workforce retention rate",
+                copy: "Local and cross-border crews retained within their operating regions each quarter.",
               },
               {
                 metric: "+38%",
@@ -1505,8 +1501,8 @@ export default function Home() {
               },
               {
                 metric: "1,240+",
-                title: "Registered local associates",
-                copy: "Verified subcontractors across tier-1 megaproject regions.",
+                title: "Registered regional Mittelstand associates",
+                copy: "Verified subcontractors across German and European heavy-industry hubs.",
               },
             ].map((stat) => (
               <article className="card p-6 sm:p-7" key={stat.title}>
@@ -1557,11 +1553,10 @@ export default function Home() {
             >
               <p className="text-xs leading-6 text-white/65 sm:text-sm">
                 Enterprise-Grade Security &amp; Data Sovereignty: All
-                credential telemetry, passport verifications, and compliance
-                records are encrypted in transit and at rest using AES-256
-                standards. Data is hosted strictly within Australian sovereign
-                cloud infrastructure, fully compliant with the Privacy Act 1988
-                (Cth).
+                corporate, identity and compliance records are encrypted in
+                transit and at rest using AES-256 standards. Data is hosted
+                exclusively on sovereign servers in Frankfurt, Germany, in strict
+                compliance with EU GDPR (DSGVO).
               </p>
             </aside>
           </div>
@@ -1573,24 +1568,25 @@ export default function Home() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-flyin/25 bg-white/5 px-3 py-1.5 text-[0.68rem] font-bold tracking-[0.08em] text-flyin">
               <Icon name="shield" size={15} />
-              FAIR WORK FRAMEWORK ENFORCED
+              MiLoG / AEntG FRAMEWORK ENFORCED
             </span>
             <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
-              Tier-1 Modern Awards Integration
+              German Wage &amp; Tarifvertrag Integration
             </h2>
             <p className="mt-3 text-sm leading-7 text-white/65">
-              Automated compliance cross-referenced directly with the Fair
-              Work Ombudsman (FWO) industrial scales. Prevents wage dumping and
-              guarantees absolute operational integrity for major project
+              Automated compliance cross-referenced against MiLoG minimum
+              wage requirements, AEntG posting rules and applicable
+              Tarifvertrag rates. Prevents wage undercutting and guarantees
+              operational integrity for major project
               lifecycles.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:min-w-[390px] lg:max-w-[470px]">
             {[
-              ["FWO DIRECTIVE // MA000011", "Mining Industry Award 2020"],
+              ["MiLoG / AEntG", "German minimum wage & posted-worker compliance"],
               [
-                "FWO DIRECTIVE // MA000020",
-                "Building and Construction General On-site Award 2020",
+                "TARIFVERTRAG",
+                "Applicable collective bargaining classifications and rates",
               ],
             ].map(([directive, award]) => (
               <div
@@ -1616,13 +1612,13 @@ export default function Home() {
         <div className="page-shell grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
             <span className="eyebrow !text-flyin">
-              For chambers, councils &amp; government
+              For IHKs, grid operators &amp; infrastructure partners
             </span>
             <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
               Government &amp; Association Access
             </h2>
             <p className="mt-4 text-lg font-semibold leading-7 text-white/85">
-              How FlyIn drives regional development, local procurement, and
+              How GuardGrid drives regional development, procurement, and
               industrial integrity.
             </p>
             <p className="mt-4 text-sm leading-7 text-white/60">
@@ -1656,9 +1652,9 @@ export default function Home() {
               },
               {
                 icon: "globe" as const,
-                title: "Indigenous Procurement",
-                copy: "Clear visibility of certified Indigenous-owned subcontractors across active project hubs and supply chains.",
-                feature: "Supply Nation credentials",
+                title: "EU &amp; Regional Mittelstand Procurement",
+                copy: "Clear visibility of incorporated, A1-verified subcontractors across active project hubs and cross-border supply chains.",
+                feature: "A1 Posted Worker verification",
                 second: "Local participation reporting",
               },
               {
@@ -1699,17 +1695,17 @@ export default function Home() {
       <section className="scroll-mt-16 bg-white py-16 md:py-20" id="partners">
         <div className="page-shell">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow">Local content procurement</span>
-            <h2 className="section-heading mt-4">Local Content Procurement Framework</h2>
+            <span className="eyebrow">Regional procurement</span>
+            <h2 className="section-heading mt-4">Mittelstand Procurement Framework</h2>
             <p className="section-copy">
-              Regional chambers and industry associations utilize the FlyIn framework to strengthen regional buying power, maximize local job retention, and actively track compliance telemetry across major project postcodes.
+              Industry Associations (IHK), grid operators and regional infrastructure partners utilize GuardGrid to strengthen regional buying power, maximize local job retention, and track compliance telemetry across major project locations.
             </p>
           </div>
           <div className="mt-9 grid gap-4 sm:grid-cols-3">
             {[
-              ["WA", "Western Australian Chambers"],
-              ["QLD", "Queensland Regional Chambers"],
-              ["AU", "Industry & Community Partners"],
+              ["IHK", "Industry Associations (IHK)"],
+              ["GRID", "Grid Operators & Energy Partners"],
+              ["EU", "Regional Infrastructure Partners"],
             ].map(([monogram, name]) => (
               <div
                 className="flex min-h-[100px] items-center gap-4 rounded-xl border border-slate-200 bg-white px-5 py-5"
@@ -1743,8 +1739,8 @@ export default function Home() {
               Enterprise Compliance, Built for Growth.
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">
-              Access FlyIn through a tailored private subscription designed for
-              operational scale, from individual projects to national pipelines.
+              Access GuardGrid through a tailored private subscription designed for
+              operational scale, from individual projects to European programmes.
             </p>
           </div>
 
@@ -1775,9 +1771,9 @@ export default function Home() {
 
               <ul className="mx-auto mt-8 grid w-full max-w-5xl gap-x-10 gap-y-4 border-t border-white/10 pt-7 md:grid-cols-2">
                 {[
-                  "Full licence & WorkSafe certification verification",
-                  "Fair Work modern award cross-referencing",
-                  "State-based project matching",
+                  "Handelsregister & EU VIES VAT verification",
+                  "MiLoG / AEntG / Tarifvertrag compliance",
+                  "German and European project matching",
                   "Digital compliance audit trail",
                   "Continuous certification expiry monitoring",
                   "Dedicated compliance support 24/7",
@@ -1826,15 +1822,15 @@ export default function Home() {
             </h2>
             <p className="mt-5 text-sm leading-7 text-white/65">
               {registrationRole === "Principal"
-                ? "Onboard your Principal entity in under two minutes. Connect directly with compliance-verified subcontractors across Australian tier-1 resources, clean energy, infrastructure, oil, gas, and LNG megaprojects."
-                : "Register your subcontracting business or principal entity in under two minutes. Our platform connects vetted structures to tier-1 resources, clean energy, infrastructure, oil, natural gas, and LNG megaprojects."}
+                ? "Onboard your principal entity in under two minutes. Connect directly with compliance-vetted subcontractors across German offshore wind, transmission, chemical, port and civil infrastructure projects."
+                : "Register your incorporated subcontracting business or principal entity in under two minutes. GuardGrid connects vetted corporate crews to offshore wind, energy transmission, chemical, port and civil infrastructure projects."}
             </p>
             <ul className="mt-7 space-y-4">
               {(registrationRole === "Principal"
                 ? [
                     "Instant access to API-verified subcontractor profiles",
-                    "Automated VEVO, WorkSafe & Fair Work compliance tracking",
-                    "Real-time local content & Indigenous participation reporting",
+                    "Automated Handelsregister, EU VIES, A1 and BG / TÜV compliance tracking",
+                    "Real-time cross-border & regional Mittelstand procurement reporting",
                   ]
                 : [
                     "Verification typically completed within 48 hours.",
@@ -2101,7 +2097,7 @@ export default function Home() {
                     </h3>
                     <p className="mt-1 text-xs text-slate-500">
                       {registrationRole === "Subcontractor"
-                        ? "Provide your ABN and workplace framework."
+                        ? "Provide your Handelsregister / EU VIES identity and workplace framework."
                         : "Set your head office, regional hubs, and procurement target."}
                     </p>
                   </div>
@@ -2109,22 +2105,21 @@ export default function Home() {
                     <>
                       <label className="block">
                         <span className="mb-1.5 block text-xs font-bold text-slate-700">
-                          ABN / BUSINESS ID <span className="text-rose-600">*</span>
+                          HANDELSREGISTER (HRB/HRA) &amp; EU VIES VAT ID <span className="text-rose-600">*</span>
                         </span>
                         <input
                           className="registration-input"
-                          inputMode="numeric"
-                          maxLength={11}
+                          inputMode="text"
+                          maxLength={30}
                           name="businessId"
                           {...registrationFieldProps("businessId")}
                           onChange={(event) => {
                             updateRegistrationField(
                               "businessId",
-                              event.currentTarget.value.replace(/\D/g, "").slice(0, 11),
+                              event.currentTarget.value.slice(0, 30),
                             );
                           }}
-                          pattern="[0-9]{11}"
-                          placeholder="11 digit ABN"
+                          placeholder="HRB/HRA number or DE VAT ID"
                           required
                           value={registrationDetails.businessId}
                         />
@@ -2132,7 +2127,7 @@ export default function Home() {
                       {renderRegistrationFieldError("businessId")}
                       <label className="block">
                         <span className="mb-1.5 block text-xs font-bold text-slate-700">
-                          FAIR WORK COMPLIANCE STATUS{" "}
+                          MiLoG / AEntG COMPLIANCE STATUS{" "}
                           <span className="text-rose-600">*</span>
                         </span>
                         <select
@@ -2158,7 +2153,7 @@ export default function Home() {
                       {renderRegistrationFieldError("fairWorkStatus")}
                       <label className="block">
                         <span className="mb-1.5 block text-xs font-bold text-slate-700">
-                          ENTERPRISE BARGAINING AGREEMENT (EBA) STATUS{" "}
+                          COLLECTIVE BARGAINING (TARIFVERTRAG) STATUS{" "}
                           <span className="text-rose-600">*</span>
                         </span>
                         <select
@@ -2177,9 +2172,9 @@ export default function Home() {
                           <option disabled value="">
                             Select status
                           </option>
-                          <option value="active">Active EBA</option>
+                          <option value="active">Tarifvertrag in place</option>
                           <option value="award-reliant">
-                            No EBA / Award Reliant
+                            MiLoG statutory minimum only
                           </option>
                         </select>
                       </label>
@@ -2203,9 +2198,9 @@ export default function Home() {
                             type="checkbox"
                           />
                           <span className="text-sm leading-relaxed text-zinc-400">
-                            I certify that our business operates strictly as an independent corporate subcontracting entity with our own employed personnel. I acknowledge and authorize FlyIn to automatically verify our operational status and state-based Labour Hire Licences, where statutorily mandated, in real-time via direct government and regulatory API pipeline connections. I further authorize real-time worker visa compliance verification via direct Australian Department of Home Affairs (VEVO API) pipeline connections.
+                            I certify that our incorporated entity operates with its own employed personnel and German/EU trade, tax and social-security registrations. I authorize GuardGrid to verify Handelsregister, EU VIES, Freistellungsbescheinigung (§ 48b EStG), SOKA-BAU, A1 and BG / TÜV records in real time.
                             <span className="mt-2 block">
-                              • Strict B2B Architecture: FlyIn exclusively onboards independent corporate entities with their own employed personnel subject to active workers&apos; compensation policies. Individual sole traders or ABN holders operating without employed staff are prohibited from listing capacity, actively mitigating Sham Contracting risks.
+                              • Strict B2B Architecture: GuardGrid exclusively onboards incorporated entities with employed staff under active German social-security and commercial-law obligations. Solo self-employed persons, Scheinselbstständige and entities without employed staff are prohibited, preventing sham self-employment.
                             </span>
                           </span>
                         </label>
@@ -2288,11 +2283,11 @@ export default function Home() {
                         </legend>
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                           {[
-                            "Pilbara",
-                            "Bowen Basin",
-                            "Goldfields",
-                            "Hunter Valley",
-                            "Whyalla & Eyre",
+                            "Hamburg & North Sea",
+                            "Ruhr Valley (NRW)",
+                            "Frankfurt & Rhine-Main",
+                            "Bavaria & Baden-Württemberg",
+                            "Baltic Coast & Rostock",
                           ].map((hub) => (
                             <label
                               className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs transition ${
@@ -2369,8 +2364,8 @@ export default function Home() {
                             type="checkbox"
                           />
                           <span className="text-xs leading-5 text-slate-700">
-                            I confirm our business holds a minimum of $20M AUD
-                            Public Liability Coverage as required by Tier-1 projects.
+                            I confirm our incorporated business holds minimum €10M EUR
+                            Public &amp; Operational Liability (Betriebshaftpflicht) coverage as required by Tier-1 projects.
                           </span>
                         </label>
                         {renderRegistrationFieldError("publicLiability")}
@@ -2466,7 +2461,7 @@ export default function Home() {
 
                 {registrationRole === "Subcontractor" && registrationStep === 3 && (
                   <p className="mt-4 text-xs leading-5 text-slate-500">
-                    By registering the crew, the subcontractor guarantees that they have obtained express, documented consent from each of his workers to transmit their license data, White Cards, and visa statuses to FlyIn for automated regulatory verification.
+                    By registering the crew, the subcontractor guarantees that it has obtained express, documented consent from every worker to transmit certificate, A1, wage and safety data to GuardGrid for automated German/EU regulatory verification under DSGVO.
                   </p>
                 )}
 
@@ -2510,7 +2505,7 @@ export default function Home() {
                   )}
                 </div>
                 <p className="mt-3 text-center text-[0.68rem] leading-5 text-slate-400">
-                  By registering, you agree to FlyIn&apos;s{" "}
+                  By registering, you agree to GuardGrid&apos;s{" "}
                   <a
                     className="text-slate-300 underline decoration-slate-500 underline-offset-2 transition hover:text-white"
                     href="/terms"
@@ -2648,7 +2643,7 @@ export default function Home() {
                         Public Subcontractor Profile
                       </h3>
                       <p className="mt-1 text-xs text-white/45">
-                        Pilbara Field Services - Civil &amp; Mechanical
+                        Nordic Offshore &amp; Industrial Welding GmbH
                       </p>
                     </div>
                   </div>
@@ -2709,14 +2704,14 @@ export default function Home() {
                       ],
                       [
                         "Legal & Regulatory Framework Selection",
-                        "Fair Work compliance and Enterprise Bargaining Agreement (EBA) status",
+                        "MiLoG, AEntG and Tarifvertrag compliance",
                       ],
                       [
-                        "Mandatory Insurance & Public Liability Verification",
-                        "$20M minimum public liability cover",
+                        "Mandatory €10M EUR Public & Operational Liability Verification",
+                        "€10M EUR minimum Betriebshaftpflicht coverage",
                       ],
                       [
-                        "Indigenous Procurement Target Settings",
+                        "EU Cross-Border & Regional Mittelstand Procurement Settings",
                         "Set local participation and procurement targets",
                       ],
                     ].map(([title, detail]) => (
@@ -2828,18 +2823,18 @@ export default function Home() {
                 <ul className="divide-y divide-white/10">
                   {[
                     {
-                      name: "Pilbara Structural Welders",
+                      name: "Hamburg Offshore Wind Riggers",
                       personnel: "8 Personnel",
                       availability: `Available ${new Date(Date.now() + 8 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`,
                       window: "21-Day Gap",
-                      location: "Newman East Hub",
+                      location: "Hamburg & North Sea Hub",
                     },
                     {
-                      name: "Goldfields Heavy Rigging Crew",
+                      name: "Ruhr Chemical Turnaround Welders",
                       personnel: "6 Personnel",
                       availability: `Available ${new Date(Date.now() + 13 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`,
                       window: "14-Day Gap",
-                      location: "Kalgoorlie Region",
+                      location: "Ruhr Valley (NRW)",
                     },
                   ].map((crew) => (
                     <li
@@ -2894,27 +2889,25 @@ export default function Home() {
               <strong className="font-semibold text-zinc-300">
                 Legal Disclaimer:
               </strong>{" "}
-              FlyIn acts strictly as a discovery and compliance-verification
+              GuardGrid acts strictly as a discovery and compliance-verification
               marketplace. It does not process payments, create or execute
               commercial agreements, provide, recruit, or assign personnel, or
-              act as a Labour Hire Provider or Principal Contractor. Principals
+              act as a labour-hire provider or principal contractor. Principals
               and subcontractors are responsible for assessing matches and
               negotiating and executing their own direct commercial agreements
               off-platform. Subcontractors retain operational direction,
               supervision, and employer obligations for their crews.
             </p>
             <p className="mt-3">
-              • Strict B2B Architecture: FlyIn exclusively onboard independent
-              corporate entities with their own employed personnel subject to
-              active workers&apos; compensation policies. Individual sole
-              traders or ABN holders operating without employed staff are
-              prohibited from listing capacity, actively mitigating Sham
-              Contracting risks.
+              • Strict B2B Architecture: GuardGrid exclusively onboards incorporated
+              entities with employed staff under German commercial-law, social-security
+              and workers&apos; compensation obligations. Solo self-employed persons,
+              Scheinselbstständige and entities without employed staff are prohibited.
             </p>
           </aside>
         </div>
         <div className="page-shell flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-          <a aria-label="FlyIn home" className="flex items-center gap-2" href="#top">
+          <a aria-label="GuardGrid home" className="flex items-center gap-2" href="#top">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-flyin">
               <Icon name="plane" size={17} />
             </span>
@@ -2923,7 +2916,7 @@ export default function Home() {
             </span>
           </a>
           <p className="text-xs text-white/45">
-            Workforce compliance for Australia&apos;s heavy industry.
+            Workforce compliance for German &amp; European heavy industry.
           </p>
           <a
             className="text-xs font-semibold text-white/65 transition hover:text-white"
@@ -2947,13 +2940,12 @@ export default function Home() {
           </a>
         </nav>
         <p className="page-shell mt-3 text-center text-[10px] leading-4 text-slate-500">
-          ABN verification data is powered by the Australian Government&apos;s ABR (Australian Business Register) API pipelines.
+          Corporate registry data is powered by the Handelsregister API and EU VIES VAT verification.
         </p>
         <p className="page-shell mt-1 text-center text-[10px] leading-4 text-slate-500">
-          State Licensing Compliance: Real-time API connections dynamically
-          validate Labour Hire Licences where statutorily mandated (QLD, VIC,
-          ACT, SA). For WA deployments, validation focuses on active ABN status,
-          Workers&apos; Compensation, and WorkSafe HRWL registries.
+          German/EU Compliance: Automated verification covers Freistellungsbescheinigung
+          (§ 48b EStG), SOKA-BAU, A1 Certificates, MiLoG/AEntG, Tarifvertrag and BG / TÜV
+          certifications, with continuous expiry monitoring.
         </p>
       </footer>
 
@@ -3175,7 +3167,7 @@ export default function Home() {
                   </div>
                   <label className="block">
                     <span className="mb-1.5 block text-xs font-semibold text-white/70">
-                      ABN / Business ID
+                      Handelsregister (HRB/HRA) &amp; EU VIES VAT ID
                     </span>
                     <input
                       className="registration-input border-white/10 bg-white/5 text-white placeholder:text-white/30"
@@ -3190,7 +3182,7 @@ export default function Home() {
                         )
                       }
                       pattern="[0-9]{11}"
-                      placeholder="11 digit ABN"
+                      placeholder="HRB/HRA number or DE VAT ID"
                       required
                       value={registrationDetails.businessId}
                     />
@@ -3198,7 +3190,7 @@ export default function Home() {
                   </label>
                   <label className="block">
                     <span className="mb-1.5 block text-xs font-semibold text-white/70">
-                      Fair Work compliance status
+                      MiLoG / AEntG compliance status
                     </span>
                     <select
                       className="registration-input border-white/10 bg-[#101a33] text-white"
@@ -3221,7 +3213,7 @@ export default function Home() {
                   </label>
                   <label className="block">
                     <span className="mb-1.5 block text-xs font-semibold text-white/70">
-                      Enterprise Bargaining Agreement (EBA) status
+                      Collective Bargaining (Tarifvertrag) status
                     </span>
                     <select
                       className="registration-input border-white/10 bg-[#101a33] text-white"
@@ -3234,8 +3226,8 @@ export default function Home() {
                       value={registrationDetails.ebaStatus}
                     >
                       <option disabled value="">Select status</option>
-                      <option value="active">Active EBA</option>
-                      <option value="award-reliant">No EBA / Award Reliant</option>
+                      <option value="active">Tarifvertrag in place</option>
+                      <option value="statutory-only">MiLoG statutory minimum only</option>
                     </select>
                     {renderRegistrationFieldError("ebaStatus")}
                   </label>
@@ -3258,9 +3250,9 @@ export default function Home() {
                         type="checkbox"
                       />
                       <span className="text-sm leading-relaxed text-zinc-400">
-                        I certify that our business operates strictly as an independent corporate subcontracting entity with our own employed personnel. I acknowledge and authorize FlyIn to automatically verify our operational status and state-based Labour Hire Licences, where statutorily mandated, in real-time via direct government and regulatory API pipeline connections. I further authorize real-time worker visa compliance verification via direct Australian Department of Home Affairs (VEVO API) pipeline connections.
+                        I certify that our incorporated entity operates with its own employed personnel and German/EU trade, tax and social-security registrations. I authorize GuardGrid to verify Handelsregister, EU VIES, Freistellungsbescheinigung (§ 48b EStG), SOKA-BAU, A1 and BG / TÜV records in real time.
                         <span className="mt-2 block">
-                          • Strict B2B Architecture: FlyIn exclusively onboards independent corporate entities with their own employed personnel subject to active workers&apos; compensation policies. Individual sole traders or ABN holders operating without employed staff are prohibited from listing capacity, actively mitigating Sham Contracting risks.
+                          • Strict B2B Architecture: GuardGrid exclusively onboards incorporated entities with employed staff under German commercial-law, social-security and workers&apos; compensation obligations. Solo self-employed persons, Scheinselbstständige and entities without employed staff are prohibited.
                         </span>
                       </span>
                     </label>
@@ -3316,8 +3308,8 @@ export default function Home() {
                         type="checkbox"
                       />
                       <span className="text-xs leading-5 text-white/75">
-                        I confirm our business holds a minimum of $20M AUD Public
-                        Liability Coverage as required by Tier-1 projects.
+                        I confirm our incorporated business holds minimum €10M EUR
+                        Public &amp; Operational Liability (Betriebshaftpflicht) coverage as required by Tier-1 projects.
                       </span>
                     </label>
                     {renderRegistrationFieldError("publicLiability")}
@@ -3350,7 +3342,7 @@ export default function Home() {
                 )}
                 {registrationStep === 3 && (
                   <p className="mb-3 text-xs leading-5 text-slate-400">
-                    By registering the crew, the subcontractor guarantees that they have obtained express, documented consent from each of his workers to transmit their license data, White Cards, and visa statuses to FlyIn for automated regulatory verification.
+                    By registering the crew, the subcontractor guarantees that it has obtained express, documented consent from every worker to transmit certificate, A1, wage and safety data to GuardGrid for automated German/EU regulatory verification under DSGVO.
                   </p>
                 )}
                 <div className="mt-6 flex gap-3">
@@ -3406,7 +3398,7 @@ export default function Home() {
                     autoComplete="organization-title"
                     className="registration-input border-white/10 bg-white/5 text-white placeholder:text-white/30"
                     name="projectName"
-                    placeholder="e.g. Pilbara Solar Expansion"
+                    placeholder="e.g. North Sea Offshore Wind Expansion"
                     required
                   />
                 </label>
@@ -3430,11 +3422,11 @@ export default function Home() {
                     autoComplete="postal-code"
                     className="registration-input border-white/10 bg-white/5 text-white placeholder:text-white/30"
                     inputMode="numeric"
-                    maxLength={4}
-                    minLength={4}
+                    maxLength={5}
+                    minLength={5}
                     name="postcode"
-                    pattern="[0-9]{4}"
-                    placeholder="4-digit postcode"
+                    pattern="[0-9]{5}"
+                    placeholder="5-digit German postcode"
                     required
                   />
                 </label>
@@ -3446,7 +3438,7 @@ export default function Home() {
                 </legend>
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-semibold text-white/70">
-                    Fair Work compliance status
+                    MiLoG / AEntG compliance status
                   </span>
                   <select
                     className="registration-input border-white/10 bg-[#101a33] text-white"
@@ -3463,7 +3455,7 @@ export default function Home() {
                 </label>
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-semibold text-white/70">
-                    Enterprise Bargaining Agreement (EBA) status
+                    Collective Bargaining (Tarifvertrag) status
                   </span>
                   <select
                     className="registration-input border-white/10 bg-[#101a33] text-white"
@@ -3474,8 +3466,8 @@ export default function Home() {
                     <option disabled value="">
                       Select status
                     </option>
-                    <option value="in-place">EBA in place</option>
-                    <option value="under-negotiation">Under negotiation</option>
+                    <option value="in-place">Tarifvertrag in place</option>
+                    <option value="under-negotiation">Collective agreement under negotiation</option>
                     <option value="not-applicable">Not applicable</option>
                   </select>
                 </label>
@@ -3494,10 +3486,10 @@ export default function Home() {
                   />
                   <span>
                     <span className="block text-sm font-semibold text-white">
-                      Public Liability Coverage
+                      €10M EUR Public &amp; Operational Liability (Betriebshaftpflicht)
                     </span>
                     <span className="mt-1 block text-xs leading-5 text-white/50">
-                      I verify a minimum of $20M AUD public liability cover.
+                      I verify a minimum of €10M EUR public and operational liability cover.
                     </span>
                   </span>
                 </label>
@@ -3520,14 +3512,14 @@ export default function Home() {
                 </legend>
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-semibold text-white/70">
-                    Indigenous procurement target
+                    EU &amp; Regional Mittelstand procurement target
                   </span>
                   <div className="relative">
                     <input
                       className="registration-input pr-12 bg-slate-950 text-white border border-slate-800"
                       max={100}
                       min={0}
-                      name="indigenousProcurementTarget"
+                      name="mittelstandProcurementTarget"
                       placeholder="5"
                       required
                       type="number"
@@ -3537,7 +3529,7 @@ export default function Home() {
                     </span>
                   </div>
                   <span className="mt-1.5 block text-xs text-white/40">
-                    Set the percentage of project spend targeted for Indigenous businesses. The platform automatically validates Supply Nation and certified local business credentials.
+                    Set the percentage of project spend targeted for EU cross-border and regional Mittelstand businesses. GuardGrid verifies A1 posted-worker status and incorporated local credentials.
                   </span>
                 </label>
               </fieldset>
@@ -3598,7 +3590,7 @@ export default function Home() {
                 Request Partner &amp; Observer Access
               </h2>
               <p className="mt-2 max-w-lg text-sm leading-6 text-white/60">
-                Gain read-only access to aggregated, anonymized compliance telemetry, regional spend metrics, and Indigenous procurement reporting across project hubs.
+                Gain read-only access to aggregated, anonymized compliance telemetry, regional spend metrics, and EU / regional Mittelstand procurement reporting across project hubs.
               </p>
             </div>
             <button
@@ -3632,13 +3624,13 @@ export default function Home() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block sm:col-span-2">
                   <span className="mb-1.5 block text-xs font-semibold text-white/70">
-                    Organisation / Chamber Name
+                    Organisation / IHK Name
                   </span>
                   <input
                     autoComplete="organization"
                     className="registration-input border border-slate-700 bg-slate-900/60 text-white placeholder:text-slate-400 focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     name="organisation"
-                    placeholder="e.g., Pilbara Regional Chamber of Commerce"
+                    placeholder="e.g., IHK Hamburg"
                     required
                     type="text"
                   />
@@ -3657,13 +3649,13 @@ export default function Home() {
                     <option className="bg-slate-900 text-white">Regional Chamber of Commerce</option>
                     <option className="bg-slate-900 text-white">Local Government / Council</option>
                     <option className="bg-slate-900 text-white">Industry Association</option>
-                    <option className="bg-slate-900 text-white">Indigenous Business Network</option>
-                    <option className="bg-slate-900 text-white">State / Federal Regulator</option>
+                    <option className="bg-slate-900 text-white">Regional Mittelstand Network</option>
+                    <option className="bg-slate-900 text-white">German/EU Infrastructure Regulator</option>
                   </select>
                 </label>
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-semibold text-white/70">
-                    Primary Jurisdiction / State
+                    Primary Jurisdiction / Region
                   </span>
                   <select
                     className="registration-input border border-slate-700 bg-slate-900/60 text-white focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
@@ -3672,12 +3664,12 @@ export default function Home() {
                     defaultValue=""
                   >
                     <option className="bg-slate-900 text-white" disabled value="">Select jurisdiction</option>
-                    <option className="bg-slate-900 text-white">Western Australia (WA)</option>
-                    <option className="bg-slate-900 text-white">Queensland (QLD)</option>
-                    <option className="bg-slate-900 text-white">New South Wales (NSW)</option>
-                    <option className="bg-slate-900 text-white">South Australia (SA)</option>
-                    <option className="bg-slate-900 text-white">Victoria (VIC)</option>
-                    <option className="bg-slate-900 text-white">National (AU)</option>
+                    <option className="bg-slate-900 text-white">Hamburg / North Sea</option>
+                    <option className="bg-slate-900 text-white">North Rhine-Westphalia (NRW)</option>
+                    <option className="bg-slate-900 text-white">Frankfurt / Rhine-Main (HE)</option>
+                    <option className="bg-slate-900 text-white">Bavaria & Baden-Württemberg</option>
+                    <option className="bg-slate-900 text-white">Baltic Coast / Rostock (MV)</option>
+                    <option className="bg-slate-900 text-white">European Union</option>
                   </select>
                 </label>
                 <label className="block sm:col-span-2">
@@ -3701,7 +3693,7 @@ export default function Home() {
                     autoComplete="email"
                     className="registration-input border border-slate-700 bg-slate-900/60 text-white placeholder:text-slate-400 focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     name="email"
-                    placeholder="name@organisation.org.au"
+                    placeholder="name@organisation.de"
                     required
                     type="email"
                   />
@@ -3713,7 +3705,7 @@ export default function Home() {
                   <textarea
                     className="min-h-24 w-full resize-y rounded-lg border border-slate-700 bg-slate-900/60 px-3.5 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     name="objective"
-                    placeholder="Tell us which aggregated regional economic impact metrics, workforce retention trends, or Indigenous procurement statistics your chamber or association aims to analyse."
+                    placeholder="Tell us which aggregated regional economic impact metrics, workforce retention trends, or EU / Mittelstand procurement statistics your IHK or association aims to analyse."
                   />
                 </label>
               </div>
