@@ -1033,10 +1033,10 @@ export default function Home() {
         id="top"
       >
         <img
-          alt="Offshore wind infrastructure and port operations in northern Germany"
+          alt="Wind energy, high-voltage electrical transmission, and heavy industrial construction infrastructure in Germany"
           className="absolute inset-0 -z-20 h-full w-full object-cover opacity-30"
           fetchPriority="high"
-          src="/images/pilbara-mine.png"
+          src="/images/germany-infrastructure.jpg"
         />
         <div
           aria-hidden="true"
