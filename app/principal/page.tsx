@@ -3,21 +3,21 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { SendHorizontal, Sparkles } from "lucide-react";
 
-type HubId = "pilbara" | "bowen" | "olympic";
+type HubId = "hamburg" | "ruhr" | "suedlink";
 type IndustryVertical =
-  | "mining"
-  | "solar"
-  | "construction"
-  | "oil"
-  | "natural-gas"
-  | "lng";
+  | "offshore-wind"
+  | "grid-hvdc"
+  | "port-marine"
+  | "chemical-petrochemical"
+  | "heavy-civil-rail"
+  | "industrial-renewables";
 const industryVerticals: { value: IndustryVertical; label: string }[] = [
-  { value: "mining", label: "Mining" },
-  { value: "solar", label: "Solar Farms" },
-  { value: "construction", label: "Construction" },
-  { value: "oil", label: "Oil" },
-  { value: "natural-gas", label: "Natural Gas" },
-  { value: "lng", label: "LNG" },
+  { value: "offshore-wind", label: "Offshore Wind" },
+  { value: "grid-hvdc", label: "Grid & HVDC" },
+  { value: "port-marine", label: "Port & Marine" },
+  { value: "chemical-petrochemical", label: "Chemical & Petrochemical" },
+  { value: "heavy-civil-rail", label: "Heavy Civil & Rail" },
+  { value: "industrial-renewables", label: "Industrial Renewables" },
 ];
 type SectorContext = {
   label: string;
@@ -25,35 +25,35 @@ type SectorContext = {
   operationsDescription: string;
 };
 const sectorContexts: Record<IndustryVertical, SectorContext> = {
-  mining: {
-    label: "Mining",
-    operationName: "Pilbara Ore Operations",
-    operationsDescription: "Mining operations",
+  "offshore-wind": {
+    label: "Offshore Wind",
+    operationName: "North Sea Offshore & Grid Hub",
+    operationsDescription: "Energy & port infrastructure",
   },
-  solar: {
-    label: "Solar Farms",
-    operationName: "Clean Energy Grid Hub",
-    operationsDescription: "Utility-scale solar operations",
+  "grid-hvdc": {
+    label: "Grid & HVDC",
+    operationName: "North Sea Offshore & Grid Hub",
+    operationsDescription: "Energy & grid infrastructure",
   },
-  construction: {
-    label: "Construction",
-    operationName: "Regional Infrastructure Corridor",
-    operationsDescription: "Civil infrastructure works",
+  "port-marine": {
+    label: "Port & Marine",
+    operationName: "Hamburg Port & Marine Hub",
+    operationsDescription: "Port and marine infrastructure",
   },
-  oil: {
-    label: "Oil",
-    operationName: "North West Shelf Hydrocarbons Venture",
-    operationsDescription: "Oil & Gas processing operations",
+  "chemical-petrochemical": {
+    label: "Chemical & Petrochemical",
+    operationName: "Rhine-Ruhr Process Industry Hub",
+    operationsDescription: "Chemical and petrochemical operations",
   },
-  "natural-gas": {
-    label: "Natural Gas",
-    operationName: "North West Shelf Hydrocarbons Venture",
-    operationsDescription: "Oil & Gas processing operations",
+  "heavy-civil-rail": {
+    label: "Heavy Civil & Rail",
+    operationName: "SuedLink & Rail Infrastructure Hub",
+    operationsDescription: "Grid, civil and rail infrastructure",
   },
-  lng: {
-    label: "LNG",
-    operationName: "North West Shelf Hydrocarbons Venture",
-    operationsDescription: "Oil & Gas processing operations",
+  "industrial-renewables": {
+    label: "Industrial Renewables",
+    operationName: "German Industrial Renewables Hub",
+    operationsDescription: "Industrial energy transition projects",
   },
 };
 type Status = "Verified" | "Expiring Soon" | "Action Required";
@@ -66,7 +66,8 @@ type Supplier = {
   location: string;
   distance: number;
   available: number;
-  supplyNation: boolean;
+  a1SccVerified: boolean;
+  handelsregisterValidated: boolean;
   publicLiability: boolean;
   };
 type ProjectRegistrationDetails = {
@@ -75,11 +76,11 @@ type ProjectRegistrationDetails = {
   industry: IndustryVertical;
   siteAddress: string;
   postcode: string;
-  fairWorkStatus: string;
-  ebaStatus: string;
+  milogAentgStatus: string;
+  tarifvertragStatus: string;
   publicLiability: boolean;
   professionalIndemnity: string;
-  indigenousProcurementTarget: string;
+  mittelstandProcurementTarget: string;
 };
 
 type VaultEntity = {
@@ -87,9 +88,9 @@ type VaultEntity = {
   name: string;
   work: string;
   people: number;
-  abn: string;
-  worksafe: Status;
-  slavery: Status;
+  registryId: string;
+  safety: Status;
+  supplyChain: Status;
   insurances: Status;
   details: { title: string; value: string; source: string; status: Status }[];
 };
@@ -99,7 +100,7 @@ const hubs: {
   name: string;
   shortName: string;
   description: string;
-  state: "WA" | "QLD" | "SA";
+  state: "HH" | "NRW" | "BY";
   region: string;
   crews: number;
   personnel: number;
@@ -115,12 +116,12 @@ const hubs: {
   radius: number;
 }[] = [
   {
-    id: "pilbara",
-    name: "Pilbara Hub — Port Hedland / Newman, WA",
-    shortName: "Pilbara Hub",
-    description: "Tier-1 Iron Ore, Oil, Natural Gas & LNG Operations · Port Hedland / Newman, WA",
-    state: "WA",
-    region: "PILBARA HUB",
+    id: "hamburg",
+    name: "Hamburg & North Sea — HH / SH",
+    shortName: "Hamburg & North Sea Hub",
+    description: "Hamburg / Cuxhaven, HH",
+    state: "HH",
+    region: "HAMBURG & NORTH SEA HUB",
     crews: 42,
     personnel: 318,
     contentSpend: 38.4,
@@ -135,12 +136,12 @@ const hubs: {
     radius: 150,
   },
   {
-    id: "bowen",
-    name: "Bowen Basin — Moranbah / Dysart, QLD",
-    shortName: "Bowen Basin",
-    description: "Metallurgical coal and energy operations · Moranbah / Dysart, QLD",
-    state: "QLD",
-    region: "BOWEN BASIN",
+    id: "ruhr",
+    name: "Ruhr Valley & Rhine — NRW",
+    shortName: "Ruhr Valley & Rhine Hub",
+    description: "Ruhr Valley / Rhine-Ruhr, NRW",
+    state: "NRW",
+    region: "RUHR VALLEY & RHINE",
     crews: 28,
     personnel: 206,
     contentSpend: 32.1,
@@ -155,12 +156,12 @@ const hubs: {
     radius: 120,
   },
   {
-    id: "olympic",
-    name: "Olympic Dam — Roxby Downs, SA",
-    shortName: "Olympic Dam",
-    description: "Copper, uranium and critical minerals · Roxby Downs, SA",
-    state: "SA",
-    region: "OLYMPIC DAM",
+    id: "suedlink",
+    name: "Frankfurt & SuedLink — HE / BY",
+    shortName: "Frankfurt & SuedLink Hub",
+    description: "Frankfurt / SuedLink corridor, HE / BY",
+    state: "BY",
+    region: "FRANKFURT & SUEDLINK",
     crews: 19,
     personnel: 142,
     contentSpend: 29.6,
@@ -177,31 +178,32 @@ const hubs: {
 ];
 
 const suppliersByHub: Record<HubId, Supplier[]> = {
-  pilbara: [
-    { id: "SC-8802", name: "Ngarluma Civil & Earthmoving", rating: "4.9", specialty: "Civil / Earthmoving", location: "Roebourne", distance: 38, available: 12, supplyNation: true, publicLiability: true },
-    { id: "SC-8803", name: "Hedland Rigging Services", rating: "4.7", specialty: "Rigging / Dogging", location: "South Hedland", distance: 12, available: 6, supplyNation: false, publicLiability: true },
-    { id: "SC-8806", name: "Kariyarra Electrical Group", rating: "4.8", specialty: "Electrical / Instrumentation", location: "Port Hedland", distance: 8, available: 9, supplyNation: true, publicLiability: true },
-    { id: "SC-8804", name: "Newman Mechanical Fitters", rating: "4.5", specialty: "Mechanical / Shutdown", location: "Newman", distance: 22, available: 14, supplyNation: false, publicLiability: true },
-    { id: "SC-8807", name: "Yinhawangka Maintenance Services", rating: "4.9", specialty: "Fixed Plant Maintenance", location: "Tom Price", distance: 71, available: 10, supplyNation: true, publicLiability: true },
+  hamburg: [
+    { id: "SC-8802", name: "Nordic Offshore & Industrial Welding GmbH", rating: "4.9", specialty: "Offshore Welding / Steel", location: "Hamburg-Waltershof", distance: 8, available: 12, a1SccVerified: true, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-8803", name: "Hanseatic Heavy Rigging & Crane GmbH", rating: "4.7", specialty: "Heavy Lift / Rigging", location: "Cuxhaven", distance: 38, available: 6, a1SccVerified: false, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-8806", name: "Elbe High-Voltage & Grid Systems GmbH", rating: "4.8", specialty: "HVDC Electrical / Substations", location: "Stade", distance: 22, available: 9, a1SccVerified: true, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-8804", name: "Norddeutsche Industrie-Montage GmbH", rating: "4.5", specialty: "Mechanical / Turnaround", location: "Brunsbüttel", distance: 45, available: 14, a1SccVerified: false, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-8807", name: "Küstenschutz & Marinebau GmbH", rating: "4.9", specialty: "Port & Marine Civil Works", location: "Bremerhaven", distance: 71, available: 10, a1SccVerified: true, handelsregisterValidated: true, publicLiability: true },
   ],
-  bowen: [
-    { id: "SC-7712", name: "Barada Industrial Services", rating: "4.8", specialty: "Civil / Earthmoving", location: "Moranbah", distance: 18, available: 11, supplyNation: true, publicLiability: true },
-    { id: "SC-7714", name: "Dysart Mechanical & Field Crew", rating: "4.6", specialty: "Mechanical / Shutdown", location: "Dysart", distance: 13, available: 8, supplyNation: false, publicLiability: true },
-    { id: "SC-7717", name: "Isaac Valley Electrical", rating: "4.7", specialty: "Electrical / Instrumentation", location: "Moranbah", distance: 21, available: 7, supplyNation: false, publicLiability: true },
-    { id: "SC-7719", name: "Wiri Workforce Solutions", rating: "4.9", specialty: "Mine operations support", location: "Coppabella", distance: 46, available: 10, supplyNation: true, publicLiability: true },
+  ruhr: [
+    { id: "SC-7712", name: "Rhein-Ruhr Anlagenservice GmbH", rating: "4.8", specialty: "Chemical / Process Plant", location: "Essen", distance: 18, available: 11, a1SccVerified: true, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-7714", name: "Ruhrgebiet Schweißtechnik GmbH", rating: "4.6", specialty: "Mechanical / Turnaround", location: "Duisburg", distance: 13, available: 8, a1SccVerified: false, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-7717", name: "Westfalen Grid Engineering GmbH", rating: "4.7", specialty: "Electrical / HVDC", location: "Dortmund", distance: 21, available: 7, a1SccVerified: true, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-7719", name: "Rhein-Ruhr Civil & Rail GmbH", rating: "4.9", specialty: "Heavy Civil / Rail", location: "Bochum", distance: 46, available: 10, a1SccVerified: true, handelsregisterValidated: true, publicLiability: true },
   ],
-  olympic: [
-    { id: "SC-6605", name: "Kokatha Civil Projects", rating: "4.9", specialty: "Civil / Earthworks", location: "Roxby Downs", distance: 12, available: 9, supplyNation: true, publicLiability: true },
-    { id: "SC-6608", name: "Far North Electrical Services", rating: "4.7", specialty: "Electrical / Instrumentation", location: "Roxby Downs", distance: 9, available: 8, supplyNation: false, publicLiability: true },
-    { id: "SC-6611", name: "Adnyamathanha Plant Maintenance", rating: "4.8", specialty: "Fixed Plant Maintenance", location: "Leigh Creek", distance: 79, available: 10, supplyNation: true, publicLiability: true },
+  suedlink: [
+    { id: "SC-6605", name: "SuedLink Grid Construction GmbH", rating: "4.9", specialty: "HVDC / Converter Stations", location: "Würzburg", distance: 32, available: 12, a1SccVerified: true, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-6608", name: "Mainfranken Energietechnik GmbH", rating: "4.7", specialty: "Electrical / Grid Systems", location: "Schweinfurt", distance: 15, available: 8, a1SccVerified: false, handelsregisterValidated: true, publicLiability: true },
+    { id: "SC-6611", name: "Hessen Industrie- und Anlagenbau GmbH", rating: "4.8", specialty: "Industrial / Mechanical", location: "Fulda", distance: 28, available: 10, a1SccVerified: true, handelsregisterValidated: true, publicLiability: true },
   ],
 };
 
-const pilbaraRadarTargets = [
-  { name: "Ngarluma Civil & Earthmoving", distance: 38, bearing: 225, dot: "bg-emerald-300", glow: "bg-amber-400/60", text: "text-emerald-300" },
-  { name: "Hedland Rigging Services", distance: 12, bearing: 315, dot: "bg-cyan-300", glow: "bg-cyan-400/60", text: "text-cyan-300" },
-  { name: "Kariyarra Electrical Group", distance: 8, bearing: 90, dot: "bg-emerald-300", glow: "bg-emerald-400/60", text: "text-emerald-300" },
-  { name: "Newman Mechanical Fitters", distance: 22, bearing: 45, dot: "bg-orange-300", glow: "bg-orange-400/60", text: "text-orange-300" },
+const hamburgRadarTargets = [
+  { name: "Nordic Offshore & Industrial Welding GmbH", distance: 8, bearing: 225, dot: "bg-emerald-300", glow: "bg-amber-400/60", text: "text-emerald-300" },
+  { name: "Hanseatic Heavy Rigging & Crane GmbH", distance: 38, bearing: 315, dot: "bg-cyan-300", glow: "bg-cyan-400/60", text: "text-cyan-300" },
+  { name: "Elbe High-Voltage & Grid Systems GmbH", distance: 22, bearing: 90, dot: "bg-emerald-300", glow: "bg-emerald-400/60", text: "text-emerald-300" },
+  { name: "Norddeutsche Industrie-Montage GmbH", distance: 45, bearing: 45, dot: "bg-orange-300", glow: "bg-orange-400/60", text: "text-orange-300" },
+  { name: "Küstenschutz & Marinebau GmbH", distance: 71, bearing: 180, dot: "bg-sky-300", glow: "bg-sky-400/60", text: "text-sky-300" },
 ];
 
 const events: {
@@ -212,32 +214,32 @@ const events: {
   location: string;
   status: "Compliant" | "Monitor" | "Escalated";
 }[] = [
-  { id: "EV-5521", time: "07:42", type: "Safety brief", title: "Pre-start safety brief completed — 42/42 crews", location: "All Pilbara sites · HSEC Coordinator", status: "Compliant" },
-  { id: "EV-5520", time: "07:18", type: "Fatigue", title: "Fatigue flag: operator at 6th consecutive night shift", location: "Port Hedland Stockyard · Hedland Rigging Services", status: "Monitor" },
-  { id: "EV-5519", time: "06:55", type: "Hazard", title: "Hazard report: missing toe-board on scaffold Bay 4", location: "Yandi Conveyor CV-14 · Red Dirt Scaffolding Co.", status: "Monitor" },
-  { id: "EV-5518", time: "06:31", type: "Incident", title: "Near miss: suspended load swing during tandem lift", location: "Stacker-reclaimer SR-2 · Hedland Rigging Services", status: "Escalated" },
-  { id: "EV-5517", time: "06:05", type: "Safety brief", title: "Confined space permit brief signed — 6 entrants", location: "Newman Primary Crusher · Newman Mechanical Fitters", status: "Compliant" },
-  { id: "EV-5516", time: "05:48", type: "Fatigue", title: "Fitness-for-work checks: 318 of 318 cleared", location: "Gate 1 & 2 turnstiles · Site Access Control", status: "Compliant" },
+  { id: "EV-5521", time: "07:42", type: "Safety brief", title: "Pre-start safety brief completed — 42/42 crews", location: "Hamburg and North Sea sites · HSE Coordinator", status: "Compliant" },
+  { id: "EV-5520", time: "07:18", type: "Fatigue", title: "Fatigue flag: operator at 6th consecutive night shift", location: "Hamburg Port · Hanseatic Heavy Rigging & Crane GmbH", status: "Monitor" },
+  { id: "EV-5519", time: "06:55", type: "Hazard", title: "Hazard report: missing toe-board on scaffold Section 4", location: "Stade converter site · Norddeutsche Industrie-Montage GmbH", status: "Monitor" },
+  { id: "EV-5518", time: "06:31", type: "Incident", title: "Near miss: suspended load swing during tandem lift", location: "Cuxhaven wind terminal · Hanseatic Heavy Rigging & Crane GmbH", status: "Escalated" },
+  { id: "EV-5517", time: "06:05", type: "Safety brief", title: "Confined space permit brief signed — 6 entrants", location: "Hamburg industrial site · Nordic Offshore & Industrial Welding GmbH", status: "Compliant" },
+  { id: "EV-5516", time: "05:48", type: "Fatigue", title: "Fitness-for-work checks: 318 of 318 cleared", location: "Hamburg site access · Site Access Control", status: "Compliant" },
 ];
 
 const vaultByHub: Record<HubId, VaultEntity[]> = {
-  pilbara: [
-    { id: "SC-8805", name: "Red Dirt Scaffolding Co.", work: "Access scaffolding", people: 14, abn: "ABN 64 103 557 821", worksafe: "Action Required", slavery: "Verified", insurances: "Action Required", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered since 2019", source: "ABR & ASIC Connect · Checked 2026-09-28 04:00", status: "Verified" }, { title: "WorkSafe Live Check", value: "Licence renewal evidence missing", source: "State WHS regulator feed · Checked 2026-09-28 04:02", status: "Action Required" }, { title: "Modern Slavery Act Compliance Sign-off", value: "FY26 statement signed by director", source: "Modern Slavery Act 2018 (Cth) · Checked 2026-07-14", status: "Verified" }] },
-    { id: "SC-8801", name: "Pilbara Iron Ore Crew", work: "Conveyor maintenance", people: 8, abn: "ABN 51 824 753 556 · ACN 824 753 556", worksafe: "Verified", slavery: "Expiring Soon", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28 04:00", status: "Verified" }, { title: "WorkSafe Live Check", value: "All high-risk work licences current", source: "State WHS regulator feed · Checked 2026-09-28 04:02", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "FY26 statement renewal due within 30 days", source: "Modern Slavery Act 2018 (Cth) · Checked 2026-09-28", status: "Expiring Soon" }] },
-    { id: "SC-8802", name: "Ngarluma Civil & Earthmoving", work: "Haul road civil works", people: 24, abn: "ABN 38 611 204 952", worksafe: "Verified", slavery: "Verified", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28 04:00", status: "Verified" }, { title: "WorkSafe Live Check", value: "All required licences verified", source: "State WHS regulator feed · Checked 2026-09-28 04:02", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "Current supplier declaration on file", source: "Supplier declaration · Checked 2026-08-12", status: "Verified" }] },
-    { id: "SC-8803", name: "Hedland Rigging Services", work: "Heavy lift & rigging", people: 11, abn: "ABN 82 054 712 001", worksafe: "Verified", slavery: "Action Required", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28 04:00", status: "Verified" }, { title: "WorkSafe Live Check", value: "High-risk work licences current", source: "State WHS regulator feed · Checked 2026-09-28 04:02", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "Updated supplier declaration requested", source: "Supplier declaration · Follow-up required", status: "Action Required" }] },
-    { id: "SC-8804", name: "Newman Mechanical Fitters", work: "Shutdown mechanical", people: 36, abn: "ABN 24 510 318 490", worksafe: "Verified", slavery: "Verified", insurances: "Expiring Soon", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28 04:00", status: "Verified" }, { title: "WorkSafe Live Check", value: "All required licences verified", source: "State WHS regulator feed · Checked 2026-09-28 04:02", status: "Verified" }, { title: "Public Liability Insurance", value: "$20M AUD policy renewal due soon", source: "Certificate of Currency · Review required", status: "Expiring Soon" }] },
+  hamburg: [
+    { id: "SC-8805", name: "Nordic Offshore & Industrial Welding GmbH", work: "Offshore welding and steel works", people: 14, registryId: "HRB 148920 · DE319482011", safety: "Action Required", supplyChain: "Verified", insurances: "Action Required", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 148920 · VAT DE319482011", source: "Handelsregister / EU VIES · Checked 2027-01-04 04:00 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "Safety certificate renewal evidence missing", source: "BG / TÜV registry · Checked 2027-01-04 04:02 CET", status: "Action Required" }, { title: "LkSG / Zoll Audit Sign-off", value: "Current supplier due-diligence statement on file", source: "Supplier declaration · Checked 2027-01-04 CET", status: "Verified" }, { title: "Public Liability Insurance", value: "€10M EUR public and operational liability policy renewal due soon", source: "Certificate of insurance · Review required", status: "Action Required" }] },
+    { id: "SC-8801", name: "Hanseatic Heavy Rigging & Crane GmbH", work: "Heavy lift and rigging", people: 8, registryId: "HRB 169302 · DE325104618", safety: "Verified", supplyChain: "Expiring Soon", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 169302 · VAT DE325104618", source: "Handelsregister / EU VIES · Checked 2027-01-04 04:00 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "All crew safety certificates verified", source: "BG / TÜV registry · Checked 2027-01-04 04:02 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Supplier due-diligence review due within 30 days", source: "Supplier declaration · Renewal requested", status: "Expiring Soon" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
+    { id: "SC-8802", name: "Elbe High-Voltage & Grid Systems GmbH", work: "HVDC electrical and substations", people: 24, registryId: "HRB 154781 · DE318401625", safety: "Verified", supplyChain: "Verified", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 154781 · VAT DE318401625", source: "Handelsregister / EU VIES · Checked 2027-01-04 04:00 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "All required safety certificates verified", source: "BG / TÜV registry · Checked 2027-01-04 04:02 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Current supplier due-diligence declaration on file", source: "Supplier declaration · Checked 2027-01-04 CET", status: "Verified" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
+    { id: "SC-8803", name: "Norddeutsche Industrie-Montage GmbH", work: "Mechanical and turnaround works", people: 11, registryId: "HRB 131780 · DE274905331", safety: "Verified", supplyChain: "Action Required", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 131780 · VAT DE274905331", source: "Handelsregister / EU VIES · Checked 2027-01-04 04:00 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "All crew safety certificates verified", source: "BG / TÜV registry · Checked 2027-01-04 04:02 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Updated supplier due-diligence declaration requested", source: "Supplier declaration · Follow-up required", status: "Action Required" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
+    { id: "SC-8804", name: "Küstenschutz & Marinebau GmbH", work: "Port and marine civil works", people: 36, registryId: "HRB 110284 · DE254081906", safety: "Verified", supplyChain: "Verified", insurances: "Expiring Soon", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 110284 · VAT DE254081906", source: "Handelsregister / EU VIES · Checked 2027-01-04 04:00 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "All required safety certificates verified", source: "BG / TÜV registry · Checked 2027-01-04 04:02 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Current supplier due-diligence declaration on file", source: "Supplier declaration · Checked 2027-01-04 CET", status: "Verified" }, { title: "Public Liability Insurance", value: "€10M EUR policy renewal due soon", source: "Certificate of insurance · Review required", status: "Expiring Soon" }] },
   ],
-  bowen: [
-    { id: "SC-7710", name: "Isaac Basin Mine Services", work: "Mine operations support", people: 18, abn: "ABN 41 218 778 052", worksafe: "Verified", slavery: "Verified", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28", status: "Verified" }, { title: "WorkSafe Live Check", value: "Licences current", source: "Queensland WHS feed · Checked 2026-09-28", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "FY26 declaration verified", source: "Supplier declaration · Checked 2026-08-12", status: "Verified" }] },
-    { id: "SC-7712", name: "Barada Industrial Services", work: "Civil / Earthmoving", people: 22, abn: "ABN 61 402 119 837", worksafe: "Expiring Soon", slavery: "Verified", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28", status: "Verified" }, { title: "WorkSafe Live Check", value: "One high-risk ticket renewal approaching", source: "Queensland WHS feed · Review due 2026-10-18", status: "Expiring Soon" }, { title: "Modern Slavery Act Compliance Sign-off", value: "FY26 declaration verified", source: "Supplier declaration · Checked 2026-08-12", status: "Verified" }] },
-    { id: "SC-7714", name: "Dysart Mechanical & Field Crew", work: "Shutdown mechanical", people: 16, abn: "ABN 75 119 048 433", worksafe: "Verified", slavery: "Action Required", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28", status: "Verified" }, { title: "WorkSafe Live Check", value: "Tickets current", source: "Queensland WHS feed · Checked 2026-09-28", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "Supplier declaration overdue", source: "Supplier portal · Follow-up required", status: "Action Required" }] },
-    { id: "SC-7717", name: "Isaac Valley Electrical", work: "Electrical / Instrumentation", people: 12, abn: "ABN 31 905 882 142", worksafe: "Verified", slavery: "Verified", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active", source: "ABR & ASIC Connect · Checked 2026-09-28", status: "Verified" }, { title: "WorkSafe Live Check", value: "Electrical licences current", source: "Queensland WHS feed · Checked 2026-09-28", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "FY26 declaration verified", source: "Supplier declaration · Checked 2026-08-12", status: "Verified" }] },
+  ruhr: [
+    { id: "SC-7710", name: "Rhein-Ruhr Anlagenservice GmbH", work: "Chemical plant services", people: 18, registryId: "HRB 207641 · DE341820165", safety: "Verified", supplyChain: "Verified", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 207641 · VAT DE341820165", source: "Handelsregister / EU VIES · Checked 2027-01-04 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "Crew safety certificates current", source: "BG / TÜV registry · Checked 2027-01-04 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Due-diligence declaration verified", source: "Supplier declaration · Checked 2027-01-04 CET", status: "Verified" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
+    { id: "SC-7712", name: "Ruhrgebiet Schweißtechnik GmbH", work: "Industrial welding and turnaround", people: 22, registryId: "HRB 184503 · DE319550842", safety: "Expiring Soon", supplyChain: "Verified", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 184503 · VAT DE319550842", source: "Handelsregister / EU VIES · Checked 2027-01-04 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "One safety certificate renewal approaching", source: "BG / TÜV registry · Review due 2027-02-18 CET", status: "Expiring Soon" }, { title: "LkSG / Zoll Audit Sign-off", value: "Due-diligence declaration verified", source: "Supplier declaration · Checked 2027-01-04 CET", status: "Verified" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
+    { id: "SC-7714", name: "Westfalen Grid Engineering GmbH", work: "Grid and HVDC electrical works", people: 16, registryId: "HRB 172638 · DE298411037", safety: "Verified", supplyChain: "Action Required", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 172638 · VAT DE298411037", source: "Handelsregister / EU VIES · Checked 2027-01-04 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "All required safety certificates verified", source: "BG / TÜV registry · Checked 2027-01-04 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Supplier due-diligence declaration overdue", source: "Supplier portal · Follow-up required", status: "Action Required" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
+    { id: "SC-7717", name: "Rhein-Ruhr Civil & Rail GmbH", work: "Heavy civil and rail works", people: 12, registryId: "HRB 193027 · DE329070128", safety: "Verified", supplyChain: "Verified", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 193027 · VAT DE329070128", source: "Handelsregister / EU VIES · Checked 2027-01-04 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "Crew safety certificates current", source: "BG / TÜV registry · Checked 2027-01-04 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Due-diligence declaration verified", source: "Supplier declaration · Checked 2027-01-04 CET", status: "Verified" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
   ],
-  olympic: [
-    { id: "SC-6605", name: "Kokatha Civil Projects", work: "Civil / Earthworks", people: 20, abn: "ABN 96 103 770 212", worksafe: "Verified", slavery: "Verified", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28", status: "Verified" }, { title: "WorkSafe Live Check", value: "Licences current", source: "South Australia WHS feed · Checked 2026-09-28", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "FY26 statement current", source: "Supplier declaration · Checked 2026-08-12", status: "Verified" }] },
-    { id: "SC-6608", name: "Far North Electrical Services", work: "Electrical / Instrumentation", people: 15, abn: "ABN 51 840 327 915", worksafe: "Verified", slavery: "Expiring Soon", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active — GST registered", source: "ABR & ASIC Connect · Checked 2026-09-28", status: "Verified" }, { title: "WorkSafe Live Check", value: "Electrical licences current", source: "South Australia WHS feed · Checked 2026-09-28", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "Annual statement review due", source: "Supplier declaration · Renewal requested", status: "Expiring Soon" }] },
-    { id: "SC-6611", name: "Adnyamathanha Plant Maintenance", work: "Fixed plant maintenance", people: 17, abn: "ABN 69 317 662 409", worksafe: "Verified", slavery: "Verified", insurances: "Verified", details: [{ title: "Federal ABN/ACN Registry Status", value: "Active", source: "ABR & ASIC Connect · Checked 2026-09-28", status: "Verified" }, { title: "WorkSafe Live Check", value: "Plant maintenance licences current", source: "South Australia WHS feed · Checked 2026-09-28", status: "Verified" }, { title: "Modern Slavery Act Compliance Sign-off", value: "FY26 declaration current", source: "Supplier declaration · Checked 2026-08-12", status: "Verified" }] },
+  suedlink: [
+    { id: "SC-6605", name: "SuedLink Grid Construction GmbH", work: "HVDC and converter station works", people: 20, registryId: "HRB 116502 · DE260718492", safety: "Verified", supplyChain: "Verified", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 116502 · VAT DE260718492", source: "Handelsregister / EU VIES · Checked 2027-01-04 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "Crew safety certificates current", source: "BG / TÜV registry · Checked 2027-01-04 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Due-diligence declaration verified", source: "Supplier declaration · Checked 2027-01-04 CET", status: "Verified" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
+    { id: "SC-6608", name: "Mainfranken Energietechnik GmbH", work: "Electrical and grid systems", people: 15, registryId: "HRB 138790 · DE289530614", safety: "Verified", supplyChain: "Expiring Soon", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 138790 · VAT DE289530614", source: "Handelsregister / EU VIES · Checked 2027-01-04 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "All required safety certificates verified", source: "BG / TÜV registry · Checked 2027-01-04 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Annual due-diligence review due soon", source: "Supplier declaration · Renewal requested", status: "Expiring Soon" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
+    { id: "SC-6611", name: "Hessen Industrie- und Anlagenbau GmbH", work: "Industrial plant maintenance", people: 17, registryId: "HRB 104337 · DE242805118", safety: "Verified", supplyChain: "Verified", insurances: "Verified", details: [{ title: "Handelsregister / EU VIES VAT status", value: "Active — HRB 104337 · VAT DE242805118", source: "Handelsregister / EU VIES · Checked 2027-01-04 CET", status: "Verified" }, { title: "BG / TÜV Safety Check", value: "Plant maintenance safety certificates current", source: "BG / TÜV registry · Checked 2027-01-04 CET", status: "Verified" }, { title: "LkSG / Zoll Audit Sign-off", value: "Current due-diligence declaration on file", source: "Supplier declaration · Checked 2027-01-04 CET", status: "Verified" }, { title: "Public Liability Insurance", value: "€10M EUR coverage current", source: "Certificate of insurance · Checked 2027-01-04 CET", status: "Verified" }] },
   ],
 };
 
@@ -296,7 +298,7 @@ function PrincipalOverview({ hub, sectorContext, onHubChange }: { hub: (typeof h
   const metrics = [
     { label: "Outsourced crews", value: hub.crews, note: `${hub.auditEntities} under active audit in vault`, tone: "blue" },
     { label: "On-site personnel", value: hub.personnel, note: "All passed fitness-for-work at gate", tone: "green" },
-    { label: "Local content spend", value: `${hub.contentSpend}%`, note: `Target ${hub.target}% · optimised above target`, tone: "orange" },
+    { label: "Regional Mittelstand spend", value: `${hub.contentSpend}%`, note: `Target ${hub.target}% · optimised above target`, tone: "orange" },
     { label: "HSEC zero harm", value: `${hub.zeroHarmDays} days`, note: `LTI-free · TRIFR ${hub.trifr} (rolling 12-mo)`, tone: "purple" },
   ];
   const toneClasses: Record<string, string> = {
@@ -312,7 +314,7 @@ function PrincipalOverview({ hub, sectorContext, onHubChange }: { hub: (typeof h
           <div>
             <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.15em] text-flyin">Principal procurement hub</p>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{sectorContext.operationName}</h1>
-            <p className="mt-2 text-sm text-white/55">{sectorContext.operationsDescription} · {hub.name}</p>
+            <p className="mt-2 text-sm text-white/55">{sectorContext.operationsDescription} · {hub.description}</p>
           </div>
           <label className="block w-full xl:max-w-sm">
             <span className="mb-1.5 block text-[0.65rem] font-bold uppercase tracking-[0.12em] text-white/45">Megaproject hub</span>
@@ -334,7 +336,7 @@ function PrincipalOverview({ hub, sectorContext, onHubChange }: { hub: (typeof h
       <div className="grid gap-3 sm:grid-cols-3">
         {[
           { label: "Open project packages", value: hub.openPackages, caption: "Across active regional opportunities", pct: Math.min(100, 50 + hub.openPackages * 3), color: "bg-flyin" },
-          { label: "Regional hubs active", value: "3 / 3", caption: "WA · QLD · SA procurement coverage", pct: 100, color: "bg-emerald-400" },
+          { label: "Regional hubs active", value: "3 / 3", caption: "HH · NRW · HE/BY procurement coverage", pct: 100, color: "bg-emerald-400" },
           { label: "Compliance status", value: `${hub.verified}%`, caption: `${hub.auditEntities} suppliers in the active compliance vault`, pct: hub.verified, color: "bg-sky-400" },
         ].map((item) => <article className="rounded-xl border border-white/10 bg-[#0d162d] p-4" key={item.label}><div className="flex items-end justify-between gap-3"><div><p className="text-xs font-semibold text-white/50">{item.label}</p><p className="mt-2 text-xl font-bold text-white">{item.value}</p></div><span className="text-[0.65rem] text-white/35">{item.caption}</span></div><div className="mt-3"><Progress label={item.label} value={item.pct} color={item.color} /></div></article>)}
       </div>
@@ -346,13 +348,13 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
   const [state, setState] = useState("All");
   const [certifiedOnly, setCertifiedOnly] = useState(false);
   const [maxDistance, setMaxDistance] = useState(250);
-  const [selectedRadarTarget, setSelectedRadarTarget] = useState<(typeof pilbaraRadarTargets)[number] | null>(null);
+  const [selectedRadarTarget, setSelectedRadarTarget] = useState<(typeof hamburgRadarTargets)[number] | null>(null);
   const [hoveredSubcontractor, setHoveredSubcontractor] = useState<string | null>(null);
   const radarGridScale = maxDistance > 0 ? Math.min(250 / maxDistance, 3) : 3;
   const suppliers = useMemo(() => suppliersByHub[hub.id].filter((supplier) => {
     const matchesSearch = `${supplier.name} ${supplier.specialty} ${supplier.location}`.toLowerCase().includes(query.toLowerCase());
-    const matchesState = state === "All" || state === (hub.id === "pilbara" ? "WA" : hub.id === "bowen" ? "QLD" : "SA");
-    return matchesSearch && matchesState && supplier.distance <= radius && (!certifiedOnly || supplier.supplyNation);
+    const matchesState = state === "All" || state === hub.state;
+    return matchesSearch && matchesState && supplier.distance <= radius && (!certifiedOnly || supplier.a1SccVerified);
   }), [hub.id, query, radius, state, certifiedOnly]);
   return (
     <Card className="h-full">
@@ -360,13 +362,13 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
       <div className="space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0b1429] p-3">
           <div><p className="text-xs font-bold text-white">{hub.region} · {hub.supplierCount} crews · {hub.readyWorkers} workers ready</p><p className="mt-1 text-[0.65rem] text-white/40">Showing active suppliers inside the selected operating radius</p></div>
-          <div className="flex flex-wrap gap-1.5">{["WA", "QLD", "SA"].map((region) => <button aria-pressed={state === region} className={`rounded-md border px-2.5 py-1 text-[0.65rem] font-bold transition ${state === region ? "border-flyin/40 bg-flyin/10 text-flyin" : "border-white/10 text-white/45 hover:bg-white/5"}`} key={region} onClick={() => setState(state === region ? "All" : region)} type="button">{region}</button>)}</div>
+          <div className="flex flex-wrap gap-1.5">{["HH", "NRW", "BY"].map((region) => <button aria-pressed={state === region} className={`rounded-md border px-2.5 py-1 text-[0.65rem] font-bold transition ${state === region ? "border-flyin/40 bg-flyin/10 text-flyin" : "border-white/10 text-white/45 hover:bg-white/5"}`} key={region} onClick={() => setState(state === region ? "All" : region)} type="button">{region}</button>)}</div>
         </div>
         <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
-            <button aria-pressed={certifiedOnly} className={`rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold transition ${certifiedOnly ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300" : "border-white/10 text-white/50 hover:border-white/20"}`} onClick={() => setCertifiedOnly((value) => !value)} type="button">Supply Nation Certified</button>
-            <Badge tone="blue">ABN/ACN Validated</Badge>
-            <Badge tone="green">$20M Public Liability</Badge>
+            <button aria-pressed={certifiedOnly} className={`rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold transition ${certifiedOnly ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300" : "border-white/10 text-white/50 hover:border-white/20"}`} onClick={() => setCertifiedOnly((value) => !value)} type="button">A1 &amp; SCC** Verified</button>
+            <Badge tone="blue">Handelsregister / EU VIES</Badge>
+            <Badge tone="green">€10M EUR Liability</Badge>
           </div>
           <label className="flex min-w-40 items-center gap-3 text-[0.65rem] text-white/50">Radius <input aria-label="Sourcing radius in kilometres" className="w-24 accent-[#fca311]" max={300} min={25} onChange={(event) => onRadiusChange(Number(event.currentTarget.value))} step={25} type="range" value={radius} /><strong className="whitespace-nowrap text-white">{radius} km</strong></label>
         </div>
@@ -377,7 +379,7 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2"><h3 className="text-xs font-bold text-white sm:text-sm">{supplier.name}</h3><span className="inline-flex items-center gap-1 rounded-full border border-flyin/20 bg-flyin/10 px-2 py-0.5 text-[0.65rem] font-bold text-flyin"><span aria-hidden="true">★</span>{supplier.rating}</span></div>
                   <p className="mt-1.5 text-[0.68rem] text-white/50">{supplier.specialty} · {supplier.location} · {supplier.distance} km · <strong className="text-white/75">{supplier.available} avail.</strong></p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">{supplier.supplyNation && <Badge tone="green">Supply Nation</Badge>}<Badge tone="blue">ABN/ACN</Badge>{supplier.publicLiability && <Badge tone="green">$20M PL</Badge>}</div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">{supplier.a1SccVerified && <Badge tone="green">A1 &amp; SCC** Verified</Badge>}{supplier.handelsregisterValidated && <Badge tone="blue">Handelsregister / EU VIES</Badge>}{supplier.publicLiability && <Badge tone="green">€10M EUR Liability</Badge>}</div>
                 </div>
                 <button className="inline-flex min-h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-flyin px-3 py-2 text-xs font-bold text-[#0b132b] transition hover:bg-orange-300" onClick={() => onShortlist(supplier)} type="button"><Icon name="users" size={14} /> Shortlist crew</button>
               </div>
@@ -385,7 +387,7 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
           ))}
           {suppliers.length === 0 && <p className="rounded-xl border border-white/10 bg-[#0d162d] px-4 py-8 text-center text-xs text-white/45">No suppliers match the selected filters for this hub.</p>}
         </div>
-        {hub.id === "pilbara" && (
+        {hub.id === "hamburg" && (
           <div className="space-y-3">
           <label className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-[#0b1429] px-3.5 py-3">
             <span className="text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-white/45">Radius</span>
@@ -405,10 +407,10 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
             />
             <span className="min-w-16 rounded-md border border-flyin/25 bg-flyin/10 px-2.5 py-1 text-center text-[0.65rem] font-bold tabular-nums text-flyin">{maxDistance} km</span>
           </label>
-          <section aria-labelledby="pilbara-radar-title" className="rounded-xl border border-white/10 bg-[#0b1429] p-4">
+          <section aria-labelledby="hamburg-radar-title" className="rounded-xl border border-white/10 bg-[#0b1429] p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h3 className="text-xs font-bold text-white" id="pilbara-radar-title">Pilbara Hub · Live crew radar</h3>
+                <h3 className="text-xs font-bold text-white" id="hamburg-radar-title">Hamburg Hub · Live crew radar</h3>
                 <p className="mt-1 text-[0.63rem] text-white/40">Active subcontractor groups by distance</p>
               </div>
               <span className="inline-flex items-center gap-1.5 text-[0.6rem] font-semibold uppercase tracking-wide text-emerald-300">
@@ -417,7 +419,7 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
               </span>
             </div>
             <div className="mx-auto mt-4 aspect-square w-full max-w-[17rem]">
-              <div aria-label="Pilbara Hub subcontractor radar" className="relative h-full w-full overflow-hidden rounded-full border border-emerald-400/30 bg-[radial-gradient(circle,rgba(16,185,129,0.12)_0%,rgba(11,20,41,0.85)_68%)]">
+              <div aria-label="Hamburg Hub subcontractor radar" className="relative h-full w-full overflow-hidden rounded-full border border-emerald-400/30 bg-[radial-gradient(circle,rgba(16,185,129,0.12)_0%,rgba(11,20,41,0.85)_68%)]">
                 {[12, 27, 42].map((baseInset, index) => {
                   const scaledInset = 50 - (50 - baseInset) * radarGridScale;
                   return (
@@ -436,8 +438,8 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
                 <div aria-hidden="true" className="absolute left-0 top-1/2 w-full border-t border-dashed border-emerald-300/15" />
                 <div aria-hidden="true" className="absolute inset-0 animate-[spin_8s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,transparent_292deg,rgba(16,185,129,0.02)_330deg,rgba(16,185,129,0.18)_360deg)]" />
                 <div aria-hidden="true" className="absolute left-1/2 top-1/2 z-10 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/70 bg-flyin shadow-[0_0_14px_rgba(252,163,17,0.8)]" />
-                <span className="absolute left-1/2 top-[calc(50%+0.75rem)] z-10 -translate-x-1/2 whitespace-nowrap rounded bg-[#0b1429]/80 px-1.5 py-0.5 text-[0.52rem] font-bold uppercase tracking-wider text-white/55">Pilbara Hub</span>
-                {pilbaraRadarTargets.map((target) => (
+                <span className="absolute left-1/2 top-[calc(50%+0.75rem)] z-10 -translate-x-1/2 whitespace-nowrap rounded bg-[#0b1429]/80 px-1.5 py-0.5 text-[0.52rem] font-bold uppercase tracking-wider text-white/55">Hamburg Hub</span>
+                {hamburgRadarTargets.map((target) => (
                   (() => {
                     const inRange = target.distance <= maxDistance;
                     const isHighlighted = hoveredSubcontractor === target.name || selectedRadarTarget?.name === target.name;
@@ -448,7 +450,7 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
                     const top = 50 + Math.sin(angle) * offset;
                     return (
                       <button
-                        aria-label={`${target.name}, ${target.distance} kilometres from Pilbara Hub`}
+                        aria-label={`${target.name}, ${target.distance} kilometres from Hamburg Hub`}
                         aria-pressed={selectedRadarTarget?.name === target.name}
                         className={`group absolute z-20 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition-[left,top,opacity] duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${inRange ? "opacity-100" : "pointer-events-none opacity-0"}`}
                         disabled={!inRange}
@@ -472,7 +474,7 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
               {selectedRadarTarget && selectedRadarTarget.distance <= maxDistance ? <><span className={`font-semibold ${selectedRadarTarget.text}`}>{selectedRadarTarget.name}</span> · {selectedRadarTarget.distance} km away</> : "Select a radar blip to view crew distance"}
             </p>
             <ul aria-label="Mapped subcontractor groups" className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {pilbaraRadarTargets.map((target) => (
+              {hamburgRadarTargets.map((target) => (
                 <li key={target.name}>
                   <button
                     aria-hidden={target.distance > maxDistance}
@@ -501,13 +503,13 @@ function SourcingTerminal({ hub, query, radius, onRadiusChange, onShortlist }: {
 
 function ComplianceVault({ hub }: { hub: (typeof hubs)[number] }) {
   const [expanded, setExpanded] = useState<string[]>([]);
-  const [sortBy, setSortBy] = useState<"name" | "people" | "worksafe" | "slavery">("name");
+  const [sortBy, setSortBy] = useState<"name" | "people" | "safety" | "supplyChain">("name");
   const [sortAscending, setSortAscending] = useState(true);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatDraft, setChatDraft] = useState("");
   const [sentMessages, setSentMessages] = useState<string[]>([]);
   const entities = vaultByHub[hub.id];
-  const flaggedCount = entities.filter((item) => [item.worksafe, item.slavery, item.insurances].includes("Action Required")).length;
+  const flaggedCount = entities.filter((item) => [item.safety, item.supplyChain, item.insurances].includes("Action Required")).length;
   const sortedEntities = [...entities].sort((a, b) => {
     let comparison = 0;
     if (sortBy === "name") comparison = a.name.localeCompare(b.name);
@@ -538,12 +540,12 @@ function ComplianceVault({ hub }: { hub: (typeof hubs)[number] }) {
   return (
     <>
     <Card>
-      <PanelTitle icon="file" title="Audit-Ready Compliance Vault" detail="Master register of deployed subcontractors with live registry, WHS, and Modern Slavery checks." right={<div className="flex gap-2"><Badge tone="red">{flaggedCount} flagged</Badge><Badge tone="blue">{entities.length} entities</Badge></div>} />
+      <PanelTitle icon="file" title="Audit-Ready Compliance Vault" detail="Master register of deployed subcontractors with BG / TÜV safety, and LkSG / Generalunternehmerhaftung checks." right={<div className="flex gap-2"><Badge tone="red">{flaggedCount} flagged</Badge><Badge tone="blue">{entities.length} entities</Badge></div>} />
       <div className="overflow-x-auto">
         <table className="w-full min-w-[940px] text-left text-xs">
           <caption className="sr-only">Deployed subcontractors. Expand a row to see live compliance checks.</caption>
           <thead className="bg-[#0b1429] text-[0.63rem] font-bold uppercase tracking-wide text-white/45">
-            <tr><th className="px-3 py-3 font-semibold">Expand</th><th className="px-3 py-3">{sortableHeader("Subcontractor", "name")}</th><th className="px-3 py-3">{sortableHeader("Personnel", "people")}</th><th className="px-3 py-3">ABN/ACN</th><th className="px-3 py-3">{sortableHeader("WorkSafe", "worksafe")}</th><th className="px-3 py-3">Public Liability</th><th className="px-3 py-3">{sortableHeader("Modern Slavery", "slavery")}</th></tr>
+            <tr><th className="px-3 py-3 font-semibold">Expand</th><th className="px-3 py-3">{sortableHeader("Subcontractor", "name")}</th><th className="px-3 py-3">{sortableHeader("Personnel", "people")}</th><th className="px-3 py-3">HRB / EU VIES VAT</th><th className="px-3 py-3">{sortableHeader("BG / TÜV", "safety")}</th><th className="px-3 py-3">Public &amp; Operational Liability</th><th className="px-3 py-3">{sortableHeader("LkSG / Zoll Audit", "supplyChain")}</th></tr>
           </thead>
           {sortedEntities.map((entity) => {
             const isExpanded = expanded.includes(entity.id);
@@ -553,14 +555,14 @@ function ComplianceVault({ hub }: { hub: (typeof hubs)[number] }) {
               <td className="px-3 py-3"><button aria-expanded={isExpanded} aria-label={`${isExpanded ? "Collapse" : "Expand"} ${entity.name}`} className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 text-white/55 transition hover:bg-white/10 hover:text-white" onClick={() => toggleExpand(entity.id)} type="button"><span aria-hidden="true" className="text-base leading-none">{isExpanded ? "−" : "+"}</span></button></td>
               <td className="px-3 py-3"><p className="font-bold text-white">{entity.name}</p><p className="mt-1 text-[0.65rem] text-white/40">{entity.work} · {entity.id}</p></td>
               <td className="px-3 py-3 font-semibold text-white/80">{entity.people}</td>
-              <td className="px-3 py-3"><Badge tone="green">Validated</Badge><p className="mt-1.5 whitespace-nowrap font-mono text-[0.62rem] text-white/45">{entity.abn}</p></td>
-              <td className="px-3 py-3"><Badge tone={statusTone(entity.worksafe)}>{entity.worksafe}</Badge></td>
+              <td className="px-3 py-3"><Badge tone="green">Validated</Badge><p className="mt-1.5 whitespace-nowrap font-mono text-[0.62rem] text-white/45">{entity.registryId}</p></td>
+              <td className="px-3 py-3"><Badge tone={statusTone(entity.safety)}>{entity.safety}</Badge></td>
               <td className="px-3 py-3"><Badge tone={statusTone(entity.insurances)}>{entity.insurances}</Badge></td>
-              <td className="px-3 py-3"><Badge tone={statusTone(entity.slavery)}>{entity.slavery}</Badge></td>
+              <td className="px-3 py-3"><Badge tone={statusTone(entity.supplyChain)}>{entity.supplyChain}</Badge></td>
             </tr>
             {isExpanded && <tr className="bg-[#0b1429]"><td className="px-4 py-4" colSpan={7}>
               <div className="grid gap-3 md:grid-cols-3">
-                {entity.details.map((detail) => (
+                {entity.details.slice(0, 3).map((detail) => (
                   <article className="rounded-xl border border-white/10 bg-[#101a33] p-3.5" key={detail.title}>
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="text-[0.68rem] font-bold leading-4 text-white/80">{detail.title}</h3>
@@ -570,20 +572,20 @@ function ComplianceVault({ hub }: { hub: (typeof hubs)[number] }) {
                       </div>
                     </div>
                     <p className="mt-3 text-xs leading-5 text-white">{detail.value}</p>
-                    {detail.title === "Public Liability Insurance" && <p className="mt-2 text-xs leading-5 text-emerald-300">Public Liability: Verified · $20M AUD coverage current</p>}
-                    {detail.title === "WorkSafe Live Check" && <p className="mt-2 text-[0.63rem] leading-4 text-sky-300">{detail.status === "Verified" ? "WorkSafe Live Check: Verified (Last checked: 2 hours ago)" : `WorkSafe Live Check: ${detail.status} (Last checked: 2 hours ago)`}</p>}
+                    {detail.title === "Public Liability Insurance" && <p className="mt-2 text-xs leading-5 text-emerald-300">Public &amp; Operational Liability: Verified · €10M EUR coverage current</p>}
+                    {detail.title === "BG / TÜV Safety Check" && <p className="mt-2 text-[0.63rem] leading-4 text-sky-300">{detail.status === "Verified" ? "BG / TÜV Safety Check: Verified (Last checked: 2 hours ago)" : `BG / TÜV Safety Check: ${detail.status} (Last checked: 2 hours ago)`}</p>}
                     <p className="mt-2 text-[0.6rem] leading-4 text-white/35">{detail.source}</p>
                   </article>
                 ))}
               </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[0.63rem] text-white/40"><span>Supplier insurance and registry evidence linked to {entity.abn}</span><span>Registry snapshot · {hub.shortName}</span></div>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[0.63rem] text-white/40"><span>Supplier insurance and registry evidence linked to {entity.registryId}</span><span>Registry snapshot · {hub.shortName}</span></div>
             </td></tr>}
           </tbody>
             );
           })}
         </table>
       </div>
-      <div className="flex flex-col justify-between gap-2 border-t border-white/10 px-4 py-3 text-[0.63rem] text-white/35 sm:flex-row sm:items-center sm:px-5"><span>Deployed subcontractors · expand a row to see live compliance checks.</span><span>Registry synchronisation · 2026-09-28 04:00 AWST</span></div>
+      <div className="flex flex-col justify-between gap-2 border-t border-white/10 px-4 py-3 text-[0.63rem] text-white/35 sm:flex-row sm:items-center sm:px-5"><span>Deployed subcontractors · expand a row to see live compliance checks.</span><span>Registry synchronisation · 2027-01-04 04:00 CET</span></div>
     </Card>
     {isChatOpen && (
       <div className="fixed inset-0 z-[120] flex items-end justify-end bg-black/60 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(event) => {
@@ -592,14 +594,14 @@ function ComplianceVault({ hub }: { hub: (typeof hubs)[number] }) {
         <section aria-labelledby="supplier-chat-title" aria-modal="true" className="flex max-h-[min(42rem,calc(100dvh-1.5rem))] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a0f1d] text-white shadow-2xl" role="dialog">
           <header className="flex items-start justify-between gap-4 border-b border-white/10 px-4 py-4 sm:px-5">
             <div>
-              <h2 className="text-sm font-bold" id="supplier-chat-title">Direct Message · Hedland Rigging Services</h2>
+              <h2 className="text-sm font-bold" id="supplier-chat-title">Direct Message · Nordic Offshore &amp; Industrial Welding GmbH</h2>
               <p className="mt-1 flex items-center gap-1.5 text-[0.65rem] text-white/50"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Online</p>
             </div>
             <button aria-label="Close direct message" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 text-lg leading-none text-white/55 transition hover:bg-white/10 hover:text-white" onClick={() => setIsChatOpen(false)} type="button">×</button>
           </header>
           <div aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-5">
-            <p className="max-w-[90%] rounded-xl rounded-tl-sm border border-sky-400/15 bg-sky-400/[0.07] p-3 text-xs leading-5 text-sky-100/90">System Notification: Automated reminder generated regarding Modern Slavery Act Compliance Sign-off declaration update requested.</p>
-            <p className="ml-auto max-w-[90%] rounded-xl rounded-tr-sm border border-emerald-400/15 bg-emerald-400/[0.07] p-3 text-xs leading-5 text-emerald-100/90">Subcontractor Representative: Acknowledged, procurement team. Reviewing the federal supplier declaration portal link now. Uploading by tomorrow morning.</p>
+            <p className="max-w-[90%] rounded-xl rounded-tl-sm border border-sky-400/15 bg-sky-400/[0.07] p-3 text-xs leading-5 text-sky-100/90">System Notification: Automated reminder generated regarding the LkSG / Zoll Audit supplier due-diligence declaration update.</p>
+            <p className="ml-auto max-w-[90%] rounded-xl rounded-tr-sm border border-emerald-400/15 bg-emerald-400/[0.07] p-3 text-xs leading-5 text-emerald-100/90">Subcontractor Representative: Acknowledged, procurement team. Reviewing the supplier declaration portal link now. Uploading by tomorrow morning.</p>
             {sentMessages.map((message, index) => <p className="ml-auto max-w-[90%] rounded-xl rounded-tr-sm border border-white/10 bg-white/[0.06] p-3 text-xs leading-5 text-white/85" key={`${index}-${message}`}>{message}</p>)}
           </div>
           <form className="flex items-center gap-2 border-t border-white/10 p-3 sm:p-4" onSubmit={sendChatMessage}>
@@ -614,32 +616,32 @@ function ComplianceVault({ hub }: { hub: (typeof hubs)[number] }) {
 }
 
 function InductionsPanel() {
-  const clientNames = ["BHP", "Rio Tinto", "Chevron"] as const;
+  const clientNames = ["Ørsted", "TenneT", "BASF"] as const;
   const records: {
     name: string;
     role: string;
-    bhp: number;
-    rio: number;
-    chevron: number;
+    oersted: number;
+    tennet: number;
+    basf: number;
     medicalDue: Partial<Record<(typeof clientNames)[number], string>>;
   }[] = [
-    { name: "Marcus Tane", role: "Rigger · HRWL: WL-1092834", bhp: 100, rio: 70, chevron: 40, medicalDue: { BHP: "Dec 2027" } },
-    { name: "John Doe", role: "Electrician · A-Grade · Lic: EC-88341", bhp: 100, rio: 100, chevron: 40, medicalDue: { BHP: "Oct 2027", "Rio Tinto": "Oct 2027" } },
-    { name: "Aroha Ngata", role: "Plant Operator · HR · Lic: EO-55219", bhp: 100, rio: 70, chevron: 15, medicalDue: { BHP: "Feb 2028" } },
-    { name: "Liam Becker", role: "Scaffolder · Advanced · HRWL: WL-103842", bhp: 85, rio: 100, chevron: 40, medicalDue: { "Rio Tinto": "Aug 2027" } },
+    { name: "Lukas Weber", role: "Rigger · SCC**: DE-1092834", oersted: 100, tennet: 70, basf: 40, medicalDue: { "Ørsted": "Dec 2027" } },
+    { name: "Marek Kowalski", role: "HV Electrician · BG-DGUV: EC-88341", oersted: 100, tennet: 100, basf: 40, medicalDue: { "Ørsted": "Oct 2027", TenneT: "Oct 2027" } },
+    { name: "Elena Petrova", role: "Crane Operator · TÜV: EO-55219", oersted: 100, tennet: 70, basf: 15, medicalDue: { "Ørsted": "Feb 2028" } },
+    { name: "Tomasz Nowak", role: "Industrial Scaffolder · SCC**: DE-103842", oersted: 85, tennet: 100, basf: 40, medicalDue: { TenneT: "Aug 2027" } },
   ];
   function progressLabel(value: number) {
-    return value === 100 ? "100% — Ready" : value === 70 ? "Pending — Needs White Card Match" : value === 15 ? "15% — Medical Required" : value === 85 ? "85% — Final Module" : `${value}%`;
+    return value === 100 ? "100% — Ready" : value === 70 ? "Pending — Needs SCC** Match" : value === 15 ? "15% — BG Medical G41 Required" : value === 85 ? "85% — Final Module" : `${value}%`;
   }
   return (
     <Card>
-      <PanelTitle icon="calendar" title="Site-Specific Inductions & Compliance Validation" detail="Cross-checked via live API with WorkSafe and Supply Nation registries." right={<div className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-[0.65rem] text-emerald-300">Average Time-to-Green: <strong>36h</strong></div>} />
+      <PanelTitle icon="calendar" title="Site-Specific Inductions & Compliance Validation" detail="Cross-checked via live API with Handelsregister, EU VIES, and BG / TÜV registries." right={<div className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-[0.65rem] text-emerald-300">Average Time-to-Green: <strong>36h</strong></div>} />
       <div className="overflow-x-auto">
         <table className="w-full min-w-[700px] text-left text-xs">
           <caption className="sr-only">Crew induction progress by site principal</caption>
           <thead className="bg-[#0b1429] text-[0.63rem] font-bold uppercase tracking-wide text-white/45"><tr><th className="px-4 py-3">Worker</th>{clientNames.map((name) => <th className="px-4 py-3" key={name}>{name}</th>)}</tr></thead>
           <tbody className="divide-y divide-white/10">
-            {records.map((worker) => <tr key={worker.name}><td className="px-4 py-4"><p className="font-bold text-white">{worker.name}</p><p className="mt-1 text-[0.63rem] text-white/40">{worker.role}</p><span className="mt-2 inline-flex items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[0.58rem] font-semibold text-emerald-300"><Icon name="check" size={11} />White Card: Verified</span></td>{[worker.bhp, worker.rio, worker.chevron].map((value, index) => {
+            {records.map((worker) => <tr key={worker.name}><td className="px-4 py-4"><p className="font-bold text-white">{worker.name}</p><p className="mt-1 text-[0.63rem] text-white/40">{worker.role}</p><span className="mt-2 inline-flex items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[0.58rem] font-semibold text-emerald-300"><Icon name="check" size={11} />A1 Certificate: Verified</span></td>{[worker.oersted, worker.tennet, worker.basf].map((value, index) => {
               const medicalDue = worker.medicalDue[clientNames[index]];
               return <td className="min-w-40 px-4 py-4" key={clientNames[index]}><div className="mb-2 flex items-start justify-between gap-2"><span className="max-w-36 text-[0.62rem] leading-4"><span className={value === 100 ? "text-emerald-300" : value === 15 ? "text-rose-300" : "text-amber-300"}>{progressLabel(value)}</span>{value === 100 && medicalDue && <span className="mt-0.5 block text-[0.58rem] leading-4 text-white/45">(Medical due: {medicalDue})</span>}</span><span className="text-[0.6rem] text-white/35">{value}</span></div><Progress label={`${worker.name} ${clientNames[index]} induction progress`} value={value} color={value === 100 ? "bg-emerald-400" : value < 50 ? "bg-rose-400" : "bg-amber-400"} /></td>;
             })}</tr>)}
@@ -651,22 +653,22 @@ function InductionsPanel() {
 }
 
 export default function PrincipalDashboard() {
-  const [activeSector, setActiveSector] = useState<IndustryVertical>("mining");
-  const [hubId, setHubId] = useState<HubId>("pilbara");
+  const [activeSector, setActiveSector] = useState<IndustryVertical>("offshore-wind");
+  const [hubId, setHubId] = useState<HubId>("hamburg");
   const [sourcingRadius, setSourcingRadius] = useState(hubs[0].radius);
   const [isProjectRegistrationSuccessOpen, setIsProjectRegistrationSuccessOpen] = useState(false);
   const [submittedProjectRegistration, setSubmittedProjectRegistration] = useState<ProjectRegistrationDetails | null>(null);
   const [projectRegistration, setProjectRegistration] = useState<ProjectRegistrationDetails>({
     projectName: "",
     projectId: "",
-    industry: "mining",
+    industry: "offshore-wind",
     siteAddress: "",
     postcode: "",
-    fairWorkStatus: "",
-    ebaStatus: "",
+    milogAentgStatus: "",
+    tarifvertragStatus: "",
     publicLiability: false,
     professionalIndemnity: "",
-    indigenousProcurementTarget: "",
+    mittelstandProcurementTarget: "",
   });
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
@@ -676,8 +678,8 @@ export default function PrincipalDashboard() {
 
   const hub = hubs.find((item) => item.id === hubId);
   const sectorContext = sectorContexts[activeSector];
-  const pilbaraHub = hubs.find((item) => item.id === "pilbara");
-  const pilbaraSuppliers = vaultByHub.pilbara;
+  const hamburgHub = hubs.find((item) => item.id === "hamburg");
+  const hamburgSuppliers = vaultByHub.hamburg;
 
   function changeSector(industry: IndustryVertical) {
     setActiveSector(industry);
@@ -696,10 +698,10 @@ export default function PrincipalDashboard() {
   }
 
   function exportAudit() {
-    const issuedAt = new Intl.DateTimeFormat("en-AU", {
+    const issuedAt = new Intl.DateTimeFormat("de-DE", {
       dateStyle: "long",
       timeStyle: "medium",
-      timeZone: "Australia/Perth",
+      timeZone: "Europe/Berlin",
     }).format(new Date());
 
     const reportYear = new Date().getFullYear();
@@ -708,7 +710,7 @@ export default function PrincipalDashboard() {
       .join("")
       .toUpperCase();
 
-    setAuditReport({ issuedAt, reportId: `FL-AUD-${reportYear}-${reportSuffix}` });
+    setAuditReport({ issuedAt, reportId: `GG-REG-${reportYear}-${reportSuffix}` });
     window.setTimeout(() => window.print(), 0);
   }
 
@@ -759,7 +761,7 @@ export default function PrincipalDashboard() {
 
       <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div><p className="text-[0.68rem] font-extrabold uppercase tracking-[0.15em] text-flyin">Principal procurement dashboard</p><p className="mt-1 text-sm text-white/50">Find pre-verified field crews in seconds across {hub?.shortName}.</p></div>
+          <div><p className="text-[0.68rem] font-extrabold uppercase tracking-[0.15em] text-flyin">Principal procurement dashboard</p><p className="mt-1 text-sm text-white/50">Find pre-verified field crews in seconds across German &amp; European Hubs.</p></div>
           <div className="flex flex-col items-start gap-2 sm:items-end">
             <button className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-flyin px-4 text-xs font-bold text-[#0b132b] shadow-[0_7px_18px_rgba(252,163,17,0.15)] transition hover:bg-orange-300 print:hidden" onClick={exportAudit} type="button"><Icon name="download" size={15} />1-Click Compliance Audit Export (PDF)</button>
             <p className="max-w-sm text-[0.62rem] leading-4 text-white/35 sm:text-right">Generates a regulator-ready compliance report. Use &apos;Save as PDF&apos; in the print dialog.</p>
@@ -780,8 +782,8 @@ export default function PrincipalDashboard() {
                 <input autoComplete="organization-title" className="registration-input mt-2 border-white/10 bg-white text-zinc-900 placeholder:text-zinc-500" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, projectName: value })); }} placeholder={`e.g. ${sectorContext.operationName} Expansion`} required value={projectRegistration.projectName} />
               </label>
               <label className="block text-xs font-semibold text-white/70">
-                Project ID / AFE Number
-                <input className="registration-input mt-2 border-white/10 bg-white text-zinc-900 placeholder:text-zinc-500" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, projectId: value })); }} placeholder="e.g., AFE-2026-PILBARA" required value={projectRegistration.projectId} />
+                Project ID / Reference
+                <input className="registration-input mt-2 border-white/10 bg-white text-zinc-900 placeholder:text-zinc-500" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, projectId: value })); }} placeholder="e.g., GG-2027-NORTH-SEA" required value={projectRegistration.projectId} />
               </label>
               <label className="block text-xs font-semibold text-white/70">
                 Project Sector / Energy Vertical
@@ -793,18 +795,18 @@ export default function PrincipalDashboard() {
               </label>
               <label className="block text-xs font-semibold text-white/70">
                 Site physical address
-                <input autoComplete="street-address" className="registration-input mt-2 border-white/10 bg-white text-zinc-900 placeholder:text-zinc-500" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, siteAddress: value })); }} placeholder="Street address, locality, state" required value={projectRegistration.siteAddress} />
+                <input autoComplete="street-address" className="registration-input mt-2 border-white/10 bg-white text-zinc-900 placeholder:text-zinc-500" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, siteAddress: value })); }} placeholder="Street address, city, federal state" required value={projectRegistration.siteAddress} />
               </label>
               <label className="block text-xs font-semibold text-white/70 sm:col-span-2 lg:col-span-3">
                 Regional postcode
-                <input autoComplete="postal-code" className="registration-input mt-2 border-white/10 bg-white text-zinc-900 placeholder:text-zinc-500" inputMode="numeric" maxLength={4} minLength={4} onChange={(event) => { const value = event.currentTarget.value.replace(/\D/g, "").slice(0, 4); setProjectRegistration((current) => ({ ...current, postcode: value })); }} pattern="[0-9]{4}" placeholder="4-digit postcode" required value={projectRegistration.postcode} />
+                <input autoComplete="postal-code" className="registration-input mt-2 border-white/10 bg-white text-zinc-900 placeholder:text-zinc-500" inputMode="numeric" maxLength={5} minLength={5} onChange={(event) => { const value = event.currentTarget.value.replace(/\D/g, "").slice(0, 5); setProjectRegistration((current) => ({ ...current, postcode: value })); }} pattern="[0-9]{5}" placeholder="5-digit postcode" required value={projectRegistration.postcode} />
               </label>
             </fieldset>
             <fieldset className="grid gap-4 rounded-xl border border-white/10 bg-white/[0.025] p-4 sm:grid-cols-2">
               <legend className="px-1 text-xs font-bold text-white/75">Compliance baseline</legend>
               <label className="block text-xs font-semibold text-white/70">
-                Fair Work compliance status
-                <select className="registration-input mt-2 border-white/10 bg-white text-zinc-900" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, fairWorkStatus: value })); }} required value={projectRegistration.fairWorkStatus}>
+                MiLoG / AEntG compliance status
+                <select className="registration-input mt-2 border-white/10 bg-white text-zinc-900" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, milogAentgStatus: value })); }} required value={projectRegistration.milogAentgStatus}>
                   <option className="bg-white text-zinc-900" disabled value="">Select status</option>
                   <option className="bg-white text-zinc-900" value="Fully Compliant">Fully Compliant</option>
                   <option className="bg-white text-zinc-900" value="Under Review">Under Review</option>
@@ -812,27 +814,27 @@ export default function PrincipalDashboard() {
                 </select>
               </label>
               <label className="block text-xs font-semibold text-white/70">
-                Enterprise Bargaining Agreement (EBA) status
-                <select className="registration-input mt-2 border-white/10 bg-white text-zinc-900" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, ebaStatus: value })); }} required value={projectRegistration.ebaStatus}>
+                Tarifvertrag / collective agreement status
+                <select className="registration-input mt-2 border-white/10 bg-white text-zinc-900" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, tarifvertragStatus: value })); }} required value={projectRegistration.tarifvertragStatus}>
                   <option className="bg-white text-zinc-900" disabled value="">Select status</option>
-                  <option className="bg-white text-zinc-900" value="Union Approved EBA">Union Approved EBA</option>
-                  <option className="bg-white text-zinc-900" value="Non-Union EBA">Non-Union EBA</option>
+                  <option className="bg-white text-zinc-900" value="Tarifvertrag in place">Tarifvertrag in place</option>
+                  <option className="bg-white text-zinc-900" value="Company Collective Agreement">Company Collective Agreement</option>
                   <option className="bg-white text-zinc-900" value="Under Negotiation">Under Negotiation</option>
-                  <option className="bg-white text-zinc-900" value="Modern Award Base">Modern Award Base</option>
+                  <option className="bg-white text-zinc-900" value="MiLoG Statutory Minimum">MiLoG Statutory Minimum</option>
                 </select>
               </label>
               <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-white/[0.025] p-3.5 text-xs leading-5 text-white/70 sm:col-span-2">
                 <input className="mt-0.5 h-4 w-4 accent-[#fca311]" checked={projectRegistration.publicLiability} onChange={(event) => { const { checked } = event.currentTarget; setProjectRegistration((current) => ({ ...current, publicLiability: checked })); }} required type="checkbox" />
-                <span>I verify a minimum of $20M AUD Public Liability cover.</span>
+                <span>I verify a minimum of €10M EUR Public &amp; Operational Liability (Betriebshaftpflicht) cover.</span>
               </label>
               <label className="block text-xs font-semibold text-white/70">
                 Professional Indemnity Insurance
                 <input className="registration-input mt-2 border-white/10 bg-white text-zinc-900 placeholder:text-zinc-500" onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, professionalIndemnity: value })); }} placeholder="Coverage amount or policy details" required value={projectRegistration.professionalIndemnity} />
               </label>
               <label className="block text-xs font-semibold text-white/70">
-                Indigenous procurement target (%)
+                EU &amp; Regional Mittelstand procurement target (%)
                 <span className="relative mt-2 block">
-                  <input className="registration-input border-white/10 bg-white pr-12 text-zinc-900 placeholder:text-zinc-500" max={100} min={0} onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, indigenousProcurementTarget: value })); }} placeholder="e.g., 7.5%" required type="number" value={projectRegistration.indigenousProcurementTarget} />
+                  <input className="registration-input border-white/10 bg-white pr-12 text-zinc-900 placeholder:text-zinc-500" max={100} min={0} onChange={(event) => { const { value } = event.currentTarget; setProjectRegistration((current) => ({ ...current, mittelstandProcurementTarget: value })); }} placeholder="e.g., 7.5%" required type="number" value={projectRegistration.mittelstandProcurementTarget} />
                   <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-white/50">%</span>
                 </span>
               </label>
@@ -860,7 +862,7 @@ export default function PrincipalDashboard() {
         <InductionsPanel />
       </main>
       <footer className="mt-8 border-t border-white/10 bg-[#0b132b]">
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-4 py-6 text-xs text-white/40 sm:flex-row sm:items-center sm:px-6 lg:px-8"><span className="font-extrabold tracking-tight text-white">GuardGrid <span className="font-normal text-white/35">Principal procurement workspace</span></span><span>Workforce compliance for Germany&apos;s and Europe&apos;s heavy industry.</span><a className="font-semibold hover:text-white" href="#top">Back to top ↑</a></div>
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 px-4 py-6 text-xs text-white/40 sm:flex-row sm:items-center sm:px-6 lg:px-8"><span className="font-extrabold tracking-tight text-white">GuardGrid <span className="font-normal text-white/35">Principal procurement workspace</span></span>        <span>Workforce compliance for German &amp; European heavy industry.</span><a className="font-semibold hover:text-white" href="#top">Back to top ↑</a></div>
       </footer>
     </div>
     {isProjectRegistrationSuccessOpen && (
@@ -884,17 +886,17 @@ export default function PrincipalDashboard() {
         </section>
       </div>
     )}
-    {auditReport && pilbaraHub && (
+    {auditReport && hamburgHub && (
       <article aria-label="Statutory Compliance Audit Report" className="audit-report">
         <header className="audit-report-header">
-          <div className="audit-report-brand">FLYIN <span>COMPLIANCE SYSTEMS</span></div>
-          <p className="audit-report-kicker">PILBARA HUB · WA · DEMONSTRATION RECORD</p>
+          <div className="audit-report-brand">GUARDGRID <span>COMPLIANCE SYSTEMS</span></div>
+          <p className="audit-report-kicker">HAMBURG &amp; NORTH SEA HUB · HH · DEMONSTRATION RECORD</p>
           <h1>STATUTORY COMPLIANCE<br />AUDIT REPORT</h1>
           <p className="audit-report-subtitle">Commercial supply-chain and workforce verification summary</p>
           <dl className="audit-report-metadata">
             <div><dt>Issued to</dt><dd>{sectorContext.operationName} ({sectorContext.label} Operations)</dd></div>
-            <div><dt>Governing law references</dt><dd>Fair Work Act 2009 (Cth); Work Health and Safety Act 2020 (WA)</dd></div>
-            <div><dt>Audit timestamp</dt><dd>{auditReport.issuedAt} (AWST)</dd></div>
+            <div><dt>Governing law references</dt><dd>MiLoG; AEntG; LkSG; ArbSchG</dd></div>
+            <div><dt>Audit timestamp</dt><dd>{auditReport.issuedAt} (CET)</dd></div>
             <div><dt>Report ID</dt><dd className="audit-mono">{auditReport.reportId}</dd></div>
             <div><dt>Record classification</dt><dd>Demonstration dataset · not a statutory or regulator-issued instrument</dd></div>
           </dl>
@@ -903,28 +905,28 @@ export default function PrincipalDashboard() {
 
         <section className="audit-report-section">
           <h2><span>01</span> Executive Summary &amp; Supply Chain Health</h2>
-          <p className="audit-report-lead">Snapshot of the Pilbara Hub procurement dashboard. Metrics below are illustrative dashboard values and should be confirmed against primary records before commercial or regulatory reliance.</p>
+          <p className="audit-report-lead">Snapshot of the Hamburg &amp; North Sea procurement dashboard. Metrics below are illustrative dashboard values and should be confirmed against primary records before commercial or regulatory reliance.</p>
           <div className="audit-metric-grid">
-            <div><span>Local content spend</span><strong>{pilbaraHub.contentSpend}%</strong><small>Target {pilbaraHub.target}% · dashboard figure</small></div>
+            <div><span>Regional Mittelstand spend</span><strong>{hamburgHub.contentSpend}%</strong><small>Target {hamburgHub.target}% · dashboard figure</small></div>
             <div><span>Workforce record coverage</span><strong>100%</strong><small>318 of 318 represented in aggregate dashboard coverage; not a compliance pass rate</small></div>
-            <div><span>Supplier verification posture</span><strong>{pilbaraHub.verified}%</strong><small>{pilbaraHub.auditEntities} supplier records in the Pilbara vault</small></div>
+            <div><span>Supplier verification posture</span><strong>{hamburgHub.verified}%</strong><small>{hamburgHub.auditEntities} supplier records in the Hamburg vault</small></div>
           </div>
           <p>The workforce coverage figure denotes the portion represented in the dashboard summary only. It does not certify that every worker, ticket, or site condition is compliant. The supplier verification posture includes items requiring follow-up in the demonstration vault.</p>
         </section>
 
         <section className="audit-report-section">
           <h2><span>02</span> Subcontractor Verification Matrix</h2>
-          <p className="audit-report-lead">Five Pilbara supplier records included in the dashboard vault. ABN/ACN and insurance statuses below are transcribed from mock records, not independently validated. EBA evidence was not included in the source dataset.</p>
+          <p className="audit-report-lead">Five Hamburg &amp; North Sea supplier records included in the dashboard vault. HRB / EU VIES VAT and insurance statuses below are transcribed from mock records, not independently validated. Tarifvertrag evidence was not included in the source dataset.</p>
           <table className="audit-table">
-            <thead><tr><th>Supplier / record ID</th><th>ABN / ACN record</th><th>EBA agreement</th><th>$20M Public Liability</th><th>WorkSafe record</th></tr></thead>
+            <thead><tr><th>Supplier / record ID</th><th>HRB / EU VIES VAT</th><th>Tarifvertrag agreement</th><th>€10M EUR Liability</th><th>BG / TÜV record</th></tr></thead>
             <tbody>
-              {pilbaraSuppliers.map((supplier) => (
+              {hamburgSuppliers.map((supplier) => (
                 <tr key={supplier.id}>
                   <td><strong>{supplier.name}</strong><small>{supplier.id} · {supplier.work}</small></td>
-                  <td>{supplier.abn}<small>Listed in demo record · live ABR/ASIC validation not performed</small></td>
+                  <td>{supplier.registryId}<small>Listed in demo record · live Handelsregister / EU VIES validation not performed</small></td>
                   <td>Not supplied<small>Requires documentary verification</small></td>
                   <td>{supplier.insurances}<small>{supplier.details.find((detail) => detail.title === "Public Liability Insurance")?.value ?? "Mock vault status; certificate not attached"}</small></td>
-                  <td>{supplier.worksafe}<small>Mock vault status · regulator API check not performed for this report</small></td>
+                  <td>{supplier.safety}<small>Mock vault status · BG / TÜV registry check not performed for this report</small></td>
                 </tr>
               ))}
             </tbody>
@@ -932,14 +934,14 @@ export default function PrincipalDashboard() {
         </section>
 
         <section className="audit-report-section">
-          <h2><span>03</span> WorkSafe Token &amp; API Validation Logs</h2>
-          <p className="audit-report-lead">The following ledger identifiers are generated placeholders for demonstration. No cryptographic signature, live WorkSafe token, or government database response is contained in this export.</p>
+          <h2><span>03</span> Registry &amp; Audit Validation Logs</h2>
+          <p className="audit-report-lead">The following ledger identifiers are generated placeholders for demonstration. No cryptographic signature, live registry token, or government database response is contained in this export.</p>
           <table className="audit-table audit-ledger">
             <thead><tr><th>Log reference</th><th>Scope represented</th><th>Demo token / status</th><th>Source / verification result</th></tr></thead>
             <tbody>
               {events.slice(0, 4).map((event, index) => (
                 <tr key={event.id}>
-                  <td className="audit-mono">{event.id}<small>{event.time} AWST · {event.type}</small></td>
+                  <td className="audit-mono">{event.id}<small>{event.time} CET · {event.type}</small></td>
                   <td>{event.location}<small>{event.title}</small></td>
                   <td className="audit-mono">DEMO-{auditReport.reportId.slice(-6)}-{String(index + 1).padStart(2, "0")}<small>Placeholder only · not cryptographic</small></td>
                   <td>Simulated dashboard event<small>No direct government API query or live ticket cross-check performed</small></td>
@@ -950,18 +952,18 @@ export default function PrincipalDashboard() {
         </section>
 
         <section className="audit-report-section audit-declaration">
-          <h2><span>04</span> Statutory Declaration &amp; Legal Disclaimer</h2>
-          <p className="audit-report-lead">Draft certification wording only — this page is not a statutory declaration and has not been made or witnessed under the Statutory Declarations Act 1959 (Cth).</p>
+          <h2><span>04</span> Compliance Declaration &amp; Legal Disclaimer</h2>
+          <p className="audit-report-lead">Draft compliance wording only — this page is not a statutory declaration or legal attestation and has not been issued or witnessed by a German competent authority.</p>
           <blockquote>I, the undersigned authorised representative, declare that after reviewing the underlying source documents and live verification results (which are not included in this demonstration export), the records adopted for the relevant procurement decision are true and correct to the best of my knowledge and belief.</blockquote>
-          <p>This statement must not be relied on or presented as a declaration under the Statutory Declarations Act 1959 (Cth) unless it is reviewed, completed, and executed in the legally required manner. This demonstration report is not legal advice, does not determine compliance, and does not replace original certificates, regulator checks, or independent professional review.</p>
+          <p>This statement must not be relied on as a legal attestation unless reviewed and completed in the legally required manner. This demonstration report is not legal advice, does not determine compliance, and does not replace original certificates, registry checks, or independent professional review.</p>
           <div className="audit-signature">
             <div><span>Authorised digital signature</span><strong>[ Signature placeholder — not signed ]</strong></div>
-            <div><span>Name / role</span><strong>Procurement Lead · Pilbara Hub</strong></div>
-            <div><span>Date / time</span><strong>{auditReport.issuedAt} (AWST)</strong></div>
+            <div><span>Name / role</span><strong>Procurement Lead · Hamburg &amp; North Sea Hub</strong></div>
+            <div><span>Date / time</span><strong>{auditReport.issuedAt} (CET)</strong></div>
           </div>
         </section>
         <footer className="audit-report-footer">
-          <span>{auditReport.reportId} · Generated {auditReport.issuedAt} (AWST)</span>
+          <span>{auditReport.reportId} · Generated {auditReport.issuedAt} (CET)</span>
           <span>CONFIDENTIAL DEMONSTRATION COPY · Verify against primary evidence</span>
         </footer>
       </article>

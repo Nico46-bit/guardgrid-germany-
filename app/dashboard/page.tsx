@@ -8,169 +8,168 @@ type Worker = {
   name: string;
   role: string;
   id: string;
-  licence: string;
-  licenceStatus: Status;
+  safetyCert: string;
+  safetyCertStatus: Status;
   expiry: string;
-  whiteCard: string;
-  whiteStatus: Status;
+  a1SccCert: string;
+  a1SccStatus: Status;
   auditStatus: Status;
   auditNote: string;
   auditAt: string;
-  apiStatus: "Live API Verified" | "Re-check pending";
+  registryStatus: "Registry Verified" | "Re-check pending";
 };
 type Filter = "All" | Status;
 type Stage = "Onboarding" | "Compliant" | "Deployed" | "Completed";
 type IndustryVertical =
-  | "mining"
-  | "oil"
-  | "natural-gas"
-  | "lng"
-  | "clean-energy"
-  | "civil-infrastructure";
+  | "offshore-wind"
+  | "grid-hvdc"
+  | "port-marine"
+  | "chemical"
+  | "civil-rail";
 
 const workers: Worker[] = [
   {
-    name: "Jarrah Collins",
+    name: "Lukas Weber",
     role: "Mobile Crane Operator",
     id: "W-1044",
-    licence: "HRW-WA-224519 · C6",
-    licenceStatus: "Action Required",
-    expiry: "2026-09-30",
-    whiteCard: "WC-WA-7912047",
-    whiteStatus: "Verified",
+    safetyCert: "BG-DGUV-44102 · C6",
+    safetyCertStatus: "Action Required",
+    expiry: "2027-01-15",
+    a1SccCert: "A1-EU-77412",
+    a1SccStatus: "Verified",
     auditStatus: "Action Required",
-    auditNote: "Licence renewal evidence missing",
-    auditAt: "2026-09-26 18:22",
-    apiStatus: "Re-check pending",
+    auditNote: "Safety certificate renewal evidence missing",
+    auditAt: "2027-01-03 18:22",
+    registryStatus: "Re-check pending",
   },
   {
-    name: "Tahnee Morrison",
+    name: "Marek Kowalski",
     role: "Boilermaker / Welder",
     id: "W-1042",
-    licence: "HRW-WA-219302 · WP",
-    licenceStatus: "Expiring Soon",
-    expiry: "2026-10-19",
-    whiteCard: "WC-WA-7801556",
-    whiteStatus: "Verified",
+    safetyCert: "TÜV-98210 · Welder",
+    safetyCertStatus: "Expiring Soon",
+    expiry: "2027-02-10",
+    a1SccCert: "SCC-DE-55910",
+    a1SccStatus: "Verified",
     auditStatus: "Verified",
-    auditNote: "Hot work permit logged",
-    auditAt: "2026-09-28 07:40",
-    apiStatus: "Re-check pending",
+    auditNote: "Hot-work safety certificate logged",
+    auditAt: "2027-01-04 07:40",
+    registryStatus: "Re-check pending",
   },
   {
-    name: "Brodie Kemp",
+    name: "Stefan Richter",
     role: "Scaffolder (Intermediate)",
     id: "W-1046",
-    licence: "HRW-WA-230081 · SI",
-    licenceStatus: "Expiring Soon",
-    expiry: "2026-11-08",
-    whiteCard: "WC-WA-8002134",
-    whiteStatus: "Expiring Soon",
+    safetyCert: "BG-DGUV-58314 · Scaffolding",
+    safetyCertStatus: "Expiring Soon",
+    expiry: "2027-03-08",
+    a1SccCert: "A1-EU-77413",
+    a1SccStatus: "Expiring Soon",
     auditStatus: "Verified",
-    auditNote: "Scaffold tag inspection — Bay 4",
-    auditAt: "2026-09-27 16:31",
-    apiStatus: "Re-check pending",
+    auditNote: "Scaffold inspection logged — Section 4",
+    auditAt: "2027-01-04 16:31",
+    registryStatus: "Re-check pending",
   },
   {
-    name: "Dean Whitfield",
+    name: "Elena Petrova",
     role: "Crew Supervisor",
     id: "W-1041",
-    licence: "HRW-WA-208841 · RB, CN",
-    licenceStatus: "Verified",
-    expiry: "2028-04-12",
-    whiteCard: "WC-WA-7734102",
-    whiteStatus: "Verified",
+    safetyCert: "TÜV-92734 · Supervisor",
+    safetyCertStatus: "Verified",
+    expiry: "2027-12-12",
+    a1SccCert: "A1-EU-77414",
+    a1SccStatus: "Verified",
     auditStatus: "Verified",
-    auditNote: "Site induction signed — Area C",
-    auditAt: "2026-09-28 06:12",
-    apiStatus: "Live API Verified",
+    auditNote: "Site induction signed — North Sea Hub",
+    auditAt: "2027-01-04 06:12",
+    registryStatus: "Registry Verified",
   },
   {
-    name: "Luca Ferraro",
+    name: "Tomasz Nowak",
     role: "Rigger (Advanced)",
     id: "W-1043",
-    licence: "HRW-WA-190277 · RA",
-    licenceStatus: "Verified",
+    safetyCert: "TÜV-98421 · Rigger",
+    safetyCertStatus: "Verified",
     expiry: "2027-11-02",
-    whiteCard: "WC-WA-6620981",
-    whiteStatus: "Verified",
+    a1SccCert: "A1-EU-77415",
+    a1SccStatus: "Verified",
     auditStatus: "Verified",
     auditNote: "Lift plan countersigned",
-    auditAt: "2026-09-27 15:05",
-    apiStatus: "Live API Verified",
+    auditAt: "2027-01-04 15:05",
+    registryStatus: "Registry Verified",
   },
   {
-    name: "Priya Nair",
-    role: "Electrician (A-Grade)",
+    name: "Jonas Becker",
+    role: "Electrician (Grid Systems)",
     id: "W-1045",
-    licence: "EW-WA-118304 · EW",
-    licenceStatus: "Verified",
-    expiry: "2029-01-15",
-    whiteCard: "WC-WA-7455310",
-    whiteStatus: "Verified",
+    safetyCert: "BG-DGUV-66311 · Electrical",
+    safetyCertStatus: "Verified",
+    expiry: "2027-10-15",
+    a1SccCert: "A1-EU-77416",
+    a1SccStatus: "Verified",
     auditStatus: "Verified",
-    auditNote: "Isolation LOTO record uploaded",
-    auditAt: "2026-09-28 05:58",
-    apiStatus: "Live API Verified",
+    auditNote: "Isolation and lockout record uploaded",
+    auditAt: "2027-01-04 05:58",
+    registryStatus: "Registry Verified",
   },
   {
-    name: "Mele Tupou",
-    role: "Dogman",
+    name: "Katrin Lindner",
+    role: "Mechanical Fitter",
     id: "W-1047",
-    licence: "HRW-WA-201765 · DG",
-    licenceStatus: "Verified",
+    safetyCert: "TÜV-44218 · Mechanical",
+    safetyCertStatus: "Verified",
     expiry: "2027-06-21",
-    whiteCard: "WC-WA-7120938",
-    whiteStatus: "Action Required",
+    a1SccCert: "SCC-DE-55911",
+    a1SccStatus: "Action Required",
     auditStatus: "Action Required",
-    auditNote: "White Card re-verification requested",
-    auditAt: "2026-09-25 09:14",
-    apiStatus: "Re-check pending",
+    auditNote: "SCC re-verification requested",
+    auditAt: "2027-01-03 09:14",
+    registryStatus: "Re-check pending",
   },
   {
-    name: "Sam Oyelaran",
-    role: "Fitter / Mechanical",
+    name: "Piotr Zielinski",
+    role: "Grid Technician",
     id: "W-1048",
-    licence: "HRW-WA-215640 · FL",
-    licenceStatus: "Verified",
-    expiry: "2028-02-03",
-    whiteCard: "WC-WA-7598821",
-    whiteStatus: "Verified",
+    safetyCert: "BG-DGUV-89127 · Grid",
+    safetyCertStatus: "Verified",
+    expiry: "2027-12-03",
+    a1SccCert: "A1-EU-77418",
+    a1SccStatus: "Verified",
     auditStatus: "Verified",
-    auditNote: "Fatigue declaration submitted",
-    auditAt: "2026-09-28 05:30",
-    apiStatus: "Live API Verified",
+    auditNote: "Fitness-for-duty declaration submitted",
+    auditAt: "2027-01-04 05:30",
+    registryStatus: "Registry Verified",
   },
 ];
 
 const ticketAlerts = [
   {
-    name: "Jarrah Collins",
-    ticket: "Mobile Crane Ticket (Class C6)",
+    name: "Lukas Weber",
+    ticket: "BG-DGUV-44102 · Mobile crane safety cert",
     window: "30-day window",
     days: 18,
     notification: "SMS + Push escalated to crew supervisor",
     color: "red",
   },
   {
-    name: "Tahnee Morrison",
-    ticket: "Boilermaker / Welding Licence (WP)",
+    name: "Marek Kowalski",
+    ticket: "TÜV-98210 · Welder safety cert",
     window: "60-day window",
     days: 42,
     notification: "SMS Reminder Dispatched",
     color: "amber",
   },
   {
-    name: "Brodie Kemp",
-    ticket: "Scaffolding Licence (Class SI)",
+    name: "Stefan Richter",
+    ticket: "BG-DGUV-58314 · Scaffolding safety cert",
     window: "90-day window",
     days: 77,
     notification: "Push notification scheduled",
     color: "blue",
   },
   {
-    name: "Mele Tupou",
-    ticket: "Dogging Licence (Class DG)",
+    name: "Katrin Lindner",
+    ticket: "SCC-DE-55911 · SCC safety cert",
     window: "90-day window",
     days: 88,
     notification: "Push notification scheduled",
@@ -178,67 +177,57 @@ const ticketAlerts = [
   },
 ];
 
-const payRates = [
-  { level: "Mineworker Level 4", minimum: "$29.71/h", paid: "$46.50/h", uplift: "+57%" },
-  { level: "Mineworker Level 5", minimum: "$31.02/h", paid: "$51.00/h", uplift: "+64%" },
-  { level: "Mineworker Level 6", minimum: "$32.45/h", paid: "$55.25/h", uplift: "+70%" },
-  { level: "Supervisor Level 1", minimum: "$34.18/h", paid: "$62.00/h", uplift: "+81%" },
-];
-
 const sectorPayRates: Record<
   IndustryVertical,
   { level: string; minimum: string; paid: string; uplift: string }[]
 > = {
-  mining: payRates,
-  oil: [
-    { level: "Tradesperson", minimum: "$35.10/h", paid: "$48.80/h", uplift: "+39%" },
-    { level: "Advanced Tradesperson", minimum: "$38.42/h", paid: "$53.50/h", uplift: "+39%" },
-    { level: "Supervisor", minimum: "$41.15/h", paid: "$58.75/h", uplift: "+43%" },
+  "offshore-wind": [
+    { level: "Tarifvertrag minimum", minimum: "€22.50/h", paid: "€34.00/h", uplift: "+51%" },
+    { level: "Experienced technician", minimum: "€25.00/h", paid: "€37.50/h", uplift: "+50%" },
+    { level: "Offshore supervisor", minimum: "€28.00/h", paid: "€42.00/h", uplift: "+50%" },
   ],
-  "natural-gas": [
-    { level: "Tradesperson", minimum: "$35.10/h", paid: "$48.80/h", uplift: "+39%" },
-    { level: "Advanced Tradesperson", minimum: "$38.42/h", paid: "$53.50/h", uplift: "+39%" },
-    { level: "Supervisor", minimum: "$41.15/h", paid: "$58.75/h", uplift: "+43%" },
+  "grid-hvdc": [
+    { level: "Grid technician", minimum: "€24.00/h", paid: "€36.50/h", uplift: "+52%" },
+    { level: "HVDC cable specialist", minimum: "€27.00/h", paid: "€39.50/h", uplift: "+46%" },
+    { level: "Grid supervisor", minimum: "€29.00/h", paid: "€43.00/h", uplift: "+48%" },
   ],
-  lng: [
-    { level: "Tradesperson", minimum: "$35.10/h", paid: "$48.80/h", uplift: "+39%" },
-    { level: "Advanced Tradesperson", minimum: "$38.42/h", paid: "$53.50/h", uplift: "+39%" },
-    { level: "Supervisor", minimum: "$41.15/h", paid: "$58.75/h", uplift: "+43%" },
+  "port-marine": [
+    { level: "Port technician", minimum: "€21.50/h", paid: "€31.00/h", uplift: "+44%" },
+    { level: "Crane rail specialist", minimum: "€24.00/h", paid: "€34.50/h", uplift: "+44%" },
+    { level: "Port supervisor", minimum: "€27.00/h", paid: "€38.00/h", uplift: "+41%" },
   ],
-  "clean-energy": [
-    { level: "Electrical Worker — Grade 2", minimum: "$31.92/h", paid: "$42.50/h", uplift: "+33%" },
-    { level: "Electrical Worker — Grade 3", minimum: "$33.71/h", paid: "$45.75/h", uplift: "+36%" },
-    { level: "Electrical Worker — Grade 4", minimum: "$35.65/h", paid: "$49.25/h", uplift: "+38%" },
-    { level: "Renewables Electrical Leading Hand", minimum: "$39.20/h", paid: "$55.50/h", uplift: "+42%" },
+  chemical: [
+    { level: "Chemical plant technician", minimum: "€25.00/h", paid: "€38.00/h", uplift: "+52%" },
+    { level: "Turnaround specialist", minimum: "€27.50/h", paid: "€41.00/h", uplift: "+49%" },
+    { level: "Chemical site supervisor", minimum: "€30.00/h", paid: "€44.50/h", uplift: "+48%" },
   ],
-  "civil-infrastructure": [
-    { level: "Construction Worker CW3", minimum: "$28.50/h", paid: "$39.75/h", uplift: "+39%" },
-    { level: "Construction Worker CW4", minimum: "$29.95/h", paid: "$42.50/h", uplift: "+42%" },
-    { level: "Construction Worker CW5", minimum: "$31.40/h", paid: "$45.25/h", uplift: "+44%" },
-    { level: "Site Supervisor", minimum: "$36.80/h", paid: "$56.00/h", uplift: "+52%" },
+  "civil-rail": [
+    { level: "Civil and rail worker", minimum: "€21.00/h", paid: "€29.50/h", uplift: "+40%" },
+    { level: "Rail systems technician", minimum: "€24.00/h", paid: "€34.00/h", uplift: "+42%" },
+    { level: "Civil site supervisor", minimum: "€27.00/h", paid: "€38.50/h", uplift: "+43%" },
   ],
 };
 
 const allowances = [
   {
-    title: "District Allowance (Remote Hubs)",
-    detail: "Pilbara remote locality loading · Port Hedland / Newman",
-    amount: "$388.80",
-    calculation: "$48.60/wk × 8",
+    title: "Offshore / Out-of-town Auslöse allowance",
+    detail: "Offshore and out-of-town deployment allowance · North Sea hub",
+    amount: "€480.00",
+    calculation: "€60.00/day × 8",
     status: "Applied",
   },
   {
-    title: "Tool & Uniform Provisioning",
-    detail: "Tradesperson tool allowance + PPE / uniform laundering",
-    amount: "$134.40",
-    calculation: "$22.40/wk × 6",
+    title: "PPE / Tool allowance",
+    detail: "Trade tools, safety equipment and protective clothing",
+    amount: "€134.40",
+    calculation: "€22.40/wk × 6",
     status: "Applied",
   },
   {
-    title: "Travel/FIFO Accommodation Adjustments",
-    detail: "Travel time to point of hire · camp accommodation offset",
-    amount: "$1,488.00",
-    calculation: "$186.00/wk × 8",
+    title: "EU Posted Worker accommodation allowance",
+    detail: "Accommodation support for cross-border posted workers",
+    amount: "€1,488.00",
+    calculation: "€186.00/wk × 8",
     status: "Pending sign-off",
   },
 ];
@@ -246,97 +235,82 @@ const allowances = [
 const operations = [
   {
     id: "MOB-2291",
-    sector: "Mining",
-    title: "Primary crusher liner change-out",
-    principal: "Tier-1 Iron Ore Operator · Newman East Hub",
+    sector: "Offshore Wind",
+    title: "Offshore Substation HVDC Cable Termination",
+    principal: "North Sea Wind Cluster · Hamburg Hub",
     stage: "Onboarding" as Stage,
-    start: "2026-10-06",
+    start: "2027-02-10",
     duration: "10 days",
     crew: 6,
   },
   {
     id: "MOB-2284",
-    sector: "Mining",
-    title: "Stacker-reclaimer structural repairs",
-    principal: "Port Operations JV · Port Hedland Stockyard",
+    sector: "Port & Marine",
+    title: "Port Container Terminal Crane Rail Retrofit",
+    principal: "Hamburg Port Logistics JV · Waltershof",
     stage: "Compliant" as Stage,
-    start: "2026-10-01",
+    start: "2027-03-01",
     duration: "21 days",
     crew: 8,
   },
   {
     id: "MOB-2270",
-    sector: "Mining",
-    title: "Conveyor CV-14 belt splice & idlers",
-    principal: "Tier-1 Iron Ore Operator · Yandi Hub",
+    sector: "Chemical",
+    title: "Chemical Plant Steam Cracker Turnaround",
+    principal: "Ludwigshafen Industrial Park · Rhine-Neckar",
     stage: "Deployed" as Stage,
-    start: "2026-09-15",
+    start: "2027-04-12",
     duration: "18 days",
     crew: 5,
   },
   {
     id: "MOB-2255",
-    sector: "Mining",
-    title: "Mt Whaleback shutdown — mechanical",
-    principal: "Tier-1 Iron Ore Operator · Mt Whaleback",
-    stage: "Completed" as Stage,
-    start: "2026-07-04",
+    sector: "Grid & HVDC",
+    title: "SuedLink 525kV Underground Converter Station",
+    principal: "Transmission Grid Operator · Lower Saxony",
+    stage: "Onboarding" as Stage,
+    start: "2027-05-03",
     duration: "16 days",
     crew: 8,
   },
-  {
-    id: "MOB-2310",
-    sector: "LNG",
-    title: "LNG Train 2 Valve & Piping Shutdown",
-    principal: "Tier-1 Hydrocarbons Joint Venture · North West Shelf Hub",
-    stage: "Onboarding" as Stage,
-    start: "2026-10-12",
-    duration: "14 days",
-    crew: 6,
-  },
 ];
 
-const awardFrameworks: Record<
+const tarifvertragFrameworks: Record<
   IndustryVertical,
   { title: string; detail: string; reference: string }
 > = {
-  mining: {
-    title: "Mining Industry Award 2020",
-    detail: "Mineworker Level 4–6 / Supervisor Level 1",
-    reference: "[MA000011] · Fair Work Commission determination PR774601",
+  "offshore-wind": {
+    title: "Offshore Wind Tarifvertrag Framework",
+    detail: "IG Metall scales for offshore construction, installation and maintenance",
+    reference: "MiLoG minimum · AEntG posted-worker checks · IG Metall Tarifvertrag",
   },
-  oil: {
-    title: "Oil project industrial framework",
-    detail: "Applicable modern award or registered enterprise agreement",
-    reference: "Confirm coverage by role, duties, work location and agreement terms.",
+  "grid-hvdc": {
+    title: "Grid & HVDC Tarifvertrag Framework",
+    detail: "Grid construction, cable termination and converter station roles",
+    reference: "MiLoG · AEntG · applicable IG Metall Tarifvertrag",
   },
-  "natural-gas": {
-    title: "Natural gas project industrial framework",
-    detail: "Applicable modern award or registered enterprise agreement",
-    reference: "Confirm coverage by role, duties, work location and agreement terms.",
+  "port-marine": {
+    title: "Port & Marine Tarifvertrag Framework",
+    detail: "Port logistics, marine operations and terminal maintenance",
+    reference: "MiLoG · AEntG · applicable port and metal Tarifvertrag",
   },
-  lng: {
-    title: "LNG project industrial framework",
-    detail: "Applicable modern award or registered enterprise agreement",
-    reference: "Confirm coverage by role, duties, work location and agreement terms.",
+  chemical: {
+    title: "Chemical Industry Tarifvertrag Framework",
+    detail: "Chemical plant construction, maintenance and turnaround roles",
+    reference: "MiLoG · AEntG · IG Metall / chemical industry Tarifvertrag",
   },
-  "clean-energy": {
-    title: "Electrical, Electronic and Communications Contracting Award 2020",
-    detail: "Electrical Worker Grades 2–4 / Renewable Energy Leading Hand",
-    reference: "[MA000025] · Fair Work Commission modern award",
-  },
-  "civil-infrastructure": {
-    title: "Building and Construction General On-site Award 2020",
-    detail: "Construction Worker CW3–CW5 / Site Supervisor",
-    reference: "[MA000020] · Fair Work Commission modern award",
+  "civil-rail": {
+    title: "Civil & Rail Tarifvertrag Framework",
+    detail: "Civil infrastructure, rail systems and site supervision roles",
+    reference: "MiLoG · AEntG · Bau Tarifvertrag",
   },
 };
 
 const inductions = [
-  { name: "Dean Whitfield", role: "Crew Supervisor · RB, CN", bhp: 100, rio: 70, chevron: 40 },
-  { name: "Luca Ferraro", role: "Rigger · Advanced", bhp: 100, rio: 100, chevron: 40 },
-  { name: "Priya Nair", role: "Electrician · A-Grade", bhp: 100, rio: 70, chevron: 15 },
-  { name: "Brodie Kemp", role: "Scaffolder · Intermediate", bhp: 85, rio: 100, chevron: 40 },
+  { name: "Elena Petrova", role: "Crew Supervisor", oersted: 100, tennet: 70, basf: 40 },
+  { name: "Tomasz Nowak", role: "Rigger · Advanced", oersted: 100, tennet: 100, basf: 40 },
+  { name: "Jonas Becker", role: "Electrician · Grid Systems", oersted: 100, tennet: 70, basf: 15 },
+  { name: "Stefan Richter", role: "Scaffolder · Intermediate", oersted: 85, tennet: 100, basf: 40 },
 ];
 
 function Icon({
@@ -470,12 +444,12 @@ function ComplianceHub() {
   const filteredWorkers = workers.filter((worker) => {
     if (filter === "All") return true;
     if (filter === "Action Required") {
-      return worker.licenceStatus === filter || worker.whiteStatus === filter;
+      return worker.safetyCertStatus === filter || worker.a1SccStatus === filter;
     }
     if (filter === "Expiring Soon") {
-      return worker.licenceStatus === filter || worker.whiteStatus === filter;
+      return worker.safetyCertStatus === filter || worker.a1SccStatus === filter;
     }
-    return worker.licenceStatus === "Verified" && worker.whiteStatus === "Verified";
+    return worker.safetyCertStatus === "Verified" && worker.a1SccStatus === "Verified";
   });
 
   return (
@@ -483,7 +457,7 @@ function ComplianceHub() {
       <SectionHeading
         icon="shield"
         title="Compliance & Verification Hub"
-        detail="WorkSafe High Risk Work licences, White Cards, and digital audit trail per worker."
+        detail="BG / TÜV safety certificates, A1 / SCC** certificates, and a digital audit trail per worker."
       />
       <div className="border-b border-white/10 px-5 py-3 sm:px-6">
         <div aria-label="Filter by status" className="inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-white/10 bg-[#0b1429] p-1" role="group">
@@ -505,7 +479,7 @@ function ComplianceHub() {
           <caption className="sr-only">Worker certification status, sortable by column</caption>
           <thead className="bg-[#0b1429] text-[0.68rem] uppercase tracking-wide text-white/45">
             <tr>
-              {["Worker", "WorkSafe licence", "Expires", "White Card", "Digital audit trail", "WorkSafe API"].map((heading) => (
+              {["Worker", "BG / TÜV Safety Cert", "Expires", "A1 / SCC** Cert", "Digital audit trail", "Registry & Audit"].map((heading) => (
                 <th className="px-4 py-3 font-bold" key={heading} scope="col">{heading}</th>
               ))}
             </tr>
@@ -518,13 +492,13 @@ function ComplianceHub() {
                   <p className="mt-1 whitespace-nowrap text-white/45">{worker.role} · {worker.id}</p>
                 </td>
                 <td className="px-4 py-4">
-                  <Badge tone={statusTone(worker.licenceStatus)}>{worker.licenceStatus}</Badge>
-                  <p className="mt-2 whitespace-nowrap font-mono text-[0.68rem] text-white/45">{worker.licence}</p>
+                  <Badge tone={statusTone(worker.safetyCertStatus)}>{worker.safetyCertStatus}</Badge>
+                  <p className="mt-2 whitespace-nowrap font-mono text-[0.68rem] text-white/45">{worker.safetyCert}</p>
                 </td>
-                <td className={`px-4 py-4 font-mono text-[0.7rem] ${worker.licenceStatus === "Action Required" ? "font-bold text-rose-300" : "text-white/70"}`}>{worker.expiry}</td>
+                <td className={`px-4 py-4 font-mono text-[0.7rem] ${worker.safetyCertStatus === "Action Required" ? "font-bold text-rose-300" : "text-white/70"}`}>{worker.expiry}</td>
                 <td className="px-4 py-4">
-                  <Badge tone={statusTone(worker.whiteStatus)}>{worker.whiteStatus}</Badge>
-                  <p className="mt-2 whitespace-nowrap font-mono text-[0.68rem] text-white/45">{worker.whiteCard}</p>
+                  <Badge tone={statusTone(worker.a1SccStatus)}>{worker.a1SccStatus}</Badge>
+                  <p className="mt-2 whitespace-nowrap font-mono text-[0.68rem] text-white/45">{worker.a1SccCert}</p>
                 </td>
                 <td className="max-w-56 px-4 py-4">
                   <Badge tone={statusTone(worker.auditStatus)}>{worker.auditStatus}</Badge>
@@ -532,7 +506,7 @@ function ComplianceHub() {
                   <p className="mt-1 font-mono text-[0.65rem] text-white/35">{worker.auditAt}</p>
                 </td>
                 <td className="px-4 py-4">
-                  <Badge tone={worker.apiStatus === "Live API Verified" ? "green" : "amber"}>{worker.apiStatus}</Badge>
+                  <Badge tone={worker.registryStatus === "Registry Verified" ? "green" : "amber"}>{worker.registryStatus}</Badge>
                 </td>
               </tr>
             ))}
@@ -544,7 +518,7 @@ function ComplianceHub() {
       </div>
       <div className="flex items-center justify-between border-t border-white/10 px-5 py-3 text-[0.68rem] text-white/35 sm:px-6">
         <span>Showing {filteredWorkers.length} of {workers.length} crew records</span>
-        <span>Last synced 04:00 AWST</span>
+        <span>Last synced 04:00 CET</span>
       </div>
     </section>
   );
@@ -556,7 +530,7 @@ function PredictiveExpiry() {
       <SectionHeading
         icon="clock"
         title="Predictive Ticket Expiry"
-        detail="30-60-90 Day Predictive Alerts via SMS/Push, cross-checked against live WorkSafe records."
+        detail="30-60-90 day predictive alerts via SMS / push, cross-checked against BG, TÜV and SCC certificate records."
         action={<Badge tone="blue">Automated alerts active</Badge>}
       />
       <div className="p-5 sm:p-6">
@@ -590,16 +564,16 @@ function PredictiveExpiry() {
   );
 }
 
-function AwardTracking() {
+function TarifvertragTracking() {
   const [selectedTab, setSelectedTab] = useState<"Base pay rates" | "Overtime logs" | "Roster verification">("Base pay rates");
-  const [selectedIndustry, setSelectedIndustry] = useState<IndustryVertical>("mining");
-  const framework = awardFrameworks[selectedIndustry];
+  const [selectedIndustry, setSelectedIndustry] = useState<IndustryVertical>("offshore-wind");
+  const framework = tarifvertragFrameworks[selectedIndustry];
   return (
-    <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#101a33] shadow-[0_12px_34px_rgba(0,0,0,0.22)]" aria-labelledby="fair-work-award-tracking">
+    <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#101a33] shadow-[0_12px_34px_rgba(0,0,0,0.22)]" aria-labelledby="wage-tarifvertrag-compliance-engine">
       <SectionHeading
         icon="file"
-        title="Industrial Relations & Wage Fidelity Engine"
-        detail="Automated Industrial Relations Framework: Real-time cross-referencing of active modern award scales and mandatory allowances via official FWO datasets. Shift penalty analytics and overtime verifications are securely cross-checked against validated subcontractor roster logs."
+        title="Wage & Tarifvertrag Compliance Engine"
+        detail="Automated cross-referencing against MiLoG, AEntG, and IG Metall / Bau Tarifvertrag scales, including mandatory allowances. Shift premiums and overtime are checked against validated subcontractor roster logs."
       />
       <div className="space-y-5 p-5 sm:p-6">
         <div className="rounded-xl border border-white/10 bg-[#0b1429] p-4">
@@ -612,46 +586,41 @@ function AwardTracking() {
                   onChange={(event) => {
                     const value = event.currentTarget.value;
                     if (
-                      value === "mining" ||
-                      value === "oil" ||
-                      value === "natural-gas" ||
-                      value === "lng" ||
-                      value === "clean-energy" ||
-                      value === "civil-infrastructure"
+                      value === "offshore-wind" ||
+                      value === "grid-hvdc" ||
+                      value === "port-marine" ||
+                      value === "chemical" ||
+                      value === "civil-rail"
                     ) {
                       setSelectedIndustry(value);
                     }
                   }}
                   value={selectedIndustry}
                 >
-                  <option value="mining">Mining</option>
-                  <option value="oil">Oil</option>
-                  <option value="natural-gas">Natural Gas</option>
-                  <option value="lng">LNG</option>
-                  <option value="clean-energy">Clean Energy &amp; Renewables</option>
-                  <option value="civil-infrastructure">Civil &amp; Infrastructure</option>
+                  <option value="offshore-wind">Offshore Wind</option>
+                  <option value="grid-hvdc">Grid &amp; HVDC</option>
+                  <option value="port-marine">Port &amp; Marine</option>
+                  <option value="chemical">Chemical</option>
+                  <option value="civil-rail">Civil &amp; Rail</option>
                 </select>
               </label>
               <p className="mt-3 text-sm font-bold text-white">
                 {framework.title}
-                {selectedIndustry === "mining" && (
-                  <span className="ml-1 text-xs font-semibold text-white/50">[MA000011]</span>
-                )}
               </p>
               <p className="mt-1 text-[0.68rem] leading-5 text-white/55">
-                {framework.detail}{selectedIndustry === "mining" && " · Last sync 2026-09-28 04:00 AWST"}
+                {framework.detail} · Last sync 2027-01-04 04:00 CET
               </p>
               <p className="mt-1 text-[0.68rem] text-white/35">{framework.reference}</p>
             </div>
             <div className="w-full sm:w-36">
               <div className="mb-1.5 flex justify-between text-[0.68rem]"><span className="text-white/50">Alignment</span><strong className="text-white">75%</strong></div>
-              <ProgressBar label="Award alignment" value={75} />
+              <ProgressBar label="Tarifvertrag alignment" value={75} />
               <p className="mt-1.5 text-right text-[0.65rem] text-white/35">9 of 12 checks passing</p>
             </div>
           </div>
         </div>
         <div>
-          <div aria-label="Award compliance metrics" className="flex overflow-x-auto border-b border-white/10" role="tablist">
+          <div aria-label="Tarifvertrag compliance metrics" className="flex overflow-x-auto border-b border-white/10" role="tablist">
             {(["Base pay rates", "Overtime logs", "Roster verification"] as const).map((tab) => (
               <button
                 aria-selected={selectedTab === tab}
@@ -671,7 +640,7 @@ function AwardTracking() {
                 <li className="flex items-center justify-between gap-3 py-3" key={rate.level}>
                   <div>
                     <p className="text-xs font-bold text-white">{rate.level}</p>
-                    <p className="mt-1 text-[0.68rem] text-white/50">Award min {rate.minimum} · Paid {rate.paid}</p>
+                    <p className="mt-1 text-[0.68rem] text-white/50">Tarifvertrag min {rate.minimum} · Paid {rate.paid}</p>
                   </div>
                   <div className="text-right">
                     <span className="text-sm font-bold text-emerald-300">{rate.uplift}</span>
@@ -683,7 +652,7 @@ function AwardTracking() {
           ) : (
             <div className="space-y-3 py-4" role="tabpanel">
               <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0b1429] p-3">
-                <span className="text-xs font-semibold text-white">{selectedTab === "Overtime logs" ? "Overtime entries reconciled" : "Roster hours checked against award"} </span>
+                <span className="text-xs font-semibold text-white">{selectedTab === "Overtime logs" ? "Overtime entries reconciled" : "Roster hours checked against Tarifvertrag"} </span>
                 <Badge tone="green">{selectedTab === "Overtime logs" ? "36 / 36" : "8 / 8 workers"}</Badge>
               </div>
               <p className="text-[0.68rem] leading-5 text-white/50">
@@ -714,7 +683,7 @@ function AwardTracking() {
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex justify-between border-t border-white/10 pt-3 text-[0.68rem] text-white/50"><span>Pay period ending 2026-09-27</span><strong className="text-white">Weekly total $2,011.20</strong></div>
+          <div className="mt-2 flex justify-between border-t border-white/10 pt-3 text-[0.68rem] text-white/50"><span>Pay period ending 2027-01-04</span><strong className="text-white">Weekly total €2,102.40</strong></div>
         </section>
       </div>
     </section>
@@ -828,20 +797,20 @@ function InductionsPanel() {
       <SectionHeading
         icon="calendar"
         title="Site-Specific Inductions & Compliance Validation"
-        detail="Cross-checked via live API with WorkSafe and Supply Nation registries."
+        detail="Cross-checked through registry and audit integrations with operator induction systems."
         action={<span className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-[0.68rem] font-semibold text-emerald-300">Average Time-to-Green: <strong>36h</strong></span>}
       />
       <div className="overflow-x-auto">
         <table className="w-full min-w-[680px] text-left text-xs">
-          <thead className="bg-[#0b1429] text-[0.68rem] uppercase tracking-wide text-white/45"><tr>{["Worker", "BHP", "Rio Tinto", "Chevron"].map((name) => <th className="px-5 py-3 font-bold" key={name}>{name}</th>)}</tr></thead>
+          <thead className="bg-[#0b1429] text-[0.68rem] uppercase tracking-wide text-white/45"><tr>{["Worker", "Ørsted", "TenneT", "BASF"].map((name) => <th className="px-5 py-3 font-bold" key={name}>{name}</th>)}</tr></thead>
           <tbody className="divide-y divide-white/10">
             {inductions.map((worker) => (
               <tr key={worker.name}>
                 <td className="px-5 py-4"><p className="font-bold text-white">{worker.name}</p><p className="mt-1 text-white/50">{worker.role}</p></td>
-                {[worker.bhp, worker.rio, worker.chevron].map((value, index) => {
+                {[worker.oersted, worker.tennet, worker.basf].map((value, index) => {
                   const ready = value === 100;
-                  const status = value === 100 ? "100% — Ready" : value === 70 ? "Pending — Needs White Card Match" : value === 15 ? "15% — Medical Required" : value === 85 ? "85% — Final Module" : `${value}%`;
-                  return <td className="min-w-36 px-5 py-4" key={`${worker.name}-${index}`}><div className="mb-2 flex justify-between gap-2"><span className={`text-[0.65rem] ${ready ? "text-emerald-300" : value === 15 ? "text-rose-300" : "text-amber-300"}`}>{status}</span><span className="text-[0.65rem] text-white/35">{value}</span></div><ProgressBar label={`${worker.name} ${["BHP", "Rio Tinto", "Chevron"][index]} induction progress`} value={value} /></td>;
+                  const status = value === 100 ? "100% — Ready" : value === 70 ? "Pending — Needs SCC** Match" : value === 15 ? "15% — BG Medical G41 Required" : value === 85 ? "85% — Final Module" : `${value}%`;
+                  return <td className="min-w-36 px-5 py-4" key={`${worker.name}-${index}`}><div className="mb-2 flex justify-between gap-2"><span className={`text-[0.65rem] ${ready ? "text-emerald-300" : value === 15 ? "text-rose-300" : "text-amber-300"}`}>{status}</span><span className="text-[0.65rem] text-white/35">{value}</span></div><ProgressBar label={`${worker.name} ${["Ørsted", "TenneT", "BASF"][index]} induction progress`} value={value} /></td>;
                 })}
               </tr>
             ))}
@@ -857,8 +826,8 @@ function CrewOverview() {
     (operation) => operation.stage !== "Completed",
   ).length;
   const metrics = [
-    { label: "Active deployments", value: "2", note: "4 mobilisations in pipeline", icon: "briefcase" as const, tone: "blue" },
-    { label: "Verified workers", value: "4 / 8", note: "WorkSafe licence and White Card both current", icon: "users" as const, tone: "green" },
+    { label: "Active deployments", value: "1", note: "4 mobilisations in pipeline", icon: "briefcase" as const, tone: "blue" },
+    { label: "Verified workers", value: "4 / 8", note: "BG / TÜV Safety Cert and A1 / SCC** Cert both current", icon: "users" as const, tone: "green" },
     { label: "Pending ticket renewals", value: "4", note: "Flagged before principal compliance cut-off", icon: "clock" as const, tone: "amber" },
     { label: "Active project matches", value: activeProjectMatches, note: "Principal opportunities currently open", icon: "search" as const, tone: "orange" },
   ];
@@ -868,16 +837,16 @@ function CrewOverview() {
         <div className="flex flex-col justify-between gap-5 p-5 sm:p-7 lg:flex-row lg:items-center">
           <div>
             <p className="flex items-center gap-2 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-[#fca311]"><Icon name="building" size={15} /> Subcontractor workspace</p>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">Oil, Natural Gas, LNG &amp; Resources Crew <span className="text-white/55">— WA</span></h1>
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">Offshore Wind, Grid &amp; Industrial Crew — Hamburg</h1>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/65">
-              <span className="flex items-center gap-1.5"><Icon name="pin" size={14} /> Pilbara Hub — Port Hedland</span>
-              <span>ABN 51 824 753 556</span>
-              <span>Crew lead: Dean Whitfield</span>
+              <span className="flex items-center gap-1.5"><Icon name="pin" size={14} /> Hamburg &amp; North Sea Hub</span>
+              <span>HRB 148920 · VAT DE319482011</span>
+              <span>Crew lead: Lukas Weber</span>
             </div>
           </div>
           <span className="inline-flex w-fit self-start items-center gap-2 rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-[0.68rem] font-semibold text-emerald-300">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Regional hub online · synced 04:00 AWST
+            Hamburg hub online · synced 04:00 CET
           </span>
         </div>
       </section>
@@ -938,7 +907,7 @@ export default function SubcontractorDashboard() {
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-[#fca311]"><Icon name="plane" size={20} /></span>
             <span className="text-xl font-extrabold tracking-tight text-white">GuardGrid</span>
           </a>
-          <p className="text-xs text-white/50">Signed in as <strong className="font-semibold text-white">Dean Whitfield</strong> · Crew Lead</p>
+          <p className="text-xs text-white/50">Signed in as <strong className="font-semibold text-white">Lukas Weber</strong> · Crew Lead</p>
         </div>
       </header>
 
@@ -953,13 +922,13 @@ export default function SubcontractorDashboard() {
                 className="min-h-11 w-full rounded-lg border border-[#1E293B] bg-[#0B1120] pl-10 pr-44 text-sm text-white outline-none placeholder:text-slate-400/70 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
                 id="project-search"
                 onChange={(event) => setQuery(event.currentTarget.value)}
-                placeholder="Match your API-verified crew with active Principal projects..."
+                placeholder="Match your registry-verified crew with active Principal projects..."
                 type="search"
                 value={query}
               />
               <span
                 className="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[0.68rem] font-semibold text-amber-400"
-                title="Compliance is strictly verified via live government APIs (WorkSafe/Supply Nation). Our AI only calculates operational fit and readiness scores."
+                title="Compliance is verified against relevant registries and audit records. Our AI only calculates operational fit and readiness scores."
               >
                 <Sparkles aria-hidden="true" className="inline-block h-3.5 w-3.5 shrink-0 text-amber-400" />
                 AI Opportunity Match
@@ -970,7 +939,7 @@ export default function SubcontractorDashboard() {
             </button>
           </div>
           <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-            <span className="font-medium text-emerald-400">🛡️ 100% API-Verified Network</span>
+            <span className="font-medium text-emerald-400">🛡️ 100% Registry-Verified Network</span>
             <span aria-hidden="true">•</span>
             <span>GuardGrid AI is used exclusively to rank and match your crew&apos;s active tickets with compatible site demands—never to verify compliance.</span>
           </p>
@@ -980,7 +949,7 @@ export default function SubcontractorDashboard() {
         <ComplianceHub />
         <PredictiveExpiry />
         <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-5 xl:gap-6">
-          <div className="grid min-w-0 xl:col-span-2"><AwardTracking /></div>
+          <div className="grid min-w-0 xl:col-span-2"><TarifvertragTracking /></div>
           <div className="min-w-0 xl:col-span-3" id="mobilisation-pipeline"><MobilizationPipeline query={submittedQuery} /></div>
         </div>
         <InductionsPanel />
@@ -988,7 +957,7 @@ export default function SubcontractorDashboard() {
       <footer className="mt-8 border-t border-white/10 bg-[#0b132b]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <span className="font-extrabold tracking-tight text-white">GuardGrid <span className="font-normal text-white/35">Subcontractor workspace</span></span>
-          <span>Workforce compliance for Australia&apos;s heavy industry.</span>
+          <span>Workforce compliance for German &amp; European heavy industry.</span>
           <a className="font-semibold transition hover:text-white" href="#top">Back to top ↑</a>
         </div>
       </footer>

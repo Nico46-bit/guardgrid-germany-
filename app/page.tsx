@@ -1652,7 +1652,7 @@ export default function Home() {
               },
               {
                 icon: "globe" as const,
-                title: "EU &amp; Regional Mittelstand Procurement",
+                title: "EU & Regional Mittelstand Procurement",
                 copy: "Clear visibility of incorporated, A1-verified subcontractors across active project hubs and cross-border supply chains.",
                 feature: "A1 Posted Worker verification",
                 second: "Local participation reporting",
@@ -1755,7 +1755,7 @@ export default function Home() {
                 </p>
                 <p className="mt-3 text-sm leading-6 text-white/60">
                   Tailored monthly or annual subscription. Designed for Tier 1
-                  contractors, mining operators, and high-frequency users.
+                  contractors, energy &amp; grid operators, and high-frequency users.
                 </p>
               </div>
 
@@ -2034,7 +2034,7 @@ export default function Home() {
                           <option>Mechanical</option>
                           <option>Electrical</option>
                           <option>Renewables</option>
-                          <option>Mining</option>
+                          <option>Offshore &amp; Marine</option>
                         </>
                       )}
                     </select>
@@ -2825,14 +2825,14 @@ export default function Home() {
                     {
                       name: "Hamburg Offshore Wind Riggers",
                       personnel: "8 Personnel",
-                      availability: `Available ${new Date(Date.now() + 8 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`,
+                      availability: "Available Feb 10",
                       window: "21-Day Gap",
                       location: "Hamburg & North Sea Hub",
                     },
                     {
                       name: "Ruhr Chemical Turnaround Welders",
                       personnel: "6 Personnel",
-                      availability: `Available ${new Date(Date.now() + 13 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`,
+                      availability: "Available Feb 16",
                       window: "14-Day Gap",
                       location: "Ruhr Valley (NRW)",
                     },
