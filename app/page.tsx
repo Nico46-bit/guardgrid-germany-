@@ -447,12 +447,12 @@ function OperationalHealthScore() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span
-            aria-label="API Government Verified"
+            aria-label="Registry APIs and document audits verified"
             className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1.5 text-[0.68rem] font-semibold text-emerald-300"
-            title="Business and compliance credentials verified through government data sources."
+            title="Handelsregister and EU VIES are checked via registry APIs; A1 and related compliance documents are audited with automated OCR and expiry monitoring."
           >
             <Icon name="shield" size={14} />
-            API Government Verified
+            Registry APIs &amp; Document Audits
           </span>
           <span
             aria-label="Principal-Verified Track Record"
@@ -536,7 +536,7 @@ function OperationalHealthScore() {
           );
         })}
         <p className="sm:col-span-2 mt-2 text-[0.62rem] font-bold tracking-[0.08em] text-emerald-300">
-          LIVE CORPORATE &amp; TAX API VERIFIED (HANDELSREGISTER · EU VIES · A1)
+          VERIFIED BY REGISTRY APIS &amp; DOCUMENT AUDITS (HANDELSREGISTER · EU VIES · A1)
         </p>
         {statutoryMetrics.map((metric) => (
           <div className="min-w-0 rounded-lg px-2 pt-2" key={metric.label}>
@@ -561,7 +561,7 @@ function OperationalHealthScore() {
         ))}
       </div>
       <p className="mt-3 border-t border-white/10 pt-3 text-[0.65rem] leading-5 text-white/40">
-        Statutory compliance is cross-checked via live government APIs. Performance ratings are exclusively submitted by verified Principals upon project completion—never self-reported by subcontractors.
+        Statutory compliance is verified via official registry APIs and automated document audits with expiry monitoring. Performance ratings come exclusively from verified Principals upon project completion—never self-reported by subcontractors.
       </p>
     </section>
   );
@@ -642,6 +642,7 @@ function CheckLine({ children }: { children: React.ReactNode }) {
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
+  const [impressumOpen, setImpressumOpen] = useState(false);
   const [partnerRequestSubmitted, setPartnerRequestSubmitted] = useState(false);
   const [registrationPanelMode, setRegistrationPanelMode] = useState<
     "project" | "subcontractor"
@@ -740,6 +741,22 @@ export default function Home() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [partnerModalOpen]);
+
+  useEffect(() => {
+    if (!impressumOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setImpressumOpen(false);
+    }
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [impressumOpen]);
 
   function handleRegistration(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -2941,16 +2958,85 @@ export default function Home() {
           <a className="transition hover:text-white" href="/collection-notice">
             Collection Notice
           </a>
+          <button
+            className="transition hover:text-white"
+            onClick={() => setImpressumOpen(true)}
+            type="button"
+          >
+            Impressum
+          </button>
         </nav>
         <p className="page-shell mt-3 text-center text-[10px] leading-4 text-slate-500">
           Corporate registry data is powered by the Handelsregister API and EU VIES VAT verification.
         </p>
         <p className="page-shell mt-1 text-center text-[10px] leading-4 text-slate-500">
           German/EU Compliance: Automated verification covers Freistellungsbescheinigung
-          (§ 48b EStG), SOKA-BAU, A1 Certificates, MiLoG/AEntG, Tarifvertrag and BG / TÜV
-          certifications, with continuous expiry monitoring.
+          (§ 48b EStG), SOKA-BAU, Sozialversicherung (Krankenkasse) clearance,
+          A1 Certificates, MiLoG/AEntG, Tarifvertrag and BG / TÜV certifications,
+          with automated document auditing and continuous expiry monitoring.
         </p>
       </footer>
+
+      {impressumOpen && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#030712]/80 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setImpressumOpen(false);
+          }}
+        >
+          <section
+            aria-labelledby="impressum-title"
+            aria-modal="true"
+            className="relative max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0b132b] text-white shadow-2xl"
+            role="dialog"
+          >
+            <header className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-7">
+              <div>
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-flyin">
+                  Anbieterkennzeichnung
+                </p>
+                <h2
+                  className="mt-1 text-xl font-bold tracking-tight sm:text-2xl"
+                  id="impressum-title"
+                >
+                  Impressum
+                </h2>
+                <p className="mt-1 text-sm text-white/55">
+                  Angaben gemäß § 5 DDG
+                </p>
+              </div>
+              <button
+                aria-label="Close Impressum"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-white/70 transition hover:border-white/25 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-flyin"
+                onClick={() => setImpressumOpen(false)}
+                type="button"
+              >
+                <Icon name="close" size={19} />
+              </button>
+            </header>
+            <dl className="grid gap-3 p-5 sm:grid-cols-2 sm:p-7">
+              {[
+                ["Anbietername / Marke", "GuardGrid"],
+                ["Rechtsträger / Rechtsform", "Angabe wird ergänzt."],
+                ["Vertreten durch", "Angabe wird ergänzt."],
+                ["Geschäftsanschrift", "Angabe wird ergänzt."],
+                ["Kontakt", "Angabe wird ergänzt."],
+                ["Registereintrag", "Registergericht und Registernummer werden ergänzt."],
+                ["Umsatzsteuer-Identifikationsnummer (§ 27a UStG)", "Angabe wird ergänzt."],
+                ["Verantwortlich gemäß § 18 Abs. 2 MStV", "Name und Anschrift werden ergänzt."],
+              ].map(([label, value]) => (
+                <div
+                  className="rounded-xl border border-white/10 bg-white/[0.035] p-4"
+                  key={label}
+                >
+                  <dt className="text-xs font-semibold text-white/50">{label}</dt>
+                  <dd className="mt-2 text-sm leading-6 text-white/85">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+      )}
 
       <div
         aria-hidden={!isOpen}
