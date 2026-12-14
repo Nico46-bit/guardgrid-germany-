@@ -257,7 +257,7 @@ const integrationItems = [
     title: "Tax & social fund clearance",
     label: "FREISTELLUNGSBESCHEINIGUNG & SOKA-BAU",
     description:
-      "Freistellungsbescheinigung (§ 48b EStG) and SOKA-BAU social fund clearance monitored through live and document-audit pipelines.",
+      "Freistellungsbescheinigung (§ 48b EStG), SOKA-BAU social fund clearance, and Krankenkasse Unbedenklichkeitsbescheinigung (social security clearance) covered by automated OCR document auditing and expiry monitoring.",
   },
 ];
 
@@ -1088,6 +1088,7 @@ export default function Home() {
                 "A1 Posted Worker verification",
                 "MiLoG / AEntG / Tarifvertrag compliance",
                 "BG / TÜV safety monitoring",
+                "Sozialversicherung & Krankenkasse Audits",
               ].map((benefit) => (
                 <span className="inline-flex items-center gap-2" key={benefit}>
                   <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-400/20 text-emerald-300">
@@ -1136,7 +1137,9 @@ export default function Home() {
                 API and EU VIES VAT API is combined with automated OCR and AI
                 document auditing for Freistellungsbescheinigung (§ 48b EStG),
                 SOKA-BAU clearance, EU Posted Worker A1 Certificates, MiLoG,
-                AEntG, Tarifvertrag and BG / TÜV safety certifications.
+                AEntG, Tarifvertrag and BG / TÜV safety certifications, plus
+                Sozialversicherung (Krankenkasse) clearance documents audited
+                for Generalunternehmerhaftung risk.
                 Continuous expiry monitoring suspends non-compliant crews before
                 site access.
               </p>
@@ -2198,7 +2201,7 @@ export default function Home() {
                             type="checkbox"
                           />
                           <span className="text-sm leading-relaxed text-zinc-400">
-                            I certify that our incorporated entity operates with its own employed personnel and German/EU trade, tax and social-security registrations. I authorize GuardGrid to verify Handelsregister, EU VIES, Freistellungsbescheinigung (§ 48b EStG), SOKA-BAU, A1 and BG / TÜV records in real time.
+                            I certify that our incorporated entity operates with its own employed personnel and German/EU trade, tax and social-security registrations. I authorize GuardGrid to verify Handelsregister and EU VIES through their registry APIs, and to review Freistellungsbescheinigung (§ 48b EStG), SOKA-BAU, A1, BG / TÜV and Sozialversicherung (Krankenkasse) clearance through automated OCR document auditing and expiry monitoring.
                             <span className="mt-2 block">
                               • Strict B2B Architecture: GuardGrid exclusively onboards incorporated entities with employed staff under active German social-security and commercial-law obligations. Solo self-employed persons, Scheinselbstständige and entities without employed staff are prohibited, preventing sham self-employment.
                             </span>
@@ -3250,7 +3253,7 @@ export default function Home() {
                         type="checkbox"
                       />
                       <span className="text-sm leading-relaxed text-zinc-400">
-                        I certify that our incorporated entity operates with its own employed personnel and German/EU trade, tax and social-security registrations. I authorize GuardGrid to verify Handelsregister, EU VIES, Freistellungsbescheinigung (§ 48b EStG), SOKA-BAU, A1 and BG / TÜV records in real time.
+                        I certify that our incorporated entity operates with its own employed personnel and German/EU trade, tax and social-security registrations. I authorize GuardGrid to verify Handelsregister and EU VIES through their registry APIs, and to review Freistellungsbescheinigung (§ 48b EStG), SOKA-BAU, A1, BG / TÜV and Sozialversicherung (Krankenkasse) clearance through automated OCR document auditing and expiry monitoring.
                         <span className="mt-2 block">
                           • Strict B2B Architecture: GuardGrid exclusively onboards incorporated entities with employed staff under German commercial-law, social-security and workers&apos; compensation obligations. Solo self-employed persons, Scheinselbstständige and entities without employed staff are prohibited.
                         </span>
