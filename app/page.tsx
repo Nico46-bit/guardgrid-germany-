@@ -426,9 +426,9 @@ function calculateHealthPillars(projects: PastProject[]) {
       label: "Site Management & HSE",
       sublabel: "Safety, health and environment",
       score: roundScore(scoreFromPercentage(siteCompliancePercentage)),
-      detail: `${auditTotals.compliant} of ${auditTotals.total} safety, health and environmental audit checks across past megaprojects met site standards (${siteCompliancePercentage.toFixed(1)}%).`,
+      detail: `${auditTotals.compliant} of ${auditTotals.total} safety, health and environmental audit checks across past major projects met site standards (${siteCompliancePercentage.toFixed(1)}%).`,
       tooltip:
-        "Calculated from past megaproject safety, health and environmental checks completed in compliance with site standards.",
+        "Calculated from past major project safety, health and environmental checks completed in compliance with site standards.",
     },
   ];
 }
@@ -473,7 +473,7 @@ function OperationalHealthScore() {
             Operational Health Score
           </h3>
           <p className="mt-1 text-xs text-white/45">
-            Based on {pastProjects.length} completed megaprojects
+            Based on {pastProjects.length} completed Tier-1 projects
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -1807,7 +1807,7 @@ export default function Home() {
             <article className="flex w-full flex-col rounded-2xl border border-flyin/30 bg-[#101a33] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:p-10">
               <div className="mx-auto w-full max-w-3xl text-center">
                 <p className="text-xs font-extrabold tracking-[0.14em] text-flyin">
-                  ENTERPRISE &amp; MEGAPROJECTS
+                  ENTERPRISE &amp; TIER-1 PROJECTS
                 </p>
                 <p className="mt-4 text-5xl font-extrabold tracking-[-0.06em] text-white sm:text-6xl">
                   Private Fee
@@ -2641,7 +2641,7 @@ export default function Home() {
                   role="tab"
                   type="button"
                 >
-                  {mode === "Megaproject" ? "Megaproject View" : "Subcontractor View"}
+                  {mode === "Megaproject" ? "Principal View" : "Subcontractor View"}
                 </button>
               ))}
             </div>
