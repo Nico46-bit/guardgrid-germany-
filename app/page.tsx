@@ -1050,10 +1050,10 @@ export default function Home() {
         id="top"
       >
         <img
-          alt="Industrial engineers and technicians inspecting an electrical substation and wind energy infrastructure in Germany"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-30"
+          alt="Industrial engineers wearing safety helmets and high-visibility vests on a European construction site"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_25%] opacity-30"
           fetchPriority="high"
-          src="/images/hero-energy-substation.webp"
+          src="/images/pexels-moonlightshotz-11139140.jpg"
         />
         <div
           aria-hidden="true"
