@@ -529,7 +529,7 @@ function PredictiveExpiry() {
     <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#101a33] shadow-[0_12px_34px_rgba(0,0,0,0.22)]" aria-labelledby="predictive-ticket-expiry">
       <SectionHeading
         icon="clock"
-        title="Predictive Ticket Expiry"
+        title="Predictive Certificate Expiry"
         detail="30-60-90 day predictive alerts via SMS / push, cross-checked against BG, TÜV and SCC certificate records."
         action={<Badge tone="blue">Automated alerts active</Badge>}
       />
@@ -573,7 +573,7 @@ function TarifvertragTracking() {
       <SectionHeading
         icon="file"
         title="Wage & Tarifvertrag Compliance Engine"
-        detail="Automated cross-referencing against MiLoG, AEntG, and IG Metall / Bau Tarifvertrag scales, including mandatory allowances. Shift premiums and overtime are checked against validated subcontractor roster logs."
+        detail="Automated OCR audit of declared wage scales and anonymized payslip declarations (Lohnabrechnungen) against MiLoG, AEntG, and IG Metall / Bau Tarifvertrag standards prior to site mobilisation—protecting Principals against Zoll fines and Generalunternehmerhaftung."
       />
       <div className="space-y-5 p-5 sm:p-6">
         <div className="rounded-xl border border-white/10 bg-[#0b1429] p-4">
@@ -630,7 +630,9 @@ function TarifvertragTracking() {
                 role="tab"
                 type="button"
               >
-                {tab}
+                {tab === "Roster verification"
+                  ? "Payslip audit (Lohnabrechnung)"
+                  : tab}
               </button>
             ))}
           </div>
@@ -652,21 +654,28 @@ function TarifvertragTracking() {
           ) : (
             <div className="space-y-3 py-4" role="tabpanel">
               <div className="flex items-center justify-between rounded-lg border border-white/10 bg-[#0b1429] p-3">
-                <span className="text-xs font-semibold text-white">{selectedTab === "Overtime logs" ? "Overtime entries reconciled" : "Roster hours checked against Tarifvertrag"} </span>
-                <Badge tone="green">{selectedTab === "Overtime logs" ? "36 / 36" : "8 / 8 workers"}</Badge>
+                <span className="text-xs font-semibold text-white">{selectedTab === "Overtime logs" ? "Overtime entries reconciled" : "Payslip declarations audited against Tarifvertrag"} </span>
+                <Badge tone="green">{selectedTab === "Overtime logs" ? "36 / 36" : "8 / 8 audited"}</Badge>
               </div>
               <p className="text-[0.68rem] leading-5 text-white/50">
                 {selectedTab === "Overtime logs"
                   ? "All submitted overtime has been cross-checked with timesheets and approved rates."
-                  : "Current rosters align with minimum rest breaks and ordinary-hour requirements."}
+                  : "Anonymized payslips are checked against declared wage scales and statutory allowance requirements before site mobilisation."}
               </p>
-              <ProgressBar label={selectedTab} value={100} />
+              <ProgressBar
+                label={
+                  selectedTab === "Roster verification"
+                    ? "Payslip audit (Lohnabrechnung)"
+                    : selectedTab
+                }
+                value={100}
+              />
             </div>
           )}
         </div>
         <section className="rounded-xl border border-flyin/20 bg-flyin/[0.06] p-4" aria-labelledby="allowances-title">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="flex items-center gap-2 text-xs font-bold text-white" id="allowances-title"><Icon name="trend" size={15} /> Automated Allowance Calculations</h3>
+            <h3 className="flex items-center gap-2 text-xs font-bold text-white" id="allowances-title"><Icon name="trend" size={15} /> Statutory Allowance Compliance Audit (Auslöse &amp; AEntG)</h3>
             <span className="text-[0.65rem] text-white/50">{framework.reference}</span>
           </div>
           <ul className="mt-3 divide-y divide-white/10">
@@ -683,7 +692,7 @@ function TarifvertragTracking() {
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex justify-between border-t border-white/10 pt-3 text-[0.68rem] text-white/50"><span>Pay period ending 2027-01-04</span><strong className="text-white">Weekly total €2,102.40</strong></div>
+          <div className="mt-2 flex justify-between border-t border-white/10 pt-3 text-[0.68rem] text-white/50"><span>Audit cycle 2027-01-04</span><strong className="text-white">Verified statutory allowance benchmark €2,102.40</strong></div>
         </section>
       </div>
     </section>
@@ -826,9 +835,9 @@ function CrewOverview() {
     (operation) => operation.stage !== "Completed",
   ).length;
   const metrics = [
-    { label: "Active deployments", value: "1", note: "4 mobilisations in pipeline", icon: "briefcase" as const, tone: "blue" },
+    { label: "Active deployments", value: "1", note: "1 active on site · 3 in mobilisation pipeline", icon: "briefcase" as const, tone: "blue" },
     { label: "Verified workers", value: "4 / 8", note: "BG / TÜV Safety Cert and A1 / SCC** Cert both current", icon: "users" as const, tone: "green" },
-    { label: "Pending ticket renewals", value: "4", note: "Flagged before principal compliance cut-off", icon: "clock" as const, tone: "amber" },
+    { label: "Pending cert renewals", value: "4", note: "Flagged before principal compliance cut-off", icon: "clock" as const, tone: "amber" },
     { label: "Active project matches", value: activeProjectMatches, note: "Principal opportunities currently open", icon: "search" as const, tone: "orange" },
   ];
   return (
@@ -941,7 +950,7 @@ export default function SubcontractorDashboard() {
           <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <span className="font-medium text-emerald-400">🛡️ 100% Registry-Verified Network</span>
             <span aria-hidden="true">•</span>
-            <span>GuardGrid AI is used exclusively to rank and match your crew&apos;s active tickets with compatible site demands—never to verify compliance.</span>
+            <span>GuardGrid AI is used exclusively to rank and match your crew&apos;s active certifications with compatible site demands—never to verify compliance.</span>
           </p>
           {searchMessage && <p aria-live="polite" className="mt-2 text-xs text-white/50">{searchMessage}</p>}
         </form>
