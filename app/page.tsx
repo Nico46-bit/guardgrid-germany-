@@ -40,6 +40,37 @@ type RegistrationDetails = {
   tierOneContractor: boolean;
 };
 
+type LegalModal = "impressum" | "terms" | "privacy" | "gdpr";
+
+type LegalDocument = {
+  title: string;
+  subtitle: string;
+  content: string;
+};
+
+const legalDocuments: Record<Exclude<LegalModal, "impressum">, LegalDocument> = {
+  terms: {
+    title: "Terms of Use",
+    subtitle:
+      "GuardGrid Workforce Compliance Infrastructure — Institutional Access",
+    content:
+      "GuardGrid operates strictly as an automated B2B discovery and compliance-verification SaaS marketplace for incorporated entities. GuardGrid does not act as a labour-hire provider (Arbeitnehmerüberlassung), does not process commercial payments, and is not a party to off-platform contracts executed between Principals and Subcontractors.",
+  },
+  privacy: {
+    title: "Privacy Policy",
+    subtitle: "Data Protection & Sovereign Hosting Standards",
+    content:
+      "Corporate and compliance records are encrypted in transit and at rest (AES-256) and hosted exclusively on sovereign servers in Frankfurt, Germany, in full compliance with EU GDPR (DSGVO). Personal and corporate verification data is processed solely for statutory compliance checks and B2B matchmaking. For privacy inquiries, contact: nicobellini@flyincompliance.com.",
+  },
+  gdpr: {
+    title: "GDPR Notice (DSGVO)",
+    subtitle:
+      "EU General Data Protection Regulation (Regulation (EU) 2016/679)",
+    content:
+      "Data processing is based on Art. 6(1)(b) and Art. 6(1)(f) GDPR for B2B verification (Handelsregister, EU VIES, A1, § 48b EStG, SOKA-BAU, BG/TÜV, and Krankenkasse clearances). Authorized entities retain full rights of access, rectification, erasure, and restriction of processing via nicobellini@flyincompliance.com.",
+  },
+};
+
 function Icon({
   name,
   size = 20,
@@ -594,7 +625,7 @@ function AssetVerificationPassport() {
         <article className="rounded-lg border border-white/10 bg-[#0f1933] p-4">
           <div className="flex items-start justify-between gap-3">
             <h4 className="text-xs font-bold leading-5 text-white/85">
-              Insurance &amp; Registration API Validation
+              Insurance &amp; Registration Document Audit
             </h4>
             <span
               aria-label="Verified"
@@ -604,8 +635,10 @@ function AssetVerificationPassport() {
             </span>
           </div>
           <p className="mt-2 text-[0.68rem] leading-5 text-white/50">
-            Real-time heavy vehicle registry and active plant machinery
-            insurance checks verify asset age and legal operation status.
+            Automated OCR and digital certificate auditing of heavy vehicle
+            registration papers (Zulassungsbescheinigung) and active plant
+            machinery insurance policies verify asset age, coverage, and legal
+            operation status.
           </p>
         </article>
         <article className="rounded-lg border border-white/10 bg-[#0f1933] p-4">
@@ -642,7 +675,9 @@ function CheckLine({ children }: { children: React.ReactNode }) {
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
-  const [impressumOpen, setImpressumOpen] = useState(false);
+  const [activeLegalModal, setActiveLegalModal] = useState<LegalModal | null>(
+    null,
+  );
   const [partnerRequestSubmitted, setPartnerRequestSubmitted] = useState(false);
   const [registrationPanelMode, setRegistrationPanelMode] = useState<
     "project" | "subcontractor"
@@ -688,6 +723,10 @@ export default function Home() {
     registrationDetails.company.trim().length > 0 &&
     registrationDetails.email.trim().includes("@") &&
     registrationDetails.password.trim().length > 0;
+  const activeLegalDocument =
+    activeLegalModal && activeLegalModal !== "impressum"
+      ? legalDocuments[activeLegalModal]
+      : null;
   const registrationFormRef = useRef<HTMLFormElement>(null);
   const registrationPanelFormRef = useRef<HTMLFormElement>(null);
 
@@ -743,11 +782,11 @@ export default function Home() {
   }, [partnerModalOpen]);
 
   useEffect(() => {
-    if (!impressumOpen) return;
+    if (!activeLegalModal) return;
 
     const previousOverflow = document.body.style.overflow;
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setImpressumOpen(false);
+      if (event.key === "Escape") setActiveLegalModal(null);
     }
 
     document.body.style.overflow = "hidden";
@@ -756,7 +795,7 @@ export default function Home() {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [impressumOpen]);
+  }, [activeLegalModal]);
 
   function handleRegistration(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -2519,7 +2558,9 @@ export default function Home() {
                     )
                   ) : (
                     <button className="button-primary flex-1" type="submit">
-                      Complete {registrationRole} Registration
+                      {registrationRole === "Subcontractor"
+                        ? "Submit for verification"
+                        : `Complete ${registrationRole} Registration`}
                       <Icon name="arrow" size={16} />
                     </button>
                   )}
@@ -2529,6 +2570,10 @@ export default function Home() {
                   <a
                     className="text-slate-300 underline decoration-slate-500 underline-offset-2 transition hover:text-white"
                     href="/terms"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setActiveLegalModal("terms");
+                    }}
                   >
                     Terms of Use
                   </a>
@@ -2536,15 +2581,23 @@ export default function Home() {
                   <a
                     className="text-slate-300 underline decoration-slate-500 underline-offset-2 transition hover:text-white"
                     href="/privacy"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setActiveLegalModal("privacy");
+                    }}
                   >
-                    Privacy Policy
+                    Privacy Policy (Datenschutzerklärung)
                   </a>
                   , and{" "}
                   <a
                     className="text-slate-300 underline decoration-slate-500 underline-offset-2 transition hover:text-white"
                     href="/collection-notice"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setActiveLegalModal("gdpr");
+                    }}
                   >
-                    Collection Notice
+                    EU GDPR Data Processing Notice
                   </a>
                   .
                 </p>
@@ -2949,18 +3002,39 @@ export default function Home() {
           aria-label="Legal"
           className="page-shell mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/55"
         >
-          <a className="transition hover:text-white" href="/terms">
+          <a
+            className="transition hover:text-white"
+            href="/terms"
+            onClick={(event) => {
+              event.preventDefault();
+              setActiveLegalModal("terms");
+            }}
+          >
             Terms of Use
           </a>
-          <a className="transition hover:text-white" href="/privacy">
+          <a
+            className="transition hover:text-white"
+            href="/privacy"
+            onClick={(event) => {
+              event.preventDefault();
+              setActiveLegalModal("privacy");
+            }}
+          >
             Privacy Policy
           </a>
-          <a className="transition hover:text-white" href="/collection-notice">
-            Collection Notice
+          <a
+            className="transition hover:text-white"
+            href="/collection-notice"
+            onClick={(event) => {
+              event.preventDefault();
+              setActiveLegalModal("gdpr");
+            }}
+          >
+            GDPR Notice (DSGVO)
           </a>
           <button
             className="transition hover:text-white"
-            onClick={() => setImpressumOpen(true)}
+            onClick={() => setActiveLegalModal("impressum")}
             type="button"
           >
             Impressum
@@ -2977,15 +3051,15 @@ export default function Home() {
         </p>
       </footer>
 
-      {impressumOpen && (
+      {activeLegalModal && (
         <div
           className="fixed inset-0 z-[70] flex items-center justify-center bg-[#030712]/80 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setImpressumOpen(false);
+            if (event.target === event.currentTarget) setActiveLegalModal(null);
           }}
         >
           <section
-            aria-labelledby="impressum-title"
+            aria-labelledby="legal-modal-title"
             aria-modal="true"
             className="relative max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0b132b] text-white shadow-2xl"
             role="dialog"
@@ -2993,47 +3067,61 @@ export default function Home() {
             <header className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-7">
               <div>
                 <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-flyin">
-                  Anbieterkennzeichnung
+                  {activeLegalModal === "impressum"
+                    ? "Anbieterkennzeichnung"
+                    : "Legal information"}
                 </p>
                 <h2
                   className="mt-1 text-xl font-bold tracking-tight sm:text-2xl"
-                  id="impressum-title"
+                  id="legal-modal-title"
                 >
-                  Impressum
+                  {activeLegalDocument?.title ?? "Impressum"}
                 </h2>
                 <p className="mt-1 text-sm text-white/55">
-                  Angaben gemäß § 5 DDG
+                  {activeLegalDocument?.subtitle ?? "Angaben gemäß § 5 DDG"}
                 </p>
               </div>
               <button
-                aria-label="Close Impressum"
+                aria-label={`Close ${activeLegalDocument?.title ?? "Impressum"}`}
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-white/70 transition hover:border-white/25 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-flyin"
-                onClick={() => setImpressumOpen(false)}
+                onClick={() => setActiveLegalModal(null)}
                 type="button"
               >
                 <Icon name="close" size={19} />
               </button>
             </header>
-            <dl className="grid gap-3 p-5 sm:grid-cols-2 sm:p-7">
-              {[
-                ["Anbietername / Marke", "GuardGrid"],
-                ["Rechtsträger / Rechtsform", "Angabe wird ergänzt."],
-                ["Vertreten durch", "Angabe wird ergänzt."],
-                ["Geschäftsanschrift", "Angabe wird ergänzt."],
-                ["Kontakt", "Angabe wird ergänzt."],
-                ["Registereintrag", "Registergericht und Registernummer werden ergänzt."],
-                ["Umsatzsteuer-Identifikationsnummer (§ 27a UStG)", "Angabe wird ergänzt."],
-                ["Verantwortlich gemäß § 18 Abs. 2 MStV", "Name und Anschrift werden ergänzt."],
-              ].map(([label, value]) => (
+            {activeLegalModal === "impressum" ? (
+              <dl className="grid gap-3 p-5 sm:grid-cols-2 sm:p-7">
+                {[
+                  ["Anbietername / Marke", "GuardGrid"],
+                  ["Rechtsträger / Rechtsform", "Angabe wird ergänzt."],
+                  ["Vertreten durch", "Angabe wird ergänzt."],
+                  ["Geschäftsanschrift", "Angabe wird ergänzt."],
+                  ["Kontakt", "nicobellini@flyincompliance.com"],
+                  ["Registereintrag", "Registergericht und Registernummer werden ergänzt."],
+                  ["Umsatzsteuer-Identifikationsnummer (§ 27a UStG)", "Angabe wird ergänzt."],
+                  ["Verantwortlich gemäß § 18 Abs. 2 MStV", "Name und Anschrift werden ergänzt."],
+                ].map(([label, value]) => (
+                  <div
+                    className="rounded-xl border border-white/10 bg-white/[0.035] p-4"
+                    key={label}
+                  >
+                    <dt className="text-xs font-semibold text-white/50">{label}</dt>
+                    <dd className="mt-2 text-sm leading-6 text-white/85">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <div className="grid gap-3 p-5 sm:p-7">
                 <div
                   className="rounded-xl border border-white/10 bg-white/[0.035] p-4"
-                  key={label}
                 >
-                  <dt className="text-xs font-semibold text-white/50">{label}</dt>
-                  <dd className="mt-2 text-sm leading-6 text-white/85">{value}</dd>
+                  <p className="text-sm leading-6 text-white/85">
+                    {activeLegalDocument?.content}
+                  </p>
                 </div>
-              ))}
-            </dl>
+              </div>
+            )}
           </section>
         </div>
       )}
