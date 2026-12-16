@@ -1092,7 +1092,7 @@ export default function Home() {
           alt="Industrial engineers wearing safety helmets and high-visibility vests viewing an electrical substation and offshore wind farm in Germany"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-30"
           fetchPriority="high"
-          src="/images/Engineers_viewing_electrical_sub…_af7918b8_2K.jpg"
+          src="/images/hero-germany.jpg"
         />
         <div
           aria-hidden="true"
