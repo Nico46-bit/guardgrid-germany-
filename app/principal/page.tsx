@@ -317,7 +317,7 @@ function PrincipalOverview({ hub, sectorContext, onHubChange }: { hub: (typeof h
             <p className="mt-2 text-sm text-white/55">{sectorContext.operationsDescription} · {hub.description}</p>
           </div>
           <label className="block w-full xl:max-w-sm">
-            <span className="mb-1.5 block text-[0.65rem] font-bold uppercase tracking-[0.12em] text-white/45">Megaproject hub</span>
+            <span className="mb-1.5 block text-[0.65rem] font-bold uppercase tracking-[0.12em] text-white/45">Procurement hub</span>
             <select className="min-h-11 w-full rounded-lg border border-white/10 bg-[#101a33] px-3 text-sm font-semibold text-white outline-none transition focus:border-flyin" onChange={(event) => onHubChange(event.currentTarget.value as HubId)} value={hub.id}>
               {hubs.map((option) => <option className="bg-[#101a33]" key={option.id} value={option.id}>{option.name}</option>)}
             </select>
@@ -635,7 +635,7 @@ function InductionsPanel() {
   }
   return (
     <Card>
-      <PanelTitle icon="calendar" title="Site-Specific Inductions & Compliance Validation" detail="Cross-checked via live API with Handelsregister, EU VIES, and BG / TÜV registries." right={<div className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-[0.65rem] text-emerald-300">Average Time-to-Green: <strong>36h</strong></div>} />
+      <PanelTitle icon="calendar" title="Site-Specific Inductions & Compliance Validation" detail="Cross-checked via live registry APIs (Handelsregister, EU VIES) and automated BG / TÜV safety certificate audits." right={<div className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-[0.65rem] text-emerald-300">Average Time-to-Green: <strong>36h</strong></div>} />
       <div className="overflow-x-auto">
         <table className="w-full min-w-[700px] text-left text-xs">
           <caption className="sr-only">Crew induction progress by site principal</caption>
@@ -755,7 +755,7 @@ export default function PrincipalDashboard() {
       <header className="border-b border-white/10 bg-[#0b132b]">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <a aria-label="GuardGrid home" className="flex items-center gap-2.5" href="/#top"><span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-flyin"><Icon name="plane" size={20} /></span><span className="text-xl font-extrabold tracking-tight text-white">GuardGrid</span></a>
-          <p className="text-right text-xs text-white/50">Signed in as <strong className="font-semibold text-white/85">Procurement Lead</strong> · Megaproject Principal</p>
+          <p className="text-right text-xs text-white/50">Signed in as <strong className="font-semibold text-white/85">Procurement Lead</strong> · Tier-1 Project Principal</p>
         </div>
       </header>
 
@@ -851,7 +851,7 @@ export default function PrincipalDashboard() {
             <div className="relative flex-1"><span className="absolute left-3 top-1/2 -translate-y-1/2 text-amber-400"><Icon name="search" size={17} /></span><input className="min-h-11 w-full rounded-lg border border-slate-800 bg-[#0B1120] pl-10 pr-40 text-sm text-white outline-none placeholder:text-slate-400/70 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20" id="subcontractor-search" onChange={(event) => setQuery(event.currentTarget.value)} placeholder="Search pre-verified crews by trade, site inductions, or project scope..." type="search" value={query} /><span className="absolute right-2 top-1/2 inline-flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-400"><Sparkles aria-hidden="true" className="inline-block h-3.5 w-3.5 shrink-0 text-amber-400" />AI Smart Match</span></div>
             <button className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-flyin px-5 text-sm font-bold text-[#0b132b] transition hover:bg-orange-300" type="submit"><Icon name="search" size={16} />Find Crew Matches</button>
           </div>
-          <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400"><span className="font-medium text-emerald-400">🛡️ All listed contractors are pre-verified via live APIs</span><span aria-hidden="true">•</span><span>AI is used exclusively to match and rank the best operational fit for your site requirements.</span></p>
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400"><span className="font-medium text-emerald-400">🛡️ All listed contractors are pre-verified via live registry APIs &amp; automated document audits</span><span aria-hidden="true">•</span><span>AI is used exclusively to match and rank the best operational fit for your site requirements.</span></p>
           {notice && <p aria-live="polite" className="mt-2 text-xs text-white/55">{notice}</p>}
           {shortlistedSuppliers.length > 0 && <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[0.65rem] text-emerald-300"><span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-2 py-1 text-[0.6rem] font-semibold text-sky-300">Shortlisted crews</span><span>{shortlistedSuppliers.join(", ")}</span></p>}
         </form>
