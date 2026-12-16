@@ -1050,10 +1050,10 @@ export default function Home() {
         id="top"
       >
         <img
-          alt="Wind energy, high-voltage electrical transmission, and heavy industrial construction infrastructure in Germany"
-          className="absolute inset-0 -z-20 h-full w-full object-cover opacity-30"
+          alt="Industrial engineers and technicians inspecting an electrical substation and wind energy infrastructure in Germany"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-30"
           fetchPriority="high"
-          src="/images/germany-infrastructure.jpg"
+          src="/images/hero-energy-substation.webp"
         />
         <div
           aria-hidden="true"
