@@ -264,7 +264,7 @@ const integrationItems = [
     title: "EU Posted Worker Validation",
     label: "A1 CERTIFICATE REGISTRY",
     description:
-      "EU Posted Worker A1 Certificates and cross-border work rights verified before mobilisation.",
+      "EU Posted Worker A1 Certificates and Vander Elst Visas for non-EU nationals employed by EU firms verified before mobilisation.",
   },
   {
     title: "Site Safety Certification",
@@ -2141,7 +2141,7 @@ export default function Home() {
                       onChange={(event) =>
                         updateRegistrationField("email", event.currentTarget.value)
                       }
-                      placeholder="you@company.com.au"
+                      placeholder="you@company.eu"
                       required
                       type="email"
                       value={registrationDetails.email}
@@ -3478,7 +3478,7 @@ export default function Home() {
                       onChange={(event) =>
                         updateRegistrationField("email", event.currentTarget.value)
                       }
-                      placeholder="you@company.com.au"
+                      placeholder="you@company.eu"
                       required
                       type="email"
                       value={registrationDetails.email}
