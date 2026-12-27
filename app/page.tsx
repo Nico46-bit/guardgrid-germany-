@@ -678,6 +678,7 @@ export default function Home() {
   const [activeLegalModal, setActiveLegalModal] = useState<LegalModal | null>(
     null,
   );
+  const [preOnboardingOpen, setPreOnboardingOpen] = useState(false);
   const [partnerRequestSubmitted, setPartnerRequestSubmitted] = useState(false);
   const [registrationPanelMode, setRegistrationPanelMode] = useState<
     "project" | "subcontractor"
@@ -796,6 +797,22 @@ export default function Home() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [activeLegalModal]);
+
+  useEffect(() => {
+    if (!preOnboardingOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setPreOnboardingOpen(false);
+    }
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [preOnboardingOpen]);
 
   function handleRegistration(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -1971,6 +1988,16 @@ export default function Home() {
                 onSubmit={handleRegistration}
                 ref={registrationFormRef}
               >
+                {registrationRole === "Subcontractor" && (
+                  <button
+                    className="mb-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-flyin/60 bg-[#0b132b] px-4 py-3 text-center text-xs font-bold text-flyin shadow-sm transition hover:border-flyin hover:bg-[#111d3b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flyin sm:text-sm"
+                    onClick={() => setPreOnboardingOpen(true)}
+                    type="button"
+                  >
+                    <Icon name="shield" size={17} />
+                    View Technical Pre-Onboarding Checklist (Required Documents)
+                  </button>
+                )}
                 <div className="mb-5">
                   <div
                     aria-label={`Registration step ${registrationStep} of 3`}
@@ -3050,6 +3077,157 @@ export default function Home() {
           with automated document auditing and continuous expiry monitoring.
         </p>
       </footer>
+
+      {preOnboardingOpen && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#030712]/80 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget)
+              setPreOnboardingOpen(false);
+          }}
+        >
+          <section
+            aria-labelledby="pre-onboarding-modal-title"
+            aria-modal="true"
+            className="relative max-h-[calc(100vh-2rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0b132b] text-white shadow-2xl"
+            role="dialog"
+          >
+            <header className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-7">
+              <div>
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-flyin">
+                  Subcontractor compliance
+                </p>
+                <h2
+                  className="mt-1 text-xl font-bold tracking-tight sm:text-2xl"
+                  id="pre-onboarding-modal-title"
+                >
+                  GuardGrid Technical Pre-Onboarding Compliance Checklist
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-white/55">
+                  Required documents and evidence for subcontractor onboarding.
+                </p>
+              </div>
+              <button
+                aria-label="Close technical pre-onboarding checklist"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-white/70 transition hover:border-white/25 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-flyin"
+                onClick={() => setPreOnboardingOpen(false)}
+                type="button"
+              >
+                <Icon name="close" size={19} />
+              </button>
+            </header>
+
+            <div className="space-y-5 p-5 sm:p-7">
+              <article className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                <h3 className="text-base font-bold text-flyin">
+                  1. Mandatory File Rules
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-white/75">
+                  <li>Submit original digital PDFs only.</li>
+                  <li>
+                    PDFs must pass PAdES signature validation where a digital
+                    signature is present.
+                  </li>
+                  <li>No smartphone photos or scans are accepted.</li>
+                  <li>
+                    The registered entity name must match exactly across every
+                    submitted document.
+                  </li>
+                </ul>
+              </article>
+
+              <article className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                <h3 className="text-base font-bold text-flyin">
+                  2. Corporate &amp; Tax Identity
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-white/75">
+                  <li>
+                    German entities: HRB/HRA extract, Gewerbeanmeldung/HWK
+                    registration, Steuernummer and USt-IdNr.
+                  </li>
+                  <li>
+                    EU cross-border entities: an active EU VIES VAT ID and an
+                    official electronic commercial register extract, such as
+                    KRS or ONRC.
+                  </li>
+                </ul>
+              </article>
+
+              <article className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                <h3 className="text-base font-bold text-flyin">
+                  3. German Fiscal, Social &amp; Insurance Clearance
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-white/75">
+                  <li>
+                    Freistellungsbescheinigung (§ 48b EStG), valid for the
+                    onboarding period.
+                  </li>
+                  <li>
+                    Public &amp; Operational Liability (Betriebshaftpflicht)
+                    coverage of at least €10M EUR, explicitly stating territorial
+                    coverage in Germany (Geltungsbereich Deutschland).
+                  </li>
+                  <li>
+                    Krankenkasse Unbedenklichkeitsbescheinigung issued within
+                    the last 30 days.
+                  </li>
+                  <li>SOKA-BAU clearance.</li>
+                  <li>BG occupational accident insurance evidence.</li>
+                </ul>
+              </article>
+
+              <article className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                <h3 className="text-base font-bold text-flyin">
+                  4. Personnel &amp; Posted Worker Dossier (Per Operative)
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-white/75">
+                  <li>Valid EU ID or passport for every operative.</li>
+                  <li>
+                    Form A1, plus the latest social security payment receipt and
+                    a digital sworn declaration when the A1 is not digital.
+                  </li>
+                  <li>
+                    Vander Elst Visa for non-EU nationals employed by EU firms.
+                  </li>
+                  <li>MiLoG/AEntG/Tarifvertrag compliance evidence.</li>
+                  <li>
+                    Applicable trade and HSE safety certifications, including
+                    ISO 9606, SCC/VCA and BG/TÜV qualifications.
+                  </li>
+                </ul>
+              </article>
+
+              <article className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                <h3 className="text-base font-bold text-flyin">
+                  5. GDPR &amp; Data Sovereignty
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-white/75">
+                  GuardGrid uses AES-256 encryption on Frankfurt servers.
+                  Worker files remain hidden until the subcontractor explicitly
+                  clicks &quot;Authorize Dossier Access&quot;.
+                </p>
+              </article>
+            </div>
+
+            <footer className="flex flex-col-reverse gap-3 border-t border-white/10 px-5 py-5 sm:flex-row sm:justify-end sm:px-7">
+              <button
+                className="min-h-11 rounded-lg border border-white/15 px-5 text-sm font-bold text-white/80 transition hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-flyin"
+                onClick={() => setPreOnboardingOpen(false)}
+                type="button"
+              >
+                Close
+              </button>
+              <button
+                className="min-h-11 rounded-lg bg-flyin px-5 text-sm font-bold text-ink transition hover:bg-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flyin"
+                onClick={() => window.print()}
+                type="button"
+              >
+                Print / Save as PDF
+              </button>
+            </footer>
+          </section>
+        </div>
+      )}
 
       {activeLegalModal && (
         <div
