@@ -1669,7 +1669,7 @@ export default function Home() {
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p className="text-[0.68rem] font-extrabold tracking-[0.14em] text-flyin">
-                  PRE-REGISTERED CREWS READY FOR HAMBURG
+                  PRE-REGISTERED CREWS READY FOR GERMANY Q1
                 </p>
                 <h3 className="mt-2 text-xl font-bold text-ink">
                   Live Early Access registrations
@@ -2145,12 +2145,12 @@ export default function Home() {
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-ink">
                   {registrationRole === "Subcontractor"
-                    ? "Hamburg Priority Waitlist confirmed"
+                    ? "Germany Priority Waitlist confirmed"
                     : "You&apos;re on your way"}
                 </h3>
                 <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
                   {registrationRole === "Subcontractor"
-                    ? "Your company is now registered on the Hamburg Priority Waitlist with free lifetime verification."
+                    ? "Your company is now registered on the Germany Priority Waitlist with free lifetime verification."
                     : `Your ${registrationRole.toLowerCase()} registration details have been captured. Our team will be in touch.`}
                 </p>
                 <button
@@ -2172,13 +2172,13 @@ export default function Home() {
                 >
                   <div>
                     <p className="text-[0.68rem] font-extrabold tracking-[0.14em] text-flyin">
-                      EARLY ACCESS / HAMBURG Q1 PRIORITY WAITLIST
+                      EARLY ACCESS / GERMANY Q1 PRIORITY WAITLIST
                     </p>
                     <h3 className="mt-2 text-lg font-bold text-ink">
                       Register your company
                     </h3>
                     <p className="mt-1 text-xs leading-5 text-slate-500">
-                      Join the priority waitlist for Hamburg Q1 availability.
+                      Join the priority waitlist for Germany Q1 availability.
                     </p>
                   </div>
                   <label className="block">
@@ -2322,7 +2322,7 @@ export default function Home() {
                   >
                     {earlyAccessSubmitting
                       ? "Registering..."
-                      : "Join Hamburg Priority Waitlist"}
+                      : "Join Germany Priority Waitlist"}
                     <Icon name="arrow" size={16} />
                   </button>
                   <p className="text-center text-[0.68rem] leading-5 text-slate-400">
