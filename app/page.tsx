@@ -853,55 +853,84 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
+    let channel: ReturnType<
+      NonNullable<typeof supabase>["channel"]
+    > | null = null;
 
     async function loadWaitlist() {
-      const { data, error } = await supabase
-        .from("subcontractor_waitlist")
-        .select("specialisation,country,crew_size,created_at")
-        .eq("approved", true)
-        .order("created_at", { ascending: false })
-        .limit(12);
-
-      if (!active) return;
-      if (error) {
+      if (!supabase) {
         setWaitlistError("Pre-registered crews could not be loaded.");
         setWaitlistLoading(false);
         return;
       }
 
-      setWaitlistRecords((data ?? []) as WaitlistRecord[]);
-      setWaitlistLoading(false);
+      try {
+        const { data, error } = await supabase
+          .from("subcontractor_waitlist")
+          .select("specialisation,country,crew_size,created_at")
+          .eq("approved", true)
+          .order("created_at", { ascending: false })
+          .limit(12);
+
+        if (!active) return;
+        if (error) throw error;
+
+        setWaitlistRecords((data ?? []) as WaitlistRecord[]);
+        setWaitlistError("");
+      } catch {
+        if (active) {
+          setWaitlistError("Pre-registered crews could not be loaded.");
+        }
+      } finally {
+        if (active) setWaitlistLoading(false);
+      }
     }
 
     loadWaitlist();
 
-    const channel = supabase
-      .channel("subcontractor_waitlist_changes")
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "subcontractor_waitlist",
-        },
-        (payload) => {
-          const record = payload.new as WaitlistRecord;
-          setWaitlistRecords((current) => [
+    if (supabase) {
+      try {
+        channel = supabase
+          .channel("subcontractor_waitlist_changes")
+          .on(
+            "postgres_changes",
             {
-              specialisation: record.specialisation,
-              country: record.country,
-              crew_size: record.crew_size,
-              created_at: record.created_at,
+              event: "INSERT",
+              schema: "public",
+              table: "subcontractor_waitlist",
             },
-            ...current,
-          ].slice(0, 12));
-        },
-      )
-      .subscribe();
+            (payload) => {
+              const record = payload.new as WaitlistRecord & {
+                approved?: boolean;
+              };
+              if (record.approved !== true) return;
+
+              setWaitlistRecords((current) =>
+                [
+                  {
+                    specialisation: record.specialisation,
+                    country: record.country,
+                    crew_size: record.crew_size,
+                    created_at: record.created_at,
+                  },
+                  ...current,
+                ].slice(0, 12),
+              );
+            },
+          )
+          .subscribe();
+      } catch {
+        if (active) {
+          setWaitlistError("Pre-registered crews could not be loaded.");
+        }
+      }
+    }
 
     return () => {
       active = false;
-      void supabase.removeChannel(channel);
+      if (supabase && channel) {
+        void supabase.removeChannel(channel);
+      }
     };
   }, []);
 
@@ -918,25 +947,39 @@ export default function Home() {
     setEarlyAccessError("");
     setEarlyAccessSubmitting(true);
 
-    const crewSize = Number(earlyAccessDetails.crew_size);
-    const { error } = await supabase.from("subcontractor_waitlist").insert({
-      company_name: earlyAccessDetails.company_name.trim(),
-      country: earlyAccessDetails.country,
-      specialisation: earlyAccessDetails.specialisation,
-      crew_size: crewSize,
-      email: earlyAccessDetails.email.trim(),
-      phone: earlyAccessDetails.phone.trim() || null,
-    });
+    try {
+      if (!supabase) {
+        throw new Error("Supabase is not configured.");
+      }
 
-    setEarlyAccessSubmitting(false);
-    if (error) {
+      const crewSize = Number(earlyAccessDetails.crew_size);
+      const { error } = await supabase
+        .from("subcontractor_waitlist")
+        .insert({
+          company_name: earlyAccessDetails.company_name.trim(),
+          country: earlyAccessDetails.country,
+          specialisation: earlyAccessDetails.specialisation,
+          crew_size: crewSize,
+          email: earlyAccessDetails.email.trim(),
+          phone: earlyAccessDetails.phone.trim() || null,
+        });
+
+      if (error) throw error;
+      setSubmitted(true);
+    } catch {
       setEarlyAccessError(
         "We could not register your company right now. Please try again.",
       );
-      return;
+    } finally {
+      setEarlyAccessSubmitting(false);
     }
+  }
 
-    setSubmitted(true);
+  function updateEarlyAccessField<K extends keyof EarlyAccessDetails>(
+    field: K,
+    value: EarlyAccessDetails[K],
+  ) {
+    setEarlyAccessDetails((current) => ({ ...current, [field]: value }));
   }
 
   function validateRegistrationStep(
@@ -2191,10 +2234,10 @@ export default function Home() {
                       className="registration-input"
                       name="company_name"
                       onChange={(event) =>
-                        setEarlyAccessDetails((current) => ({
-                          ...current,
-                          company_name: event.currentTarget.value,
-                        }))
+                        updateEarlyAccessField(
+                          "company_name",
+                          event.currentTarget.value,
+                        )
                       }
                       placeholder="Registered business name"
                       required
@@ -2209,10 +2252,10 @@ export default function Home() {
                       className="registration-input"
                       name="country"
                       onChange={(event) =>
-                        setEarlyAccessDetails((current) => ({
-                          ...current,
-                          country: event.currentTarget.value,
-                        }))
+                        updateEarlyAccessField(
+                          "country",
+                          event.currentTarget.value,
+                        )
                       }
                       required
                       value={earlyAccessDetails.country}
@@ -2236,10 +2279,10 @@ export default function Home() {
                       className="registration-input"
                       name="specialisation"
                       onChange={(event) =>
-                        setEarlyAccessDetails((current) => ({
-                          ...current,
-                          specialisation: event.currentTarget.value,
-                        }))
+                        updateEarlyAccessField(
+                          "specialisation",
+                          event.currentTarget.value,
+                        )
                       }
                       required
                       value={earlyAccessDetails.specialisation}
@@ -2261,10 +2304,10 @@ export default function Home() {
                       min="1"
                       name="crew_size"
                       onChange={(event) =>
-                        setEarlyAccessDetails((current) => ({
-                          ...current,
-                          crew_size: event.currentTarget.value,
-                        }))
+                        updateEarlyAccessField(
+                          "crew_size",
+                          event.currentTarget.value,
+                        )
                       }
                       required
                       step="1"
@@ -2281,10 +2324,10 @@ export default function Home() {
                       className="registration-input"
                       name="email"
                       onChange={(event) =>
-                        setEarlyAccessDetails((current) => ({
-                          ...current,
-                          email: event.currentTarget.value,
-                        }))
+                        updateEarlyAccessField(
+                          "email",
+                          event.currentTarget.value,
+                        )
                       }
                       placeholder="you@company.eu"
                       required
@@ -2301,10 +2344,10 @@ export default function Home() {
                       className="registration-input"
                       name="phone"
                       onChange={(event) =>
-                        setEarlyAccessDetails((current) => ({
-                          ...current,
-                          phone: event.currentTarget.value,
-                        }))
+                        updateEarlyAccessField(
+                          "phone",
+                          event.currentTarget.value,
+                        )
                       }
                       placeholder="+49..."
                       type="tel"
