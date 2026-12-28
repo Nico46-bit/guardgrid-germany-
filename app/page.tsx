@@ -955,20 +955,24 @@ export default function Home() {
       const crewSize = Number(earlyAccessDetails.crew_size);
       const { error } = await supabase
         .from("subcontractor_waitlist")
-        .insert({
-          company_name: earlyAccessDetails.company_name.trim(),
-          country: earlyAccessDetails.country,
-          specialisation: earlyAccessDetails.specialisation,
-          crew_size: crewSize,
-          email: earlyAccessDetails.email.trim(),
-          phone: earlyAccessDetails.phone.trim() || null,
-        });
+        .insert([
+          {
+            company_name: earlyAccessDetails.company_name.trim(),
+            country: earlyAccessDetails.country,
+            specialisation: earlyAccessDetails.specialisation,
+            crew_size: crewSize,
+            email: earlyAccessDetails.email.trim(),
+            phone: earlyAccessDetails.phone.trim() || null,
+          },
+        ]);
 
       if (error) throw error;
       setSubmitted(true);
-    } catch {
+    } catch (error) {
       setEarlyAccessError(
-        "We could not register your company right now. Please try again.",
+        error instanceof Error
+          ? error.message
+          : "We could not register your company right now. Please try again.",
       );
     } finally {
       setEarlyAccessSubmitting(false);
