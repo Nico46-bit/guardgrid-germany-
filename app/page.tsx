@@ -858,6 +858,7 @@ export default function Home() {
       const { data, error } = await supabase
         .from("subcontractor_waitlist")
         .select("specialisation,country,crew_size,created_at")
+        .eq("approved", true)
         .order("created_at", { ascending: false })
         .limit(12);
 
