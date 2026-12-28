@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { SendHorizontal, Sparkles } from "lucide-react";
+import { supabase } from "../lib/supabase/client";
 
 type IconName =
   | "plane"
@@ -39,6 +40,28 @@ type RegistrationDetails = {
   annualSpend: string;
   tierOneContractor: boolean;
 };
+
+type EarlyAccessDetails = {
+  company_name: string;
+  country: string;
+  specialisation: string;
+  crew_size: string;
+  email: string;
+  phone: string;
+};
+
+type WaitlistRecord = {
+  specialisation: string;
+  country: string;
+  crew_size: number;
+  created_at: string;
+};
+
+function isSubcontractorRole(
+  role: "Subcontractor" | "Principal",
+): boolean {
+  return role === "Subcontractor";
+}
 
 type LegalModal = "impressum" | "terms" | "privacy" | "gdpr";
 
@@ -696,6 +719,20 @@ export default function Home() {
     "Subcontractor" | "Megaproject"
   >("Subcontractor");
   const [submitted, setSubmitted] = useState(false);
+  const [earlyAccessDetails, setEarlyAccessDetails] =
+    useState<EarlyAccessDetails>({
+      company_name: "",
+      country: "",
+      specialisation: "",
+      crew_size: "",
+      email: "",
+      phone: "",
+    });
+  const [earlyAccessError, setEarlyAccessError] = useState("");
+  const [earlyAccessSubmitting, setEarlyAccessSubmitting] = useState(false);
+  const [waitlistRecords, setWaitlistRecords] = useState<WaitlistRecord[]>([]);
+  const [waitlistLoading, setWaitlistLoading] = useState(true);
+  const [waitlistError, setWaitlistError] = useState("");
   const [registrationStep, setRegistrationStep] = useState(1);
   const [registrationError, setRegistrationError] = useState("");
   const [registrationErrors, setRegistrationErrors] = useState<
@@ -814,9 +851,90 @@ export default function Home() {
     };
   }, [preOnboardingOpen]);
 
+  useEffect(() => {
+    let active = true;
+
+    async function loadWaitlist() {
+      const { data, error } = await supabase
+        .from("subcontractor_waitlist")
+        .select("specialisation,country,crew_size,created_at")
+        .order("created_at", { ascending: false })
+        .limit(12);
+
+      if (!active) return;
+      if (error) {
+        setWaitlistError("Pre-registered crews could not be loaded.");
+        setWaitlistLoading(false);
+        return;
+      }
+
+      setWaitlistRecords((data ?? []) as WaitlistRecord[]);
+      setWaitlistLoading(false);
+    }
+
+    loadWaitlist();
+
+    const channel = supabase
+      .channel("subcontractor_waitlist_changes")
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "subcontractor_waitlist",
+        },
+        (payload) => {
+          const record = payload.new as WaitlistRecord;
+          setWaitlistRecords((current) => [
+            {
+              specialisation: record.specialisation,
+              country: record.country,
+              crew_size: record.crew_size,
+              created_at: record.created_at,
+            },
+            ...current,
+          ].slice(0, 12));
+        },
+      )
+      .subscribe();
+
+    return () => {
+      active = false;
+      void supabase.removeChannel(channel);
+    };
+  }, []);
+
   function handleRegistration(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!validateRegistrationStep(event.currentTarget)) return;
+    setSubmitted(true);
+  }
+
+  async function handleEarlyAccessRegistration(
+    event: FormEvent<HTMLFormElement>,
+  ) {
+    event.preventDefault();
+    setEarlyAccessError("");
+    setEarlyAccessSubmitting(true);
+
+    const crewSize = Number(earlyAccessDetails.crew_size);
+    const { error } = await supabase.from("subcontractor_waitlist").insert({
+      company_name: earlyAccessDetails.company_name.trim(),
+      country: earlyAccessDetails.country,
+      specialisation: earlyAccessDetails.specialisation,
+      crew_size: crewSize,
+      email: earlyAccessDetails.email.trim(),
+      phone: earlyAccessDetails.phone.trim() || null,
+    });
+
+    setEarlyAccessSubmitting(false);
+    if (error) {
+      setEarlyAccessError(
+        "We could not register your company right now. Please try again.",
+      );
+      return;
+    }
+
     setSubmitted(true);
   }
 
@@ -1546,6 +1664,68 @@ export default function Home() {
               </p>
             )}
           </div>
+
+          <div className="mt-12">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[0.68rem] font-extrabold tracking-[0.14em] text-flyin">
+                  PRE-REGISTERED CREWS READY FOR HAMBURG
+                </p>
+                <h3 className="mt-2 text-xl font-bold text-ink">
+                  Live Early Access registrations
+                </h3>
+              </div>
+              <p className="text-xs text-slate-500">
+                Company identities remain private.
+              </p>
+            </div>
+
+            {waitlistLoading ? (
+              <p className="mt-5 text-sm text-slate-500">
+                Loading pre-registered crews...
+              </p>
+            ) : waitlistError ? (
+              <p className="mt-5 text-sm text-rose-600" role="alert">
+                {waitlistError}
+              </p>
+            ) : waitlistRecords.length === 0 ? (
+              <p className="mt-5 rounded-xl border border-slate-200 bg-white px-5 py-6 text-sm text-slate-500">
+                No crews have pre-registered yet.
+              </p>
+            ) : (
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {waitlistRecords.map((record, index) => (
+                  <article
+                    className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                    key={`${record.created_at}-${record.specialisation}-${index}`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+                        {record.specialisation}
+                      </span>
+                      <span className="text-xs font-semibold text-slate-500">
+                        {record.country}
+                      </span>
+                    </div>
+                    <p className="mt-4 text-2xl font-extrabold text-ink">
+                      {record.crew_size}{" "}
+                      <span className="text-sm font-semibold text-slate-500">
+                        crew members
+                      </span>
+                    </p>
+                    <p className="mt-3 text-xs text-slate-500">
+                      Registered{" "}
+                      {new Date(record.created_at).toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -1964,11 +2144,14 @@ export default function Home() {
                   <Icon name="check" size={27} />
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-ink">
-                  You&apos;re on your way
+                  {registrationRole === "Subcontractor"
+                    ? "Hamburg Priority Waitlist confirmed"
+                    : "You&apos;re on your way"}
                 </h3>
                 <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
-                  Your {registrationRole.toLowerCase()} registration details
-                  have been captured. Our team will be in touch.
+                  {registrationRole === "Subcontractor"
+                    ? "Your company is now registered on the Hamburg Priority Waitlist with free lifetime verification."
+                    : `Your ${registrationRole.toLowerCase()} registration details have been captured. Our team will be in touch.`}
                 </p>
                 <button
                   className="button-outline mt-6"
@@ -1982,6 +2165,171 @@ export default function Home() {
                 </button>
               </div>
             ) : (
+              isSubcontractorRole(registrationRole) ? (
+                <form
+                  className="mt-6 space-y-4"
+                  onSubmit={handleEarlyAccessRegistration}
+                >
+                  <div>
+                    <p className="text-[0.68rem] font-extrabold tracking-[0.14em] text-flyin">
+                      EARLY ACCESS / HAMBURG Q1 PRIORITY WAITLIST
+                    </p>
+                    <h3 className="mt-2 text-lg font-bold text-ink">
+                      Register your company
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                      Join the priority waitlist for Hamburg Q1 availability.
+                    </p>
+                  </div>
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold text-slate-700">
+                      COMPANY NAME <span className="text-rose-600">*</span>
+                    </span>
+                    <input
+                      autoComplete="organization"
+                      className="registration-input"
+                      name="company_name"
+                      onChange={(event) =>
+                        setEarlyAccessDetails((current) => ({
+                          ...current,
+                          company_name: event.currentTarget.value,
+                        }))
+                      }
+                      placeholder="Registered business name"
+                      required
+                      value={earlyAccessDetails.company_name}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold text-slate-700">
+                      COUNTRY <span className="text-rose-600">*</span>
+                    </span>
+                    <select
+                      className="registration-input"
+                      name="country"
+                      onChange={(event) =>
+                        setEarlyAccessDetails((current) => ({
+                          ...current,
+                          country: event.currentTarget.value,
+                        }))
+                      }
+                      required
+                      value={earlyAccessDetails.country}
+                    >
+                      <option disabled value="">Select country</option>
+                      <option>Poland</option>
+                      <option>Romania</option>
+                      <option>Croatia</option>
+                      <option>Lithuania</option>
+                      <option>Latvia</option>
+                      <option>Czech Republic</option>
+                      <option>Germany</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold text-slate-700">
+                      SPECIALISATION <span className="text-rose-600">*</span>
+                    </span>
+                    <select
+                      className="registration-input"
+                      name="specialisation"
+                      onChange={(event) =>
+                        setEarlyAccessDetails((current) => ({
+                          ...current,
+                          specialisation: event.currentTarget.value,
+                        }))
+                      }
+                      required
+                      value={earlyAccessDetails.specialisation}
+                    >
+                      <option disabled value="">Select specialisation</option>
+                      <option>Civil</option>
+                      <option>Mechanical</option>
+                      <option>Electrical</option>
+                      <option>Renewables</option>
+                      <option>Offshore &amp; Marine</option>
+                    </select>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold text-slate-700">
+                      CREW SIZE <span className="text-rose-600">*</span>
+                    </span>
+                    <input
+                      className="registration-input"
+                      min="1"
+                      name="crew_size"
+                      onChange={(event) =>
+                        setEarlyAccessDetails((current) => ({
+                          ...current,
+                          crew_size: event.currentTarget.value,
+                        }))
+                      }
+                      required
+                      step="1"
+                      type="number"
+                      value={earlyAccessDetails.crew_size}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold text-slate-700">
+                      EMAIL <span className="text-rose-600">*</span>
+                    </span>
+                    <input
+                      autoComplete="email"
+                      className="registration-input"
+                      name="email"
+                      onChange={(event) =>
+                        setEarlyAccessDetails((current) => ({
+                          ...current,
+                          email: event.currentTarget.value,
+                        }))
+                      }
+                      placeholder="you@company.eu"
+                      required
+                      type="email"
+                      value={earlyAccessDetails.email}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold text-slate-700">
+                      PHONE <span className="font-normal text-slate-400">(optional)</span>
+                    </span>
+                    <input
+                      autoComplete="tel"
+                      className="registration-input"
+                      name="phone"
+                      onChange={(event) =>
+                        setEarlyAccessDetails((current) => ({
+                          ...current,
+                          phone: event.currentTarget.value,
+                        }))
+                      }
+                      placeholder="+49..."
+                      type="tel"
+                      value={earlyAccessDetails.phone}
+                    />
+                  </label>
+                  {earlyAccessError && (
+                    <p className="text-sm text-rose-600" role="alert">
+                      {earlyAccessError}
+                    </p>
+                  )}
+                  <button
+                    className="button-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+                    disabled={earlyAccessSubmitting}
+                    type="submit"
+                  >
+                    {earlyAccessSubmitting
+                      ? "Registering..."
+                      : "Join Hamburg Priority Waitlist"}
+                    <Icon name="arrow" size={16} />
+                  </button>
+                  <p className="text-center text-[0.68rem] leading-5 text-slate-400">
+                    Free lifetime verification is included with Early Access.
+                  </p>
+                </form>
+              ) : (
               <form
                 className="mt-6"
                 noValidate
@@ -2629,6 +2977,7 @@ export default function Home() {
                   .
                 </p>
               </form>
+              )
             )}
           </div>
         </div>
