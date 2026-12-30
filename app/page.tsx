@@ -969,10 +969,11 @@ export default function Home() {
       if (error) throw error;
       setSubmitted(true);
     } catch (error) {
+      const supabaseError = error as { message?: string };
       setEarlyAccessError(
-        error instanceof Error
-          ? error.message
-          : "We could not register your company right now. Please try again.",
+        supabaseError?.message ||
+          JSON.stringify(error) ||
+          "Unknown Supabase error",
       );
     } finally {
       setEarlyAccessSubmitting(false);
