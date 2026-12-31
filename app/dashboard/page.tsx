@@ -34,8 +34,8 @@ const workers: Worker[] = [
     id: "W-1044",
     safetyCert: "BG-DGUV-44102 · C6",
     safetyCertStatus: "Action Required",
-    expiry: "2027-01-15",
-    a1SccCert: "A1-EU-77412",
+    expiry: "2027-01-19",
+    a1SccCert: "SCC-DE-77412",
     a1SccStatus: "Verified",
     auditStatus: "Action Required",
     auditNote: "Safety certificate renewal evidence missing",
@@ -48,7 +48,7 @@ const workers: Worker[] = [
     id: "W-1042",
     safetyCert: "TÜV-98210 · Welder",
     safetyCertStatus: "Expiring Soon",
-    expiry: "2027-02-10",
+    expiry: "2027-02-15",
     a1SccCert: "SCC-DE-55910",
     a1SccStatus: "Verified",
     auditStatus: "Verified",
@@ -62,9 +62,9 @@ const workers: Worker[] = [
     id: "W-1046",
     safetyCert: "BG-DGUV-58314 · Scaffolding",
     safetyCertStatus: "Expiring Soon",
-    expiry: "2027-03-08",
-    a1SccCert: "A1-EU-77413",
-    a1SccStatus: "Expiring Soon",
+    expiry: "2027-03-22",
+    a1SccCert: "SCC-DE-77413",
+    a1SccStatus: "Verified",
     auditStatus: "Verified",
     auditNote: "Scaffold inspection logged — Section 4",
     auditAt: "2027-01-04 16:31",
@@ -77,7 +77,7 @@ const workers: Worker[] = [
     safetyCert: "TÜV-92734 · Supervisor",
     safetyCertStatus: "Verified",
     expiry: "2027-12-12",
-    a1SccCert: "A1-EU-77414",
+    a1SccCert: "SCC-DE-77414",
     a1SccStatus: "Verified",
     auditStatus: "Verified",
     auditNote: "Site induction signed — North Sea Hub",
@@ -91,7 +91,7 @@ const workers: Worker[] = [
     safetyCert: "TÜV-98421 · Rigger",
     safetyCertStatus: "Verified",
     expiry: "2027-11-02",
-    a1SccCert: "A1-EU-77415",
+    a1SccCert: "SCC-DE-77415",
     a1SccStatus: "Verified",
     auditStatus: "Verified",
     auditNote: "Lift plan countersigned",
@@ -105,7 +105,7 @@ const workers: Worker[] = [
     safetyCert: "BG-DGUV-66311 · Electrical",
     safetyCertStatus: "Verified",
     expiry: "2027-10-15",
-    a1SccCert: "A1-EU-77416",
+    a1SccCert: "SCC-DE-77416",
     a1SccStatus: "Verified",
     auditStatus: "Verified",
     auditNote: "Isolation and lockout record uploaded",
@@ -118,11 +118,11 @@ const workers: Worker[] = [
     id: "W-1047",
     safetyCert: "TÜV-44218 · Mechanical",
     safetyCertStatus: "Verified",
-    expiry: "2027-06-21",
+    expiry: "2027-04-02",
     a1SccCert: "SCC-DE-55911",
-    a1SccStatus: "Action Required",
-    auditStatus: "Action Required",
-    auditNote: "SCC re-verification requested",
+    a1SccStatus: "Expiring Soon",
+    auditStatus: "Expiring Soon",
+    auditNote: "SCC renewal evidence due before mobilisation",
     auditAt: "2027-01-03 09:14",
     registryStatus: "Re-check pending",
   },
@@ -133,7 +133,7 @@ const workers: Worker[] = [
     safetyCert: "BG-DGUV-89127 · Grid",
     safetyCertStatus: "Verified",
     expiry: "2027-12-03",
-    a1SccCert: "A1-EU-77418",
+    a1SccCert: "SCC-DE-77418",
     a1SccStatus: "Verified",
     auditStatus: "Verified",
     auditNote: "Fitness-for-duty declaration submitted",
@@ -147,7 +147,8 @@ const ticketAlerts = [
     name: "Lukas Weber",
     ticket: "BG-DGUV-44102 · Mobile crane safety cert",
     window: "30-day window",
-    days: 18,
+    days: 15,
+    status: "Action Required",
     notification: "SMS + Push escalated to crew supervisor",
     color: "red",
   },
@@ -156,6 +157,7 @@ const ticketAlerts = [
     ticket: "TÜV-98210 · Welder safety cert",
     window: "60-day window",
     days: 42,
+    status: "Expiring Soon",
     notification: "SMS Reminder Dispatched",
     color: "amber",
   },
@@ -164,6 +166,7 @@ const ticketAlerts = [
     ticket: "BG-DGUV-58314 · Scaffolding safety cert",
     window: "90-day window",
     days: 77,
+    status: "Expiring Soon",
     notification: "Push notification scheduled",
     color: "blue",
   },
@@ -172,6 +175,7 @@ const ticketAlerts = [
     ticket: "SCC-DE-55911 · SCC safety cert",
     window: "90-day window",
     days: 88,
+    status: "Expiring Soon",
     notification: "Push notification scheduled",
     color: "blue",
   },
@@ -224,8 +228,8 @@ const allowances = [
     status: "Applied",
   },
   {
-    title: "EU Posted Worker accommodation allowance",
-    detail: "Accommodation support for cross-border posted workers",
+    title: "Out-of-Region Montage Accommodation Allowance",
+    detail: "Accommodation support for domestic German crews deployed away from their home base",
     amount: "€1,488.00",
     calculation: "€186.00/wk × 8",
     status: "Pending sign-off",
@@ -259,7 +263,7 @@ const operations = [
     title: "Chemical Plant Steam Cracker Turnaround",
     principal: "Ludwigshafen Industrial Park · Rhine-Neckar",
     stage: "Deployed" as Stage,
-    start: "2027-04-12",
+    start: "2026-12-28",
     duration: "18 days",
     crew: 5,
   },
@@ -307,9 +311,9 @@ const tarifvertragFrameworks: Record<
 };
 
 const inductions = [
-  { name: "Elena Petrova", role: "Crew Supervisor", oersted: 100, tennet: 70, basf: 40 },
+  { name: "Elena Petrova", role: "Crew Supervisor", oersted: 100, tennet: 85, basf: 40 },
   { name: "Tomasz Nowak", role: "Rigger · Advanced", oersted: 100, tennet: 100, basf: 40 },
-  { name: "Jonas Becker", role: "Electrician · Grid Systems", oersted: 100, tennet: 70, basf: 15 },
+  { name: "Jonas Becker", role: "Electrician · Grid Systems", oersted: 100, tennet: 85, basf: 15 },
   { name: "Stefan Richter", role: "Scaffolder · Intermediate", oersted: 85, tennet: 100, basf: 40 },
 ];
 
@@ -437,8 +441,8 @@ function ComplianceHub() {
   const [filter, setFilter] = useState<Filter>("All");
   const filters: { label: string; value: Filter }[] = [
     { label: `All ${workers.length}`, value: "All" },
-    { label: "Action Required 2", value: "Action Required" },
-    { label: "Expiring Soon 2", value: "Expiring Soon" },
+    { label: "Action Required 1", value: "Action Required" },
+    { label: "Expiring Soon 3", value: "Expiring Soon" },
     { label: "Verified 4", value: "Verified" },
   ];
   const filteredWorkers = workers.filter((worker) => {
@@ -457,7 +461,7 @@ function ComplianceHub() {
       <SectionHeading
         icon="shield"
         title="Compliance & Verification Hub"
-        detail="BG / TÜV safety certificates, A1 / SCC** certificates, and a digital audit trail per worker."
+        detail="BG / TÜV safety certificates, SCC certificates, and a digital audit trail per worker."
       />
       <div className="border-b border-white/10 px-5 py-3 sm:px-6">
         <div aria-label="Filter by status" className="inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-white/10 bg-[#0b1429] p-1" role="group">
@@ -479,7 +483,7 @@ function ComplianceHub() {
           <caption className="sr-only">Worker certification status, sortable by column</caption>
           <thead className="bg-[#0b1429] text-[0.68rem] uppercase tracking-wide text-white/45">
             <tr>
-              {["Worker", "BG / TÜV Safety Cert", "Expires", "A1 / SCC** Cert", "Digital audit trail", "Registry & Audit"].map((heading) => (
+              {["Worker", "BG / TÜV Safety Cert", "Expires", "SCC Cert", "Digital audit trail", "Registry & Audit"].map((heading) => (
                 <th className="px-4 py-3 font-bold" key={heading} scope="col">{heading}</th>
               ))}
             </tr>
@@ -553,7 +557,10 @@ function PredictiveExpiry() {
                 </div>
                 <div className="flex items-center justify-between gap-3 sm:justify-end">
                   <Badge tone={alert.color === "red" ? "red" : alert.color === "amber" ? "amber" : "blue"}>{alert.window}</Badge>
-                  <span className="whitespace-nowrap text-xs font-bold text-white">Expires in {alert.days} Days</span>
+                  <div className="flex items-center gap-2">
+                    <Badge tone={alert.status === "Action Required" ? "red" : "amber"}>{alert.status}</Badge>
+                    <span className="whitespace-nowrap text-xs font-bold text-white">Expires in {alert.days} Days</span>
+                  </div>
                 </div>
               </li>
             ))}
@@ -818,7 +825,9 @@ function InductionsPanel() {
                 <td className="px-5 py-4"><p className="font-bold text-white">{worker.name}</p><p className="mt-1 text-white/50">{worker.role}</p></td>
                 {[worker.oersted, worker.tennet, worker.basf].map((value, index) => {
                   const ready = value === 100;
-                  const status = value === 100 ? "100% — Ready" : value === 70 ? "Pending — Needs SCC** Match" : value === 15 ? "15% — BG Medical G41 Required" : value === 85 ? "85% — Final Module" : `${value}%`;
+                  const status = index === 1 && (worker.name === "Elena Petrova" || worker.name === "Jonas Becker")
+                    ? "85% — Grid Switching Briefing Pending"
+                    : value === 100 ? "100% — Ready" : value === 70 ? "Pending — Needs SCC** Match" : value === 15 ? "15% — BG Medical G41 Required" : value === 85 ? "85% — Final Module" : `${value}%`;
                   return <td className="min-w-36 px-5 py-4" key={`${worker.name}-${index}`}><div className="mb-2 flex justify-between gap-2"><span className={`text-[0.65rem] ${ready ? "text-emerald-300" : value === 15 ? "text-rose-300" : "text-amber-300"}`}>{status}</span><span className="text-[0.65rem] text-white/35">{value}</span></div><ProgressBar label={`${worker.name} ${["Ørsted", "TenneT", "BASF"][index]} induction progress`} value={value} /></td>;
                 })}
               </tr>
@@ -836,7 +845,7 @@ function CrewOverview() {
   ).length;
   const metrics = [
     { label: "Active deployments", value: "1", note: "1 active on site · 3 in mobilisation pipeline", icon: "briefcase" as const, tone: "blue" },
-    { label: "Verified workers", value: "4 / 8", note: "BG / TÜV Safety Cert and A1 / SCC** Cert both current", icon: "users" as const, tone: "green" },
+    { label: "Verified workers", value: "4 / 8", note: "BG / TÜV Safety Cert and SCC Cert both verified", icon: "users" as const, tone: "green" },
     { label: "Pending cert renewals", value: "4", note: "Flagged before principal compliance cut-off", icon: "clock" as const, tone: "amber" },
     { label: "Active project matches", value: activeProjectMatches, note: "Principal opportunities currently open", icon: "search" as const, tone: "orange" },
   ];
