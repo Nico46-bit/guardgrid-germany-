@@ -246,6 +246,10 @@ const operations = [
     start: "2027-02-10",
     duration: "10 days",
     crew: 6,
+    contactName: "Maren Hoffmann",
+    contactRole: "Procurement Lead",
+    contactEmail: "maren.hoffmann@northseawind.de",
+    contactPhone: "+49 40 3021 8830",
   },
   {
     id: "MOB-2284",
@@ -256,6 +260,10 @@ const operations = [
     start: "2027-03-01",
     duration: "21 days",
     crew: 8,
+    contactName: "Jan Richter",
+    contactRole: "Commercial & Procurement Manager",
+    contactEmail: "jan.richter@hhportlogistics.de",
+    contactPhone: "+49 40 7412 6500",
   },
   {
     id: "MOB-2270",
@@ -266,6 +274,10 @@ const operations = [
     start: "2026-12-28",
     duration: "18 days",
     crew: 5,
+    contactName: "Sabine Keller",
+    contactRole: "Turnaround Procurement Lead",
+    contactEmail: "sabine.keller@ludwigshafen-industrial.de",
+    contactPhone: "+49 621 4482 190",
   },
   {
     id: "MOB-2255",
@@ -276,6 +288,10 @@ const operations = [
     start: "2027-05-03",
     duration: "16 days",
     crew: 8,
+    contactName: "Martin Vogel",
+    contactRole: "Principal Contracting Director",
+    contactEmail: "martin.vogel@suedlink-procurement.de",
+    contactPhone: "+49 511 2035 774",
   },
 ];
 
@@ -286,7 +302,7 @@ const tarifvertragFrameworks: Record<
   "offshore-wind": {
     title: "Offshore Wind Tarifvertrag Framework",
     detail: "IG Metall scales for offshore construction, installation and maintenance",
-    reference: "MiLoG minimum · AEntG posted-worker checks · IG Metall Tarifvertrag",
+    reference: "MiLoG minimum · Regional Auslöse rules · IG Metall Tarifvertrag",
   },
   "grid-hvdc": {
     title: "Grid & HVDC Tarifvertrag Framework",
@@ -321,7 +337,7 @@ function Icon({
   name,
   size = 18,
 }: {
-  name: "building" | "pin" | "users" | "shield" | "clock" | "search" | "arrow" | "check" | "alert" | "calendar" | "briefcase" | "file" | "plane" | "trend";
+  name: "building" | "pin" | "users" | "shield" | "clock" | "search" | "arrow" | "check" | "alert" | "calendar" | "briefcase" | "file" | "plane" | "trend" | "close";
   size?: number;
 }) {
   const paths: Record<typeof name, React.ReactNode> = {
@@ -339,6 +355,7 @@ function Icon({
     file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h8" /></>,
     plane: <><path d="M12 2.5 20 5.8v5.1c0 5.2-3.2 8.8-8 10.6-4.8-1.8-8-5.4-8-10.6V5.8l8-3.3Z" strokeWidth="2.2" /><path d="m7.8 12.1 2.7 2.7 5.7-5.7" strokeWidth="2.2" /></>,
     trend: <><path d="m3 17 6-6 4 4 8-8" /><path d="M15 7h6v6" /></>,
+    close: <><path d="m18 6-12 12" /><path d="m6 6 12 12" /></>,
   };
   return (
     <svg
@@ -709,6 +726,8 @@ function TarifvertragTracking() {
 function MobilizationPipeline({ query }: { query: string }) {
   const [stage, setStage] = useState<"All active" | Stage>("All active");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedProject, setSelectedProject] = useState<(typeof operations)[number] | null>(null);
+  const [dossierSent, setDossierSent] = useState(false);
   const stages: ("All active" | Stage)[] = ["All active", "Onboarding", "Compliant", "Deployed", "Completed"];
   const activeQuery = (searchQuery.trim() || query).toLowerCase();
   const matches = operations.filter((operation) => {
@@ -798,11 +817,72 @@ function MobilizationPipeline({ query }: { query: string }) {
                 <div><dt className="text-white/35">Duration</dt><dd className="mt-1 font-semibold text-white/75">{operation.duration}</dd></div>
                 <div><dt className="text-white/35">Crew</dt><dd className="mt-1 flex items-center gap-1 font-semibold text-white/75"><Icon name="users" size={13} />{operation.crew}</dd></div>
               </dl>
+              <button
+                className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-flyin/30 bg-flyin/10 px-4 text-xs font-bold text-flyin transition hover:border-flyin/50 hover:bg-flyin/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flyin"
+                onClick={() => {
+                  setDossierSent(false);
+                  setSelectedProject(operation);
+                }}
+                type="button"
+              >
+                <Icon name="arrow" size={15} />
+                Share Verified Crew Profile / Contact Principal
+              </button>
             </article>
           );
         })}
         {matches.length === 0 && <p className="rounded-xl border border-white/10 bg-[#0b1429] px-4 py-8 text-center text-xs text-white/50">No opportunities match your search or stage filter.</p>}
       </div>
+      {selectedProject && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050914]/80 p-4 backdrop-blur-sm" role="presentation">
+          <div aria-labelledby="principal-contact-title" aria-modal="true" className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#101a33] shadow-[0_24px_80px_rgba(0,0,0,0.55)]" role="dialog">
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4">
+              <div>
+                <p className="text-[0.68rem] font-bold uppercase tracking-wide text-flyin">{selectedProject.id}</p>
+                <h3 className="mt-1 text-base font-bold text-white" id="principal-contact-title">{selectedProject.title}</h3>
+              </div>
+              <button
+                aria-label="Close principal contact"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 text-white/60 transition hover:bg-white/10 hover:text-white"
+                onClick={() => setSelectedProject(null)}
+                type="button"
+              >
+                <Icon name="close" size={16} />
+              </button>
+            </div>
+            <div className="space-y-4 p-5">
+              <div className="rounded-xl border border-white/10 bg-[#0b1429] p-4">
+                <p className="text-[0.68rem] font-bold uppercase tracking-wide text-white/45">Direct Principal Procurement</p>
+                <dl className="mt-3 space-y-2 text-xs">
+                  <div className="flex justify-between gap-3"><dt className="text-white/45">Name</dt><dd className="font-semibold text-white">{selectedProject.contactName}</dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-white/45">Role</dt><dd className="text-right font-semibold text-white">{selectedProject.contactRole}</dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-white/45">Direct Email</dt><dd><a className="font-semibold text-flyin underline-offset-2 hover:underline" href={`mailto:${selectedProject.contactEmail}`}>{selectedProject.contactEmail}</a></dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-white/45">Phone</dt><dd><a className="font-semibold text-flyin underline-offset-2 hover:underline" href={`tel:${selectedProject.contactPhone.replace(/\s/g, "")}`}>{selectedProject.contactPhone}</a></dd></div>
+                </dl>
+              </div>
+              <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.07] p-4">
+                <p className="text-[0.68rem] font-bold uppercase tracking-wide text-emerald-300">Verified crew dossier</p>
+                <p className="mt-2 text-xs font-semibold text-white">4/8 Registry Verified · § 48b EStG &amp; Liability Active</p>
+              </div>
+              {dossierSent ? (
+                <div aria-live="polite" className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm font-bold text-emerald-300">
+                  Verified dossier sent to {selectedProject.contactName}
+                </div>
+              ) : (
+                <button
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#fca311] px-5 text-sm font-bold text-[#0b132b] transition hover:bg-[#ffb02e]"
+                  onClick={() => setDossierSent(true)}
+                  type="button"
+                >
+                  <Icon name="arrow" size={16} />
+                  Send Verified Dossier
+                </button>
+              )}
+              <p className="text-[0.68rem] leading-4 text-white/40">GuardGrid enables direct B2B supply and demand matchmaking. It does not process payments or commercial contracts.</p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -868,6 +948,17 @@ function CrewOverview() {
           </span>
         </div>
       </section>
+      <section aria-label="Entity Compliance and Liability Status" className="overflow-hidden rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] px-4 py-3">
+        <div className="mb-2 flex items-center gap-2 text-[0.68rem] font-extrabold uppercase tracking-[0.12em] text-emerald-300">
+          <Icon name="shield" size={14} /> Entity Compliance &amp; Liability Status
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-[#0b1429]/70 px-3 py-2"><p className="text-[0.65rem] font-bold text-white">§ 48b EStG Tax Exemption</p><p className="mt-1 text-[0.62rem] text-white/45">Freistellungsbescheinigung</p><p className="mt-1 text-[0.62rem] font-semibold text-emerald-300">Verified · Valid through 2027-12-31</p></div>
+          <div className="rounded-lg border border-white/10 bg-[#0b1429]/70 px-3 py-2"><p className="text-[0.65rem] font-bold text-white">Social Security Clearance</p><p className="mt-1 text-[0.62rem] text-white/45">Unbedenklichkeitsbescheinigung Krankenkasse</p><p className="mt-1 text-[0.62rem] font-semibold text-emerald-300">Verified · Synced 2027-01-04</p></div>
+          <div className="rounded-lg border border-white/10 bg-[#0b1429]/70 px-3 py-2"><p className="text-[0.65rem] font-bold text-white">Commercial Liability Insurance</p><p className="mt-1 text-[0.62rem] text-white/45">Betriebshaftpflicht</p><p className="mt-1 text-[0.62rem] font-semibold text-emerald-300">Verified · €10M Coverage</p></div>
+          <div className="rounded-lg border border-white/10 bg-[#0b1429]/70 px-3 py-2"><p className="text-[0.65rem] font-bold text-white">Handelsregister &amp; VIES VAT</p><p className="mt-1 text-[0.62rem] text-white/45">German entity registry</p><p className="mt-1 text-[0.62rem] font-semibold text-emerald-300">Active · HRB 148920 / DE319482011</p></div>
+        </div>
+      </section>
       <section aria-label="Crew overview metrics" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {metrics.map((metric) => (
           <article className="rounded-2xl border border-white/10 bg-[#101a33] p-4 shadow-[0_8px_24px_rgba(0,0,0,0.2)] sm:p-5" key={metric.label}>
@@ -904,7 +995,7 @@ export default function SubcontractorDashboard() {
         ? `${matchCount} active ${matchCount === 1 ? "project match" : "project matches"} found.`
         : `Showing ${matchCount} active project matches.`,
     );
-    document.getElementById("mobilisation-pipeline")?.scrollIntoView({
+    document.getElementById("active-project-matches")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
@@ -968,7 +1059,7 @@ export default function SubcontractorDashboard() {
         <PredictiveExpiry />
         <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-5 xl:gap-6">
           <div className="grid min-w-0 xl:col-span-2"><TarifvertragTracking /></div>
-          <div className="min-w-0 xl:col-span-3" id="mobilisation-pipeline"><MobilizationPipeline query={submittedQuery} /></div>
+          <div className="min-w-0 xl:col-span-3" id="active-project-matches"><MobilizationPipeline query={submittedQuery} /></div>
         </div>
         <InductionsPanel />
       </main>
