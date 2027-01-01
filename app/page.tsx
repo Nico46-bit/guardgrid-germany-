@@ -1811,10 +1811,10 @@ export default function Home() {
               },
             ].map((stat) => (
               <article className="card p-6 sm:p-7" key={stat.title}>
-                <p className="text-4xl font-extrabold tracking-tight text-ink">
+                <p className="text-4xl font-extrabold tracking-tight text-[#c77b00]">
                   {stat.metric}
                 </p>
-                <h3 className="mt-3 font-bold text-slate-800">{stat.title}</h3>
+                <h3 className="mt-3 font-bold text-[#c77b00]">{stat.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-500">
                   {stat.copy}
                 </p>
