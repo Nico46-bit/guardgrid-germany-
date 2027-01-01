@@ -2771,7 +2771,7 @@ export default function Home() {
                               event.currentTarget.value,
                             )
                           }
-                          placeholder="City, State or Territory"
+                          placeholder="e.g. Hamburg, North Rhine-Westphalia, or Rotterdam"
                           required
                           value={registrationDetails.headOfficeLocation}
                         />
@@ -2779,7 +2779,7 @@ export default function Home() {
                       {renderRegistrationFieldError("headOfficeLocation")}
                       <label className="block">
                         <span className="mb-1.5 block text-xs font-bold text-slate-700">
-                          DEFAULT INDIGENOUS PROCUREMENT TARGET{" "}
+                          REGIONAL MITTELSTAND &amp; LOCAL CONTENT TARGET{" "}
                           <span className="text-rose-600">*</span>
                         </span>
                         <div className="relative">
