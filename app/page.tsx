@@ -735,6 +735,7 @@ export default function Home() {
   const [waitlistError, setWaitlistError] = useState("");
   const [registrationStep, setRegistrationStep] = useState(1);
   const [registrationError, setRegistrationError] = useState("");
+  const [registrationSubmitting, setRegistrationSubmitting] = useState(false);
   const [registrationErrors, setRegistrationErrors] = useState<
     Record<string, string>
   >({});
@@ -934,10 +935,56 @@ export default function Home() {
     };
   }, []);
 
-  function handleRegistration(event: FormEvent<HTMLFormElement>) {
+  async function handleRegistration(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!validateRegistrationStep(event.currentTarget)) return;
-    setSubmitted(true);
+
+    if (registrationRole !== "Principal") {
+      setSubmitted(true);
+      return;
+    }
+
+    setRegistrationError("");
+    setRegistrationSubmitting(true);
+
+    try {
+      if (!supabase) {
+        throw new Error("Supabase is not configured.");
+      }
+
+      const details = {
+        headOfficeLocation: registrationDetails.headOfficeLocation.trim(),
+        indigenousTarget: registrationDetails.indigenousTarget,
+        operatingHubs: registrationDetails.operatingHubs,
+        annualSpend: registrationDetails.annualSpend,
+        tierOneContractor: registrationDetails.tierOneContractor,
+      };
+
+      const { error } = await supabase
+        .from("principal_waitlist")
+        .insert([
+          {
+            company_name: registrationDetails.company.trim(),
+            industry_sector: registrationDetails.specialisation,
+            work_email: registrationDetails.email.trim(),
+            details,
+          },
+        ]);
+
+      if (error) throw error;
+
+      setRegistrationDetails((current) => ({ ...current, password: "" }));
+      setSubmitted(true);
+    } catch (error) {
+      const supabaseError = error as { message?: string };
+      setRegistrationError(
+        supabaseError?.message ||
+          JSON.stringify(error) ||
+          "Unable to submit the Principal registration.",
+      );
+    } finally {
+      setRegistrationSubmitting(false);
+    }
   }
 
   async function handleEarlyAccessRegistration(
@@ -2470,7 +2517,7 @@ export default function Home() {
                       }
                       placeholder={
                         registrationRole === "Principal"
-                          ? "Registered entity or Principal name"
+                          ? "e.g. NordGrid Energy GmbH"
                           : "Your registered business name"
                       }
                       required
@@ -2505,11 +2552,11 @@ export default function Home() {
                       </option>
                       {registrationRole === "Principal" ? (
                         <>
-                          <option>Mining &amp; Resources</option>
-                          <option>Oil, Gas &amp; LNG</option>
-                          <option>Clean Energy &amp; Renewables</option>
-                          <option>Major Civil &amp; Infrastructure</option>
-                          <option>Engineering &amp; Construction</option>
+                          <option>Offshore &amp; Onshore Wind Energy</option>
+                          <option>Power Grids &amp; High-Voltage Transmission</option>
+                          <option>Ports, Marine &amp; Maritime Infrastructure</option>
+                          <option>Chemical &amp; Heavy Process Industry</option>
+                          <option>Major Civil &amp; Industrial Construction</option>
                         </>
                       ) : (
                         <>
@@ -2981,10 +3028,16 @@ export default function Home() {
                       </button>
                     )
                   ) : (
-                    <button className="button-primary flex-1" type="submit">
+                    <button
+                      className="button-primary flex-1 disabled:cursor-not-allowed disabled:opacity-70"
+                      disabled={registrationSubmitting}
+                      type="submit"
+                    >
                       {registrationRole === "Subcontractor"
                         ? "Submit for verification"
-                        : `Complete ${registrationRole} Registration`}
+                        : registrationSubmitting
+                          ? "Submitting..."
+                          : `Complete ${registrationRole} Registration`}
                       <Icon name="arrow" size={16} />
                     </button>
                   )}
